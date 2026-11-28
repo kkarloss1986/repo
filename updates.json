@@ -1,0 +1,20 @@
+{
+    "updated_at":  "2026-11-28T21:15:18Z",
+    "kek_cinema":  {
+                       "version":  "1.4.0",
+                       "build":  9,
+                       "notes":  "Automatické aktualizace (NAS + GitHub), sledování shlédnutých epizod seriálů, nové KEK logo v aplikaci, chronologické kolekce \u0026 ságy a přísný dětský režim.",
+                       "assets":  {
+                                      "android_armv7":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.4.0/KEK-Cinema-AndroidTV-armv7.apk",
+                                      "android_arm64":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.4.0/KEK-Cinema-Android-arm64.apk",
+                                      "android_universal":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.4.0/KEK-Cinema-Android.apk",
+                                      "windows_zip":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.4.0/KEK-Cinema-Windows.zip"
+                                  }
+                   },
+    "cleanyourtv":  {
+                        "version":  "3.7",
+                        "version_code":  16,
+                        "notes":  "Automatická kontrola a instalace aktualizací z GitHubu (kkarloss1986/repo) + vylepšený spořič hodin.",
+                        "apk_url":  "https://github.com/kkarloss1986/repo/releases/download/cleanyourtv-v3.7/CleanYourTV-launcher.apk"
+                    }
+}
