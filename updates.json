@@ -1,14 +1,14 @@
 {
-    "updated_at":  "2026-11-29T02:08:04Z",
+    "updated_at":  "2026-11-29T02:23:34Z",
     "kek_cinema":  {
-                       "version":  "1.5.1",
-                       "build":  14,
-                       "notes":  "v1.5.1: Nativni Android TV Media3 ExoPlayer (SurfaceView HW 4K HDR/Dolby Vision + Jellyfin FFmpeg zvuk) pro zcela plynule prehravani bez sekani; radkova D-pad navigace (TvRowFocusTraversalPolicy) ktera nikdy nepreskakuje kratke radky a oprava dvojiteho fokusu Hero banneru.",
+                       "version":  "1.5.2",
+                       "build":  15,
+                       "notes":  "v1.5.2: Plynule rolovani obrazovky Nastaveni i vsech Material ovladacich prvku (prepinače, tlacitka, cipy) pres TV D-pad az na samy spodek obrazovky.",
                        "assets":  {
-                                      "android_armv7":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.5.1/KEK-Cinema-AndroidTV-armv7.apk",
-                                      "android_arm64":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.5.1/KEK-Cinema-Android-arm64.apk",
-                                      "android_universal":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.5.1/KEK-Cinema-Android.apk",
-                                      "windows_zip":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.5.1/KEK-Cinema-Windows.zip"
+                                      "android_armv7":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.5.2/KEK-Cinema-AndroidTV-armv7.apk",
+                                      "android_arm64":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.5.2/KEK-Cinema-Android-arm64.apk",
+                                      "android_universal":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.5.2/KEK-Cinema-Android.apk",
+                                      "windows_zip":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.5.2/KEK-Cinema-Windows.zip"
                                   }
                    },
     "cleanyourtv":  {
