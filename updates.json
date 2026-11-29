@@ -1,14 +1,14 @@
 {
-    "updated_at":  "2026-11-29T01:01:56Z",
+    "updated_at":  "2026-11-29T01:28:54Z",
     "kek_cinema":  {
-                       "version":  "1.4.3",
-                       "build":  12,
-                       "notes":  "Kompaktní detail filmu se streamy ihned nahoře (zkrácený rozbalovací popis, menší obsazení přesunuté pod streamy), automatické skrývání zjevných duplicit streamů s možností rozbalit a modrý štítek CZ TITULKY.",
+                       "version":  "1.5.0",
+                       "build":  13,
+                       "notes":  "60 chronologických ság a světů (Yellowstone vč. Ranče Duttonových, Rocky \u0026 Creed, Rambo, Saw, V zajetí démonů, Vetřelec \u0026 Predátor, Hra o trůny, Breaking Bad, české klasiky aj.) + automatický TMDB algoritmus pro 10 000+ dalších filmových kolekcí, zásadní oprava sekání 4K na Android TV (Zero-Copy TV VPU, 48 MB buffer, reálný strop bitrate pro 2 GB TV) a přehledné nové Nastavení s volbou velikosti titulků.",
                        "assets":  {
-                                      "android_armv7":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.4.3/KEK-Cinema-AndroidTV-armv7.apk",
-                                      "android_arm64":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.4.3/KEK-Cinema-Android-arm64.apk",
-                                      "android_universal":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.4.3/KEK-Cinema-Android.apk",
-                                      "windows_zip":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.4.3/KEK-Cinema-Windows.zip"
+                                      "android_armv7":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.5.0/KEK-Cinema-AndroidTV-armv7.apk",
+                                      "android_arm64":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.5.0/KEK-Cinema-Android-arm64.apk",
+                                      "android_universal":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.5.0/KEK-Cinema-Android.apk",
+                                      "windows_zip":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.5.0/KEK-Cinema-Windows.zip"
                                   }
                    },
     "cleanyourtv":  {
