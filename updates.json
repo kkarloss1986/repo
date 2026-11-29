@@ -1,14 +1,14 @@
 {
-    "updated_at":  "2026-11-28T21:15:18Z",
+    "updated_at":  "2026-11-29T00:28:42Z",
     "kek_cinema":  {
-                       "version":  "1.4.0",
-                       "build":  9,
-                       "notes":  "Automatické aktualizace (NAS + GitHub), sledování shlédnutých epizod seriálů, nové KEK logo v aplikaci, chronologické kolekce \u0026 ságy a přísný dětský režim.",
+                       "version":  "1.4.1",
+                       "build":  10,
+                       "notes":  "Oprava 99% bufferingu torrentů, výrazně lepší Webshare vyhledávání (největší 4K, IMDb ID, 1x05, přímé odkazy), přesné rozlišení CZ dabing vs. CZ titulky, a nová tlačítka Od začátku, Stop a TV posuvná časová osa v přehrávači.",
                        "assets":  {
-                                      "android_armv7":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.4.0/KEK-Cinema-AndroidTV-armv7.apk",
-                                      "android_arm64":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.4.0/KEK-Cinema-Android-arm64.apk",
-                                      "android_universal":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.4.0/KEK-Cinema-Android.apk",
-                                      "windows_zip":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.4.0/KEK-Cinema-Windows.zip"
+                                      "android_armv7":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.4.1/KEK-Cinema-AndroidTV-armv7.apk",
+                                      "android_arm64":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.4.1/KEK-Cinema-Android-arm64.apk",
+                                      "android_universal":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.4.1/KEK-Cinema-Android.apk",
+                                      "windows_zip":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.4.1/KEK-Cinema-Windows.zip"
                                   }
                    },
     "cleanyourtv":  {
