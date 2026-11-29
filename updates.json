@@ -1,14 +1,14 @@
 {
-    "updated_at":  "2026-11-29T00:50:48Z",
+    "updated_at":  "2026-11-29T01:01:56Z",
     "kek_cinema":  {
-                       "version":  "1.4.2",
-                       "build":  11,
-                       "notes":  "Kvalitní torrenty s dostatkem seederů zpět na špici vyhledávání, větší a čitelnější titulky, zobrazení jazyka a formátu zvukové stopy (i na tlačítku v OSD) a vyhledávání externích titulků přednostně podle názvu souboru se zachováním všech alternativ.",
+                       "version":  "1.4.3",
+                       "build":  12,
+                       "notes":  "Kompaktní detail filmu se streamy ihned nahoře (zkrácený rozbalovací popis, menší obsazení přesunuté pod streamy), automatické skrývání zjevných duplicit streamů s možností rozbalit a modrý štítek CZ TITULKY.",
                        "assets":  {
-                                      "android_armv7":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.4.2/KEK-Cinema-AndroidTV-armv7.apk",
-                                      "android_arm64":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.4.2/KEK-Cinema-Android-arm64.apk",
-                                      "android_universal":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.4.2/KEK-Cinema-Android.apk",
-                                      "windows_zip":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.4.2/KEK-Cinema-Windows.zip"
+                                      "android_armv7":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.4.3/KEK-Cinema-AndroidTV-armv7.apk",
+                                      "android_arm64":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.4.3/KEK-Cinema-Android-arm64.apk",
+                                      "android_universal":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.4.3/KEK-Cinema-Android.apk",
+                                      "windows_zip":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.4.3/KEK-Cinema-Windows.zip"
                                   }
                    },
     "cleanyourtv":  {
