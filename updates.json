@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-01T21:11:58Z",
+  "updated_at": "2026-12-01T21:38:42Z",
   "kek_cinema": {
-    "version": "1.7.0",
-    "build": 19,
-    "notes": "Nová sekce Hudba (YouTube Music bez reklam, oficiální videoklipy přímo v aplikaci i přes SmartTube, 46 českých rádií, lokální FLAC z DS224+ a stahování FLAC alb z Webshare), České audioknihy & Pohádky (mujRozhlas, Rádio Junior/Hajaja, Webshare přímý stream + automatické rozbalování ZIP/RAR na NAS s pozicí pro každý rodinný profil) a nová bezplatná Live TV (oficiální HD ČT1/ČT2/ČT24/ČT sport/ČT :D/ČT art + volné CZ/SK/světové TV bez sázkových kanceláří).",
+    "version": "1.7.1",
+    "build": 20,
+    "notes": "Opraveno živé přehrávání ČT sport a všech kanálů České televize (explicitní HLS MIME pro adresy bez .m3u8), nový boční ovládací panel hudby a audioknih na TV (okamžitý přístup jedním stiskem doleva na Pauzu, Videoklip i Zastavit bez sjíždění dolů) a plná podpora Hudby, oficiálních videoklipů, českých rádií, mujRozhlas/Webshare/YouTube audioknih i bezplatné Live TV také v samostatném režimu bez NAS!",
     "assets": {
-      "android_armv7": "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.7.0/KEK-Cinema-AndroidTV-armv7.apk",
-      "android_arm64": "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.7.0/KEK-Cinema-Android-arm64.apk",
-      "android_universal": "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.7.0/KEK-Cinema-Android.apk",
+      "android_armv7": "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.7.1/KEK-Cinema-AndroidTV-armv7.apk",
+      "android_arm64": "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.7.1/KEK-Cinema-Android-arm64.apk",
+      "android_universal": "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.7.1/KEK-Cinema-Android.apk",
       "windows_zip": "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.6.2/KEK-Cinema-Windows.zip"
     }
   },
   "cleanyourtv": {
-    "version": "3.9.4",
-    "version_code": 22,
-    "notes": "Kompaktní poloprůhledná spodní lišta ovládání obýváku (LG S90TR Soundbar + LG webOS TV vstupy, šipky/OK v TV menu a Live TV, dlouhé podržení Xiaomi TV+ pro slepý návrat na HDMI 2, automatika zvukových scén pro obývákový box a oprava tlačítka Zpět).",
-    "apk_url": "https://github.com/kkarloss1986/repo/releases/download/cleanyourtv-v3.9.4/CleanYourTV-launcher.apk"
+    "version": "3.9.6",
+    "version_code": 24,
+    "notes": "Automatické přepínání režimu obrazu LG TV zjednodušeno jen mezi Živý (sport) a Kino doma (ostatní aplikace a filmy); ruční výběr všech 5 režimů zůstává k dispozici v ovládacím panelu.",
+    "apk_url": "https://github.com/kkarloss1986/repo/releases/download/cleanyourtv-v3.9.6/CleanYourTV-launcher.apk"
   }
 }
