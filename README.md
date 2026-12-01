@@ -2,7 +2,7 @@
 
 Centrální distribuční repozitář pro automatické aktualizace aplikací:
 
-- **KEK Cinema** (Android TV, Android mobil, Windows) — aktuálně **v1.6.1** (build 17)
-- **CleanYourTV Launcher** (Android TV) — aktuálně **v3.7** (versionCode 16)
+- **KEK Cinema** (Android TV, Android mobil, Windows) — aktuálně **v1.6.2** (build 18)
+- **CleanYourTV Launcher** (Android TV) — aktuálně **v3.9.4** (versionCode 22)
 
 Manifest pro automatickou kontrolu aktualizací: [updates.json](https://raw.githubusercontent.com/kkarloss1986/repo/main/updates.json)
