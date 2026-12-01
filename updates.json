@@ -1,14 +1,14 @@
 {
-    "updated_at":  "2026-12-01T12:34:45Z",
+    "updated_at":  "2026-12-01T12:58:17Z",
     "kek_cinema":  {
-                       "version":  "1.6.0",
-                       "build":  16,
-                       "notes":  "Oprava 2-5s zasekávání Webshare i torrentů (větší kontinuální buffer 64 MB + rychlý reconnect + plynulé čekání na dílky torrentů), náhledové fotky epizod u seriálů, rodinné profily (Karel, Mamka, dětský profil Karla + tvorba/přepínání), hledání v katalogu, rozšířený katalog (30-36 titulů v řadě + nové žánrové řady) a automatická kontrola + tiché stažení aktualizací při každém spuštění.",
+                       "version":  "1.6.1",
+                       "build":  17,
+                       "notes":  "Nová záložka YouTube (SmartTube bez reklam) s vlastním bannerem přímo v menu KEK Cinema + 1-klik stažení a instalace oficiálního SmartTube APK (s vlastními auto-aktualizacemi) i okamžité spuštění.",
                        "assets":  {
-                                      "android_armv7":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.6.0/KEK-Cinema-AndroidTV-armv7.apk",
-                                      "android_arm64":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.6.0/KEK-Cinema-Android-arm64.apk",
-                                      "android_universal":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.6.0/KEK-Cinema-Android.apk",
-                                      "windows_zip":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.6.0/KEK-Cinema-Windows.zip"
+                                      "android_armv7":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.6.1/KEK-Cinema-AndroidTV-armv7.apk",
+                                      "android_arm64":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.6.1/KEK-Cinema-Android-arm64.apk",
+                                      "android_universal":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.6.1/KEK-Cinema-Android.apk",
+                                      "windows_zip":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.6.1/KEK-Cinema-Windows.zip"
                                   }
                    },
     "cleanyourtv":  {
