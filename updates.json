@@ -1,20 +1,20 @@
 {
-    "updated_at":  "2026-12-01T12:58:17Z",
+    "updated_at":  "2026-12-01T19:54:05Z",
     "kek_cinema":  {
-                       "version":  "1.6.1",
-                       "build":  17,
-                       "notes":  "Nová záložka YouTube (SmartTube bez reklam) s vlastním bannerem přímo v menu KEK Cinema + 1-klik stažení a instalace oficiálního SmartTube APK (s vlastními auto-aktualizacemi) i okamžité spuštění.",
+                       "version":  "1.6.2",
+                       "build":  18,
+                       "notes":  "Automatické přepínání zvukových scén pro LG S90TR přímo z KEK Cinema (Sport TV → Sports, filmy/seriály → Cinema, koncerty/hudba → Music, dokumenty → AI Sound Pro) + záložka YouTube (SmartTube).",
                        "assets":  {
-                                      "android_armv7":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.6.1/KEK-Cinema-AndroidTV-armv7.apk",
-                                      "android_arm64":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.6.1/KEK-Cinema-Android-arm64.apk",
-                                      "android_universal":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.6.1/KEK-Cinema-Android.apk",
-                                      "windows_zip":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.6.1/KEK-Cinema-Windows.zip"
+                                      "android_armv7":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.6.2/KEK-Cinema-AndroidTV-armv7.apk",
+                                      "android_arm64":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.6.2/KEK-Cinema-Android-arm64.apk",
+                                      "android_universal":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.6.2/KEK-Cinema-Android.apk",
+                                      "windows_zip":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.6.2/KEK-Cinema-Windows.zip"
                                   }
                    },
     "cleanyourtv":  {
-                        "version":  "3.7",
-                        "version_code":  16,
-                        "notes":  "Automatická kontrola a instalace aktualizací z GitHubu (kkarloss1986/repo) + vylepšený spořič hodin.",
-                        "apk_url":  "https://github.com/kkarloss1986/repo/releases/download/cleanyourtv-v3.7/CleanYourTV-launcher.apk"
+                        "version":  "3.9.4",
+                        "version_code":  22,
+                        "notes":  "Kompaktní poloprůhledná spodní lišta ovládání obýváku (LG S90TR Soundbar + LG webOS TV vstupy, šipky/OK v TV menu a Live TV, dlouhé podržení Xiaomi TV+ pro slepý návrat na HDMI 2, automatika zvukových scén pro obývákový box a oprava tlačítka Zpět).",
+                        "apk_url":  "https://github.com/kkarloss1986/repo/releases/download/cleanyourtv-v3.9.4/CleanYourTV-launcher.apk"
                     }
 }
