@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-01T21:38:42Z",
+  "updated_at": "2026-12-02T14:14:46Z",
   "kek_cinema": {
-    "version": "1.7.1",
-    "build": 20,
-    "notes": "Opraveno živé přehrávání ČT sport a všech kanálů České televize (explicitní HLS MIME pro adresy bez .m3u8), nový boční ovládací panel hudby a audioknih na TV (okamžitý přístup jedním stiskem doleva na Pauzu, Videoklip i Zastavit bez sjíždění dolů) a plná podpora Hudby, oficiálních videoklipů, českých rádií, mujRozhlas/Webshare/YouTube audioknih i bezplatné Live TV také v samostatném režimu bez NAS!",
+    "version": "1.8.0",
+    "build": 21,
+    "notes": "Velká rodinná aktualizace KEK Cinema v1.8.0 (NAS + plný Standalone režim): • Boční přehrávač hudby & oficiálních videoklipů nyní ve VŠECH podmenu (alba, interpreti, audioknihy i detaily filmů) s vylepšenou plynulostí bez sekání; • Hero trailer lišta bez reklam na úvodní stránce (tlačítka Zastavit trailer & Ztlumit/Zapnout zvuk); • Live TV OSD s aktuálním pořadem, denním TV programem (EPG), rychlým přepínáním CH± a AI Live Tlumočníkem do českých titulků; • Rozšířená česká internetová rádia rozdělená do žánrových sekcí včetně Fresh Radio 103.6 a Fajn Fresh; • Vylepšené Audioknihy & mluvené slovo ve stylu filmového katalogu + dynamické sezónní a událostní katalogy; • Vestavěné 3D hry Kouzelnické šachy 3D a Kňák 3D (100 % offline i bez NASu); • Rodičovský PIN & individuální odemykání vybraných pořadů i her pro Dětský profil (🎁 Od rodičů pro tebe).",
     "assets": {
-      "android_armv7": "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.7.1/KEK-Cinema-AndroidTV-armv7.apk",
-      "android_arm64": "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.7.1/KEK-Cinema-Android-arm64.apk",
-      "android_universal": "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.7.1/KEK-Cinema-Android.apk",
+      "android_armv7": "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.8.0/KEK-Cinema-AndroidTV-armv7.apk",
+      "android_arm64": "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.8.0/KEK-Cinema-Android-arm64.apk",
+      "android_universal": "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.8.0/KEK-Cinema-Android.apk",
       "windows_zip": "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.6.2/KEK-Cinema-Windows.zip"
     }
   },
