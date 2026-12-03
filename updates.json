@@ -1,14 +1,20 @@
 {
-  "updated_at": "2026-12-02T14:14:46Z",
+  "updated_at": "2026-12-03T05:21:34Z",
   "kek_cinema": {
-    "version": "1.8.0",
-    "build": 21,
-    "notes": "Velká rodinná aktualizace KEK Cinema v1.8.0 (NAS + plný Standalone režim): • Boční přehrávač hudby & oficiálních videoklipů nyní ve VŠECH podmenu (alba, interpreti, audioknihy i detaily filmů) s vylepšenou plynulostí bez sekání; • Hero trailer lišta bez reklam na úvodní stránce (tlačítka Zastavit trailer & Ztlumit/Zapnout zvuk); • Live TV OSD s aktuálním pořadem, denním TV programem (EPG), rychlým přepínáním CH± a AI Live Tlumočníkem do českých titulků; • Rozšířená česká internetová rádia rozdělená do žánrových sekcí včetně Fresh Radio 103.6 a Fajn Fresh; • Vylepšené Audioknihy & mluvené slovo ve stylu filmového katalogu + dynamické sezónní a událostní katalogy; • Vestavěné 3D hry Kouzelnické šachy 3D a Kňák 3D (100 % offline i bez NASu); • Rodičovský PIN & individuální odemykání vybraných pořadů i her pro Dětský profil (🎁 Od rodičů pro tebe).",
+    "version": "2.0.0",
+    "build": 22,
+    "notes": "KEK Cinema v2.0.0 (build 22) — Kompletní 3-fázový architektonický upgrade ověřený 3 koly 4-členné rodinné QA:\n• 2 GB Android TV optimalizace: R8/ProGuard, menší herní assety, přepínání kanálů a epizod na místě bez 2 dekodérů, audio focus a izolovaný proces :game;\n• Zabezpečení & spolehlivost: Android Keystore AES-GCM šifrování hesel, SHA-256 kontrola OTA aktualizací, potvrzení LAN NAS serveru, sjednocení progresu Standalone → NAS, perzistentní WAL SQLite, sdílený HTTP pool a ochrana proti SSRF/zip-bomb;\n• 6-sekční 10-foot TV navigace (Domů / Hledat / Živá TV / Audio / Moje / Systém + dětské Pohádky / Hry / Rodič), sjednocené vyhledávání s 1-klik CZ/SK dabingem, sbalitelný audio dok, TV fotogalerie ze Synology a plný dětský režim s kurátorovanými pohádkami;\n• Kontinuální AI Live Tlumočník do CZ titulků (1 persistentní ffmpeg pipe + silence gate + lokální Ollama nebo Google fallback + upřímný cooldown stav v OSD i na VOD filmech);\n• Sdílené JSON katalogy rádií (včetně Rádio Fresh / Fresh Radio 103.6), Live TV a mujRozhlas jako jediný zdroj pravdy pro NAS i Standalone.",
     "assets": {
-      "android_armv7": "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.8.0/KEK-Cinema-AndroidTV-armv7.apk",
-      "android_arm64": "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.8.0/KEK-Cinema-Android-arm64.apk",
-      "android_universal": "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.8.0/KEK-Cinema-Android.apk",
-      "windows_zip": "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v1.6.2/KEK-Cinema-Windows.zip"
+      "android_armv7": "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.0.0/KEK-Cinema-AndroidTV-armv7.apk",
+      "android_arm64": "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.0.0/KEK-Cinema-Android-arm64.apk",
+      "android_universal": "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.0.0/KEK-Cinema-Android.apk",
+      "windows_zip": "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.0.0/KEK-Cinema-Windows.zip"
+    },
+    "sha256": {
+      "android_armv7": "9c92b91e40bc67ce5a659a985189de6e4fe377cca8530541242c6b626ee62510",
+      "android_arm64": "ed8ad9e7332e5d69bba89ccee77be8f30c1c5c9b83f2880f829b3af80d8aebce",
+      "android_universal": "c10ed1f048d1d915ef3cc1317c7ac6a35406cea16277b9ae2511c3319c158538",
+      "windows_zip": "7e3f398a013d2ecd9afdbb0d8495fa7b475c877c3cada204f62b508d961b6e6c"
     }
   },
   "cleanyourtv": {
