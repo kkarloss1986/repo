@@ -1,26 +1,26 @@
 {
-  "updated_at": "2026-12-03T09:10:07Z",
-  "kek_cinema": {
-    "version": "2.3.0",
-    "build": 26,
-    "notes": "KEK Cinema v2.3.0 - Čisté e-knihy bez zbytečných 'Chapter/Kapitola' nápisů, vestavěný AI překladač knih (EN/DE/FR/ES -> CZ) s automatickou detekcí jazyka a propojením na český AI předčítač, kompletní sekce Pro děti - První čtení (Barevné slabiky, Slabiky s pomlčkou, Genetická metoda VELKÁ PÍSMENA, hvězdičky a 8 odznaků, 5 offline pohádek + doporučené knihy) a překopané mobilní i Android TV menu (ověřeno 5/5 AI testery).",
-    "assets": {
-      "android_armv7": "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.3.0/KEK-Cinema-AndroidTV-armv7.apk",
-      "android_arm64": "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.3.0/KEK-Cinema-Android-arm64.apk",
-      "android_universal": "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.3.0/KEK-Cinema-Android.apk",
-      "windows_zip": "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.3.0/KEK-Cinema-Windows.zip"
-    },
-    "sha256": {
-      "android_armv7": "78a27fe0e4fe00e1706ba3a55e35d324e04230b8a0317eac0b58e9a694f992be",
-      "android_arm64": "dfdb11311270a53388d6500e42f4315d3d5a16376b634ac455a1ecbfb44092c1",
-      "android_universal": "c24f6441b7340778053a5834e4efe9322dc0aa439d0da14d84550584941386f8",
-      "windows_zip": "63bdba214d878bc5e9c867308dc67336a25cba94956d80ed0ec90455265d9dcd"
-    }
-  },
-  "cleanyourtv": {
-    "version": "3.7",
-    "version_code": 16,
-    "notes": "Automatická kontrola a instalace aktualizací z GitHubu (kkarloss1986/repo) + vylepšený spořič hodin.",
-    "apk_url": "https://github.com/kkarloss1986/repo/releases/download/cleanyourtv-v3.7/CleanYourTV-launcher.apk"
-  }
+    "updated_at":  "2026-12-03T12:36:25Z",
+    "kek_cinema":  {
+                       "version":  "2.4.0",
+                       "build":  27,
+                       "notes":  "KEK Cinema v2.4.0 - Obrovské rozšíření zdrojů Virtuálního knihkupectví (jak přes Synology NAS, tak 100% Standalone): Městská knihovna v Praze (3 000+ českých EPUB zdarma bez DRM), Project Gutenberg (70 000+ světových klasik s AI CZ překladem a AI předčítačem), LibriVox (21 000+ audioknih s kapitolami a MP3 streamy), Internet Archive Audio (rozhlasové hry a archivní nahrávky) a chytré napojení Open Library pro automatický překlad českých názvů na originál.",
+                       "assets":  {
+                                      "android_armv7":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.4.0/KEK-Cinema-AndroidTV-armv7.apk",
+                                      "android_arm64":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.4.0/KEK-Cinema-Android-arm64.apk",
+                                      "android_universal":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.4.0/KEK-Cinema-Android.apk",
+                                      "windows_zip":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.4.0/KEK-Cinema-Windows.zip"
+                                  },
+                       "sha256":  {
+                                      "android_armv7":  "a96a66029a9bda1375bc1573d9438cd63dcc09266ddafe42ca7f959642145e5c",
+                                      "android_arm64":  "9e3287d9c18db7fbda1b044dbe38c6e75cd7b46a365c8fa9d713a1d671740e3d",
+                                      "android_universal":  "58aaee5ec7fce44e9d8bb73de743a3c469dcf1bffe2513b2100c5a8139763216",
+                                      "windows_zip":  "68c72f7eb919f656f456e94757c7da64dfca10aade458a59a01e0f17cff93460"
+                                  }
+                   },
+    "cleanyourtv":  {
+                        "version":  "3.7",
+                        "version_code":  16,
+                        "notes":  "Automatická kontrola a instalace aktualizací z GitHubu (kkarloss1986/repo) + vylepšený spořič hodin.",
+                        "apk_url":  "https://github.com/kkarloss1986/repo/releases/download/cleanyourtv-v3.7/CleanYourTV-launcher.apk"
+                    }
 }
