@@ -1,20 +1,20 @@
 {
-    "updated_at":  "2026-12-03T12:36:25Z",
+    "updated_at":  "2026-12-03T19:50:34Z",
     "kek_cinema":  {
-                       "version":  "2.4.0",
-                       "build":  27,
-                       "notes":  "KEK Cinema v2.4.0 - Obrovské rozšíření zdrojů Virtuálního knihkupectví (jak přes Synology NAS, tak 100% Standalone): Městská knihovna v Praze (3 000+ českých EPUB zdarma bez DRM), Project Gutenberg (70 000+ světových klasik s AI CZ překladem a AI předčítačem), LibriVox (21 000+ audioknih s kapitolami a MP3 streamy), Internet Archive Audio (rozhlasové hry a archivní nahrávky) a chytré napojení Open Library pro automatický překlad českých názvů na originál.",
+                       "version":  "2.5.0",
+                       "build":  28,
+                       "notes":  "KEK Cinema v2.5.0 - Velký balík vylepšení ovládání na TV i mobilu + rozšířená Živá TV a kompletní český TV program (EPG): opravena časová osa audioknih a čtečky (šipky nahoru/dolů už nezasekávají focus), ochrana proti spořiči obrazovky (WakeLock/WifiLock při předčítání i audioknihách), plynulý pohyb šipkou nahoru v mřížkách knih a zpřehledněná menu bez přehlcených lišt. Živá TV nově nabízí 43 ověřených bezplatných CZ/SK/světových stanic (ČT HD, slovenská STVR Jednotka/Dvojka/:24/:Šport HD, Praha TV, TV Noe+, Mňau TV, KVIFF.TV, DVTV Extra aj.), vlastní legální M3U playlist a bohatý denní TV program (EPG) s živým průběhem a českými popisy na NAS i v Standalone režimu.",
                        "assets":  {
-                                      "android_armv7":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.4.0/KEK-Cinema-AndroidTV-armv7.apk",
-                                      "android_arm64":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.4.0/KEK-Cinema-Android-arm64.apk",
-                                      "android_universal":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.4.0/KEK-Cinema-Android.apk",
-                                      "windows_zip":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.4.0/KEK-Cinema-Windows.zip"
+                                      "android_armv7":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.5.0/KEK-Cinema-AndroidTV-armv7.apk",
+                                      "android_arm64":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.5.0/KEK-Cinema-Android-arm64.apk",
+                                      "android_universal":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.5.0/KEK-Cinema-Android.apk",
+                                      "windows_zip":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.5.0/KEK-Cinema-Windows.zip"
                                   },
                        "sha256":  {
-                                      "android_armv7":  "a96a66029a9bda1375bc1573d9438cd63dcc09266ddafe42ca7f959642145e5c",
-                                      "android_arm64":  "9e3287d9c18db7fbda1b044dbe38c6e75cd7b46a365c8fa9d713a1d671740e3d",
-                                      "android_universal":  "58aaee5ec7fce44e9d8bb73de743a3c469dcf1bffe2513b2100c5a8139763216",
-                                      "windows_zip":  "68c72f7eb919f656f456e94757c7da64dfca10aade458a59a01e0f17cff93460"
+                                      "android_armv7":  "6d7c0ac8acc435672debf0b2d462f0d718bbc28b375abe7060f234a24cc98fff",
+                                      "android_arm64":  "36ed9bf5868043d0813b739f9d47a9c37ded277633c7c02ed97061c03667f717",
+                                      "android_universal":  "3904da2d285b8e6e8e7d07ba2ec0e5ea3269a1ef521709d459d3cfc3843d83e2",
+                                      "windows_zip":  "291509f1cf37f287cfcc76603e378a8de1bb48d356312fa3953baad8da89e61d"
                                   }
                    },
     "cleanyourtv":  {
