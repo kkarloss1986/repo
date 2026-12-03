@@ -1,20 +1,20 @@
 {
-    "updated_at":  "2026-12-03T19:50:34Z",
+    "updated_at":  "2026-12-03T20:29:55Z",
     "kek_cinema":  {
-                       "version":  "2.5.0",
-                       "build":  28,
-                       "notes":  "KEK Cinema v2.5.0 - Velký balík vylepšení ovládání na TV i mobilu + rozšířená Živá TV a kompletní český TV program (EPG): opravena časová osa audioknih a čtečky (šipky nahoru/dolů už nezasekávají focus), ochrana proti spořiči obrazovky (WakeLock/WifiLock při předčítání i audioknihách), plynulý pohyb šipkou nahoru v mřížkách knih a zpřehledněná menu bez přehlcených lišt. Živá TV nově nabízí 43 ověřených bezplatných CZ/SK/světových stanic (ČT HD, slovenská STVR Jednotka/Dvojka/:24/:Šport HD, Praha TV, TV Noe+, Mňau TV, KVIFF.TV, DVTV Extra aj.), vlastní legální M3U playlist a bohatý denní TV program (EPG) s živým průběhem a českými popisy na NAS i v Standalone režimu.",
+                       "version":  "2.6.0",
+                       "build":  29,
+                       "notes":  "KEK Cinema v2.6.0 - AI Sazeč knihy, Dramatický AI Režisér předčítání a hluboký Luštič Webshare: AI Sazeč automaticky opravuje rozlámané věty z PDF/TXT/EPUB (konec pauz uprostřed vět), spojuje rozdělená slova, maže opakovaná záhlaví i čísla stránek a hlídá vyvážené stránkování bez sirotků. AI Režisér předčítání si čte kapitolu dopředu, rozlišuje ženské, mužské i dětské postavy (střídá hlasy Antonín + Vlasta) a dynamicky reaguje na šepot, křik, otázky, napětí i emoce. Hluboké hledání na Webshare rozluští tajné zkratky (LOTR, HP, GoT, TBBT, R.B. - D.v.l., CamelCase), vybere z ZIP kolekcí přesně hledanou knihu a tlačítkem Co je uvnitř ukáže popis uploadera i obsah ZIP archivu bez jeho stahování.",
                        "assets":  {
-                                      "android_armv7":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.5.0/KEK-Cinema-AndroidTV-armv7.apk",
-                                      "android_arm64":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.5.0/KEK-Cinema-Android-arm64.apk",
-                                      "android_universal":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.5.0/KEK-Cinema-Android.apk",
-                                      "windows_zip":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.5.0/KEK-Cinema-Windows.zip"
+                                      "android_armv7":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.6.0/KEK-Cinema-AndroidTV-armv7.apk",
+                                      "android_arm64":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.6.0/KEK-Cinema-Android-arm64.apk",
+                                      "android_universal":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.6.0/KEK-Cinema-Android.apk",
+                                      "windows_zip":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.6.0/KEK-Cinema-Windows.zip"
                                   },
                        "sha256":  {
-                                      "android_armv7":  "6d7c0ac8acc435672debf0b2d462f0d718bbc28b375abe7060f234a24cc98fff",
-                                      "android_arm64":  "36ed9bf5868043d0813b739f9d47a9c37ded277633c7c02ed97061c03667f717",
-                                      "android_universal":  "3904da2d285b8e6e8e7d07ba2ec0e5ea3269a1ef521709d459d3cfc3843d83e2",
-                                      "windows_zip":  "291509f1cf37f287cfcc76603e378a8de1bb48d356312fa3953baad8da89e61d"
+                                      "android_armv7":  "fb42dfc42cc9fbbf82e4bef81cbabc9ab5ebc8cb171f88da4026f8ca3416474b",
+                                      "android_arm64":  "95552a67b1b46c8e8149b7a52517e3415ef7a3b94a9b5274b522f1b767e677ce",
+                                      "android_universal":  "f62a47889ef58357dc0e74891b6aac549bdd3d69b10897593a28aa284b345e40",
+                                      "windows_zip":  "712945ea9cd0a9b9588940a20361dfdaa9ff06f0a9da821545ee12ec93d22ea2"
                                   }
                    },
     "cleanyourtv":  {
