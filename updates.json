@@ -1,26 +1,26 @@
 {
-    "updated_at":  "2026-12-03T07:45:32Z",
+    "updated_at":  "2026-12-03T09:10:07Z",
     "kek_cinema":  {
-                       "version":  "2.2.1",
-                       "build":  25,
-                       "notes":  "KEK Cinema v2.2.1 - Opraveno označování kamenů v České dámě i Šachách na Android TV (oprava getGameStatus + jasný vnější prstenec a vyšší levitace), chytrý D-pad kurzor po tmavých polích a přímý výběr cílů, české hlášky při povinném skoku/zablokování, živé počítadlo kamenů a přehledné 2-sloupcové TV Menu i kompaktní HUD bez ořezu na 540p/720p/1080p.",
+                       "version":  "2.3.0",
+                       "build":  26,
+                       "notes":  "KEK Cinema v2.3.0 - ÄŚistĂ© e-knihy bez zbyteÄŤnĂ˝ch \u0027Chapter/Kapitola\u0027 nĂˇpisĹŻ, vestavÄ›nĂ˝ AI pĹ™ekladaÄŤ knih (EN/DE/FR/ES -\u003e CZ) s automatickou detekcĂ­ jazyka a propojenĂ­m na ÄŤeskĂ˝ AI pĹ™edÄŤĂ­taÄŤ, kompletnĂ­ sekce Pro dÄ›ti - PrvnĂ­ ÄŤtenĂ­ (BarevnĂ© slabiky, Slabiky s pomlÄŤkou, GenetickĂˇ metoda VELKĂ PĂŤSMENA, hvÄ›zdiÄŤky a 8 odznakĹŻ, 5 offline pohĂˇdek + doporuÄŤenĂ© knihy) a pĹ™ekopanĂ© mobilnĂ­ i Android TV menu (ovÄ›Ĺ™eno 5/5 AI testery).",
                        "assets":  {
-                                      "android_armv7":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.2.1/KEK-Cinema-AndroidTV-armv7.apk",
-                                      "android_arm64":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.2.1/KEK-Cinema-Android-arm64.apk",
-                                      "android_universal":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.2.1/KEK-Cinema-Android.apk",
-                                      "windows_zip":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.2.1/KEK-Cinema-Windows.zip"
+                                      "android_armv7":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.3.0/KEK-Cinema-AndroidTV-armv7.apk",
+                                      "android_arm64":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.3.0/KEK-Cinema-Android-arm64.apk",
+                                      "android_universal":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.3.0/KEK-Cinema-Android.apk",
+                                      "windows_zip":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.3.0/KEK-Cinema-Windows.zip"
                                   },
                        "sha256":  {
-                                      "android_armv7":  "4de96e9a668cd1993a6184bbbcaeccfa6c1fa30d47b11cdb18295d79292616c1",
-                                      "android_arm64":  "15ce16b6551f905b0294905a184918088dedd6a642de7acbd07de9db0071a609",
-                                      "android_universal":  "99e2bc49ceb290316a009239e354f33d4da90e12619893d03d9d420d990c8e62",
-                                      "windows_zip":  "a49bc136bce1a9ab1732c36a814c67d8f035c85b1f95157ff5db4db2cabc52b5"
+                                      "android_armv7":  "78a27fe0e4fe00e1706ba3a55e35d324e04230b8a0317eac0b58e9a694f992be",
+                                      "android_arm64":  "dfdb11311270a53388d6500e42f4315d3d5a16376b634ac455a1ecbfb44092c1",
+                                      "android_universal":  "c24f6441b7340778053a5834e4efe9322dc0aa439d0da14d84550584941386f8",
+                                      "windows_zip":  "63bdba214d878bc5e9c867308dc67336a25cba94956d80ed0ec90455265d9dcd"
                                   }
                    },
     "cleanyourtv":  {
                         "version":  "3.7",
                         "version_code":  16,
-                        "notes":  "Automatická kontrola a instalace aktualizací z GitHubu (kkarloss1986/repo) + vylepšený spořič hodin.",
+                        "notes":  "AutomatickĂˇ kontrola a instalace aktualizacĂ­ z GitHubu (kkarloss1986/repo) + vylepĹˇenĂ˝ spoĹ™iÄŤ hodin.",
                         "apk_url":  "https://github.com/kkarloss1986/repo/releases/download/cleanyourtv-v3.7/CleanYourTV-launcher.apk"
                     }
 }
