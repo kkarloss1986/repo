@@ -1,26 +1,26 @@
 {
-  "updated_at": "2026-12-03T06:00:23Z",
-  "kek_cinema": {
-    "version": "2.1.0",
-    "build": 23,
-    "notes": "KEK Cinema v2.1.0 (build 23) — Virtuální knihkupectví, animovaná 3D čtečka & TV herní upgrade:\n• Virtuální knihkupectví s živým katalogem Knihy Dobrovský (bestsellery, novinky, žánry, dětské knížky, vyhledávání po celé databázi s obaly a anotacemi) + automatické dohledání e-knih (EPUB/FB2/TXT/PDF) a audioknih (NAS, Webshare, mujRozhlas, YouTube) v NAS i Standalone režimu;\n• Animovaná 3D čtečka knih (otevřená dvoustránka pro TV, realistické 3D otáčení stránek, témata Pergamen / Bílá / Noční kino, ukládání pozice po profilech);\n• Český AI Předčítač přímo v e-knize (nativní český hlas s automatickým zvýrazňováním odstavce a automatickým obracením 3D stránek);\n• Kouzelnické šachy 3D: kompletně nové TV ovládání přímo po šachovnici (skrytá příkazová lišta v TV režimu, svítící 3D kurzor řízený podle pohledu kamery, OK vybírá figuru a rozsvítí všechny platné tahy, Zpět otevře čisté TV Menu);\n• KNAK 3D (bez háčků a čárek): přepracované 10-foot TV rozhraní s velkými čitelnými kartami NA STOLE i TVOJE RUKA a čistým D-pad ovládáním;\n• Levé TV menu: automatické přepínání sekcí při posunu šipkou (se 180ms debounce + přepínačem v Nastavení).",
-    "assets": {
-      "android_armv7": "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.1.0/KEK-Cinema-AndroidTV-armv7.apk",
-      "android_arm64": "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.1.0/KEK-Cinema-Android-arm64.apk",
-      "android_universal": "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.1.0/KEK-Cinema-Android.apk",
-      "windows_zip": "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.1.0/KEK-Cinema-Windows.zip"
-    },
-    "sha256": {
-      "android_armv7": "334c94af55418cdb544590fb5e56f7f9a10dabb2c62ff3d536826af1df04545d",
-      "android_arm64": "961131b9b4b79e54dab8f3f5ec568f3cc137783f5c2acf1ad14df37a57c2cb7e",
-      "android_universal": "9ae87419f0afe0fc132659b141f8b7f464c133c48ab410f7abee56f498c8e741",
-      "windows_zip": "9a346bf99e9b989ecbaa2cca0d5d59f0382ed500286c129e1ad4a8060ea83027"
-    }
-  },
-  "cleanyourtv": {
-    "version": "3.9.6",
-    "version_code": 24,
-    "notes": "Automatické přepínání režimu obrazu LG TV zjednodušeno jen mezi Živý (sport) a Kino doma (ostatní aplikace a filmy); ruční výběr všech 5 režimů zůstává k dispozici v ovládacím panelu.",
-    "apk_url": "https://github.com/kkarloss1986/repo/releases/download/cleanyourtv-v3.9.6/CleanYourTV-launcher.apk"
-  }
+    "updated_at":  "2026-12-03T07:18:09Z",
+    "kek_cinema":  {
+                       "version":  "2.2.0",
+                       "build":  24,
+                       "notes":  "KEK Cinema v2.2 — Studiový český AI Předčítač (Edge Neural Antonín/Vlasta + Google TTS MP3 + pauza/pokračování), knižní písmo PT Serif s přesným stránkováním bez ořezu, opravené ISO-8859-2/PDF/EPUB kódování, 100% funkční TV D-pad OSD čtečky, záložky, časovač spánku, večerní režim, Moje knihovnička a nové zdroje (Internet Archive, HellSpy, živý mujRozhlas, Audiobookshelf).",
+                       "assets":  {
+                                      "android_armv7":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.2.0/KEK-Cinema-AndroidTV-armv7.apk",
+                                      "android_arm64":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.2.0/KEK-Cinema-Android-arm64.apk",
+                                      "android_universal":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.2.0/KEK-Cinema-Android.apk",
+                                      "windows_zip":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.2.0/KEK-Cinema-Windows.zip"
+                                  },
+                       "sha256":  {
+                                      "android_armv7":  "7e3fead672599a566ee9e34b6b4d0e3055383d5cb39e0390fb7f540144884601",
+                                      "android_arm64":  "dff8886d6fda0f7712697bc4dc6522e1f3c3266e6af30c2a378f215dba08aeaa",
+                                      "android_universal":  "145d914f3ac9a8d2a70496257c919b8929e6ae002548f5df6611d22661be9d43",
+                                      "windows_zip":  "1427d5611c24985eb587d40dd6837369ef32960d76b9441ad35d10921e41e5cd"
+                                  }
+                   },
+    "cleanyourtv":  {
+                        "version":  "3.7",
+                        "version_code":  16,
+                        "notes":  "Automatická kontrola a instalace aktualizací z GitHubu (kkarloss1986/repo) + vylepšený spořič hodin.",
+                        "apk_url":  "https://github.com/kkarloss1986/repo/releases/download/cleanyourtv-v3.7/CleanYourTV-launcher.apk"
+                    }
 }
