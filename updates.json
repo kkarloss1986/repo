@@ -1,20 +1,20 @@
 {
-    "updated_at":  "2026-12-03T20:29:55Z",
+    "updated_at":  "2026-12-04T04:46:54Z",
     "kek_cinema":  {
-                       "version":  "2.6.0",
-                       "build":  29,
-                       "notes":  "KEK Cinema v2.6.0 - AI Sazeč knihy, Dramatický AI Režisér předčítání a hluboký Luštič Webshare: AI Sazeč automaticky opravuje rozlámané věty z PDF/TXT/EPUB (konec pauz uprostřed vět), spojuje rozdělená slova, maže opakovaná záhlaví i čísla stránek a hlídá vyvážené stránkování bez sirotků. AI Režisér předčítání si čte kapitolu dopředu, rozlišuje ženské, mužské i dětské postavy (střídá hlasy Antonín + Vlasta) a dynamicky reaguje na šepot, křik, otázky, napětí i emoce. Hluboké hledání na Webshare rozluští tajné zkratky (LOTR, HP, GoT, TBBT, R.B. - D.v.l., CamelCase), vybere z ZIP kolekcí přesně hledanou knihu a tlačítkem Co je uvnitř ukáže popis uploadera i obsah ZIP archivu bez jeho stahování.",
+                       "version":  "2.7.0",
+                       "build":  30,
+                       "notes":  "KEK Cinema v2.7.0 - Oprava TV Programu na ovladači, AI Sazeč tiráže/mezer a klidný AI Režisér předčítání: TV Program (EPG) je nyní plně ovladatelný a posouvatelný D-padem ve všech menu (2-panelový průvodce Live TV, mobilní přehled i TV Program přímo v přehrávači) s plynulým přechodem šipkami Vlevo/Vpravo mezi stanicemi a rozpisem, automatickým skokem na Právě běží a čitelným detailem pořadu. AI Sazeč knihy dokonale oddělí tiráž, copyright, ISBN, překladatele i nakladatele do samostatného okna Info o knize a tiráž, takže Strana 1 začíná přímo příběhem, a opravuje chybějící mezery ve slepených jménech (např. RobertBryndza -\u003e Robert Bryndza) i za interpunkcí. AI Režisér a Vypravěč čtou v klidném audioknižním tempu, dělají skutečné pauzy na pomlčkách (– / —) i třech tečkách (…) a nikdy neříkají nahlas znaky jako lomítko, hvězdička nebo odkazy.",
                        "assets":  {
-                                      "android_armv7":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.6.0/KEK-Cinema-AndroidTV-armv7.apk",
-                                      "android_arm64":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.6.0/KEK-Cinema-Android-arm64.apk",
-                                      "android_universal":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.6.0/KEK-Cinema-Android.apk",
-                                      "windows_zip":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.6.0/KEK-Cinema-Windows.zip"
+                                      "android_armv7":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.7.0/KEK-Cinema-AndroidTV-armv7.apk",
+                                      "android_arm64":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.7.0/KEK-Cinema-Android-arm64.apk",
+                                      "android_universal":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.7.0/KEK-Cinema-Android.apk",
+                                      "windows_zip":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.7.0/KEK-Cinema-Windows.zip"
                                   },
                        "sha256":  {
-                                      "android_armv7":  "fb42dfc42cc9fbbf82e4bef81cbabc9ab5ebc8cb171f88da4026f8ca3416474b",
-                                      "android_arm64":  "95552a67b1b46c8e8149b7a52517e3415ef7a3b94a9b5274b522f1b767e677ce",
-                                      "android_universal":  "f62a47889ef58357dc0e74891b6aac549bdd3d69b10897593a28aa284b345e40",
-                                      "windows_zip":  "712945ea9cd0a9b9588940a20361dfdaa9ff06f0a9da821545ee12ec93d22ea2"
+                                      "android_armv7":  "732aa1e86b7de03d45d4c0a7ee611940db5ba313852e12bf10cf10a26c999d2b",
+                                      "android_arm64":  "59ebaa7e70dfb3f9d384b615e57b7d8d2e00e6cd7298099839b08778bc93ddac",
+                                      "android_universal":  "d19477db91118d5e7e4ab57d2aac689f85bfba61e586a2ef7548aaa4d03d83d3",
+                                      "windows_zip":  "692ea44bc2fced5264a134136ede7cf5585682655ed382214d060155e31c19ae"
                                   }
                    },
     "cleanyourtv":  {
