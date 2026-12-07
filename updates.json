@@ -1,20 +1,20 @@
 {
-    "updated_at":  "2026-12-04T04:46:54Z",
+    "updated_at":  "2026-12-07T07:28:00Z",
     "kek_cinema":  {
-                       "version":  "2.7.0",
-                       "build":  30,
-                       "notes":  "KEK Cinema v2.7.0 - Oprava TV Programu na ovladači, AI Sazeč tiráže/mezer a klidný AI Režisér předčítání: TV Program (EPG) je nyní plně ovladatelný a posouvatelný D-padem ve všech menu (2-panelový průvodce Live TV, mobilní přehled i TV Program přímo v přehrávači) s plynulým přechodem šipkami Vlevo/Vpravo mezi stanicemi a rozpisem, automatickým skokem na Právě běží a čitelným detailem pořadu. AI Sazeč knihy dokonale oddělí tiráž, copyright, ISBN, překladatele i nakladatele do samostatného okna Info o knize a tiráž, takže Strana 1 začíná přímo příběhem, a opravuje chybějící mezery ve slepených jménech (např. RobertBryndza -\u003e Robert Bryndza) i za interpunkcí. AI Režisér a Vypravěč čtou v klidném audioknižním tempu, dělají skutečné pauzy na pomlčkách (– / —) i třech tečkách (…) a nikdy neříkají nahlas znaky jako lomítko, hvězdička nebo odkazy.",
+                       "version":  "2.7.1",
+                       "build":  31,
+                       "notes":  "KEK Cinema v2.7.1 - Přežití spořiče obrazovky v přehrávači a vylepšené GUI sérií seriálů: Přehrávač se již při spořiči obrazovky, pauze ani uspání TV nevypíná — okamžitě uloží přesný čas a po probuzení zůstane otevřený s fokusem přímo na Pokračovat (včetně automatického obnovení streamu při výpadku spojení). V detailu seriálu přibyl přehledný horizontální pás všech sérií s počtem epizod a rychlé vyhledávání/skok na díl (např. 5, S02E05 nebo název dílu).",
                        "assets":  {
-                                      "android_armv7":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.7.0/KEK-Cinema-AndroidTV-armv7.apk",
-                                      "android_arm64":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.7.0/KEK-Cinema-Android-arm64.apk",
-                                      "android_universal":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.7.0/KEK-Cinema-Android.apk",
-                                      "windows_zip":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.7.0/KEK-Cinema-Windows.zip"
+                                      "android_armv7":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.7.1/KEK-Cinema-AndroidTV-armv7.apk",
+                                      "android_arm64":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.7.1/KEK-Cinema-Android-arm64.apk",
+                                      "android_universal":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.7.1/KEK-Cinema-Android.apk",
+                                      "windows_zip":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.7.1/KEK-Cinema-Windows.zip"
                                   },
                        "sha256":  {
-                                      "android_armv7":  "732aa1e86b7de03d45d4c0a7ee611940db5ba313852e12bf10cf10a26c999d2b",
-                                      "android_arm64":  "59ebaa7e70dfb3f9d384b615e57b7d8d2e00e6cd7298099839b08778bc93ddac",
-                                      "android_universal":  "d19477db91118d5e7e4ab57d2aac689f85bfba61e586a2ef7548aaa4d03d83d3",
-                                      "windows_zip":  "692ea44bc2fced5264a134136ede7cf5585682655ed382214d060155e31c19ae"
+                                      "android_armv7":  "8753d27ca19eee85b983e9545853146a55d71b0e3e11b435267a6ef16b3a4762",
+                                      "android_arm64":  "0b73a3d387fde81110616a6bb4d98881e1c8362600ae667f35db88d494d61707",
+                                      "android_universal":  "6cfed72749175786545203b08f03793905d91680bab8bddc071be298259edf0f",
+                                      "windows_zip":  "d97d83456614c9b84b899b31d13f0eb3b5ebb692409d2f54979595662a691d25"
                                   }
                    },
     "cleanyourtv":  {
