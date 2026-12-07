@@ -10,6 +10,7 @@
   <title>KEK Cinema Web TV — Domů, Živá TV, Audio &amp; Knihy</title>
   <link rel="stylesheet" href="/style.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/hls.js@1.5.15/dist/hls.min.js"></script>
+  <script defer src="/vr-cinema.js"></script>
   <script defer src="/app.js"></script>
 </head>
 <body>
@@ -79,6 +80,7 @@
         <button class="btn btn-secondary hidden" id="videoPrevChBtn" tabindex="0">◀ Předchozí TV</button>
         <button class="btn btn-secondary hidden" id="videoNextChBtn" tabindex="0">Další TV ▶</button>
         <select class="select-sm hidden" id="videoSubSelect" aria-label="Titulky"></select>
+        <button class="btn btn-secondary" id="videoVrBtn" tabindex="0">🥽 VR Kino (Quest 3)</button>
         <button class="btn btn-secondary" id="videoFsBtn" tabindex="0">⛶ Celá obrazovka</button>
         <button class="btn btn-primary" id="videoCloseBtn" tabindex="0">✕ Zavřít (Zpět)</button>
       </div>
