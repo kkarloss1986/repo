@@ -3,10 +3,9 @@
   "use strict";
   const $ = (id) => document.getElementById(id);
 
-  // Unified 6-tab order matching Android TV HomeShell (home_shell.dart) 1:1!
+  // Unified 5-tab order matching Android TV HomeShell (home_shell.dart) 1:1 — Search sits at top of Home!
   const ADULT_TABS = [
     { id: "home", icon: "🏠", label: "Domů" },
-    { id: "search", icon: "🔍", label: "Hledat" },
     { id: "livetv", icon: "📺", label: "Živá TV" },
     { id: "audio", icon: "🎧", label: "Audio" },
     { id: "my", icon: "🔖", label: "Moje" },
@@ -14,7 +13,6 @@
   ];
   const KIDS_TABS = [
     { id: "home", icon: "✨", label: "Pohádky" },
-    { id: "search", icon: "🔍", label: "Hledat" },
     { id: "livetv", icon: "📺", label: "Živá TV" },
     { id: "audio", icon: "🎧", label: "Audio" },
     { id: "games", icon: "🎮", label: "Hry" },
@@ -911,6 +909,22 @@
         </div>` : "";
 
       $("stageBody").innerHTML = `
+        <div style="margin-bottom:14px;padding:12px;border-radius:14px;background:rgba(15,23,42,.65);border:1px solid rgba(148,163,184,.18);">
+          <form class="search-row" id="homeSrForm" style="margin-bottom:8px;">
+            <input class="input" id="homeSrInput" type="search" placeholder="🔍 Hledat filmy, seriály, Hellspy, Přehraj.to, Webshare, knihy, rádia…" />
+            <button class="btn btn-primary" type="submit" tabindex="0">Hledat</button>
+          </form>
+          <div class="chip-bar" id="homeSrScopeBar" style="margin-bottom:0;">
+            <button class="chip ${state.searchScope === "movies" ? "active" : ""}" data-sc="movies" tabindex="0">🎬 Filmy &amp; Seriály</button>
+            <button class="chip ${state.searchScope === "hellspy" ? "active" : ""}" data-sc="hellspy" tabindex="0">🔥 Hellspy</button>
+            <button class="chip ${state.searchScope === "prehraj" ? "active" : ""}" data-sc="prehraj" tabindex="0">⚡ Přehraj.to</button>
+            <button class="chip ${state.searchScope === "webshare" ? "active" : ""}" data-sc="webshare" tabindex="0">☁️ Webshare</button>
+            <button class="chip ${state.searchScope === "archive" ? "active" : ""}" data-sc="archive" tabindex="0">🎞️ Archive.org</button>
+            <button class="chip ${state.searchScope === "books" ? "active" : ""}" data-sc="books" tabindex="0">📚 Knihy</button>
+            <button class="chip ${state.searchScope === "radios" ? "active" : ""}" data-sc="radios" tabindex="0">📻 Rádia</button>
+          </div>
+          <div id="homeSrResults" class="hidden" style="margin-top:12px;"></div>
+        </div>
         ${heroHtml}
         ${histHtml}
         ${favHtml}
@@ -933,8 +947,37 @@
       if (hero && $("heroPlayBtn")) $("heroPlayBtn").onclick = () => openTitleDetail(hero);
       if (hero && $("heroFavBtn")) $("heroFavBtn").onclick = () => toggleFavorite(hero);
       $("stageBody").querySelectorAll("[data-saga-q]").forEach((b) => {
-        b.onclick = () => { state.searchScope = "webshare"; switchTab("search", b.dataset.sagaQ); };
+        b.onclick = () => {
+          state.searchScope = "movies";
+          if ($("homeSrInput")) {
+            $("homeSrScopeBar")?.querySelectorAll(".chip").forEach((x) => x.classList.toggle("active", x.dataset.sc === "movies"));
+            $("homeSrInput").value = b.dataset.sagaQ;
+            $("homeSrForm").dispatchEvent(new Event("submit"));
+            $("homeSrInput").scrollIntoView({ behavior: "smooth", block: "start" });
+          } else {
+            switchTab("search", b.dataset.sagaQ);
+          }
+        };
       });
+      if ($("homeSrScopeBar")) {
+        $("homeSrScopeBar").querySelectorAll(".chip").forEach((c) => {
+          c.onclick = () => {
+            state.searchScope = c.dataset.sc;
+            $("homeSrScopeBar").querySelectorAll(".chip").forEach((x) => x.classList.toggle("active", x.dataset.sc === state.searchScope));
+            if ($("homeSrInput").value.trim()) $("homeSrForm").dispatchEvent(new Event("submit"));
+          };
+        });
+      }
+      if ($("homeSrForm")) {
+        $("homeSrForm").onsubmit = async (e) => {
+          e.preventDefault();
+          const q = $("homeSrInput").value.trim();
+          const resBox = $("homeSrResults");
+          if (!q) { resBox.classList.add("hidden"); resBox.innerHTML = ""; return; }
+          resBox.classList.remove("hidden");
+          await executeSearchInto(resBox, q, true);
+        };
+      }
     } catch (e) {
       $("stageBody").innerHTML = `<div class="empty">Chyba načtení Domů: ${esc(e.message)}</div>`;
     }
@@ -1265,6 +1308,116 @@
   // -------------------------------------------------------------------------
   // TAB 1: 🔍 Hledat (Movies, Webshare, Books, Radios in one place!)
   // -------------------------------------------------------------------------
+  async function executeSearchInto(box, q, showClose = false) {
+    if (!q || !box) return;
+    box.innerHTML = `<div class="loading">Hledám „${esc(q)}“…</div>`;
+    const closeBar = showClose
+      ? `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><strong style="font-size:13px;color:#93c5fd;">🔍 Výsledky pro „${esc(q)}“</strong><button class="btn btn-secondary" type="button" id="homeSrCloseBtn" style="padding:4px 10px;font-size:12px;" tabindex="0">✕ Zavřít výsledky</button></div>`
+      : "";
+    const wireClose = () => {
+      if (showClose && $("homeSrCloseBtn")) {
+        $("homeSrCloseBtn").onclick = () => { box.classList.add("hidden"); box.innerHTML = ""; if ($("homeSrInput")) $("homeSrInput").value = ""; };
+      }
+    };
+    try {
+      if (state.searchScope === "movies") {
+        const [m, s] = await Promise.all([
+          apiGet(`/api/discover?type=movie&q=${encodeURIComponent(q)}`),
+          apiGet(`/api/discover?type=series&q=${encodeURIComponent(q)}`),
+        ]);
+        const all = [...(m.items || []), ...(s.items || [])];
+        box.innerHTML = `${closeBar}<div class="grid-posters">${all.map((it) => posterCardHtml(it, 0, q)).join("") || '<div class="empty">Nic nenalezeno. Zkus přepnout na 🔥 Hellspy, ⚡ Přehraj.to nebo ☁️ Webshare.</div>'}</div>`;
+        wirePosterCards(box);
+      } else if (state.searchScope === "hellspy") {
+        const res = await hellspySearchDirect(q);
+        const items = res.items || [];
+        box.innerHTML = `${closeBar}<div class="list-stack">${items.map((h) => `
+          <button class="list-item" data-hs-id="${esc(h.id)}" data-hs-hash="${esc(h.hash)}" data-hs-nm="${esc(h.title)}" tabindex="0">
+            <div style="flex:1;min-width:0;text-align:left;"><strong>🔥 ${esc(h.title)}</strong><small style="display:block;color:#fdba74;">${esc([h.sizeLabel, h.duration].filter(Boolean).join(" • "))} ${(h.tags || []).map((t) => `<span class="tag-mini">${esc(t)}</span>`).join("")}</small></div>
+            <span class="pill-mp4">🆓 MP4</span>
+          </button>`).join("") || '<div class="empty">Na Hellspy nic nenalezeno.</div>'}</div>`;
+        box.querySelectorAll("[data-hs-id]").forEach((b) => {
+          b.onclick = async () => {
+            showToast("🔥 Načítám Hellspy stream…", 2000);
+            try {
+              const r = await hellspyResolveDirect(b.dataset.hsId, b.dataset.hsHash);
+              openVideoStream({ title: b.dataset.hsNm, subtitle: `🔥 Hellspy ${r.quality || ""}`, url: r.stream_url, subtitles: r.subtitles || [] });
+            } catch (err) { showToast(err.message, 4500); }
+          };
+        });
+      } else if (state.searchScope === "prehraj") {
+        const res = await apiGet(`/api/prehraj/search?q=${encodeURIComponent(q)}`);
+        const items = res.items || [];
+        box.innerHTML = `${closeBar}<div class="list-stack">${items.map((p) => `
+          <button class="list-item" data-pr-path="${esc(p.path)}" data-pr-nm="${esc(p.title)}" tabindex="0">
+            <div style="flex:1;min-width:0;text-align:left;"><strong>⚡ ${esc(p.title)}</strong><small style="display:block;color:#fde68a;">Přehraj.to (zdarma) ${(p.tags || []).map((t) => `<span class="tag-mini">${esc(t)}</span>`).join("")}</small></div>
+            <span class="pill-mp4">🆓 MP4</span>
+          </button>`).join("") || '<div class="empty">Na Přehraj.to nic nenalezeno.</div>'}</div>`;
+        box.querySelectorAll("[data-pr-path]").forEach((b) => {
+          b.onclick = async () => {
+            showToast("⚡ Načítám Přehraj.to stream…", 2000);
+            try {
+              const r = await apiGet(`/api/prehraj/resolve?path=${encodeURIComponent(b.dataset.prPath)}`);
+              openVideoStream({ title: b.dataset.prNm, subtitle: "⚡ Přehraj.to (zdarma)", url: r.stream_url });
+            } catch (err) { showToast(err.message, 4500); }
+          };
+        });
+      } else if (state.searchScope === "archive") {
+        const res = await apiGet(`/api/archive/search?q=${encodeURIComponent(q)}`);
+        const items = res.items || [];
+        box.innerHTML = `${closeBar}<div class="grid-posters">${items.map((it) => `
+          <button class="card poster-card" data-arc-id="${esc(it.id)}" data-arc-t="${esc(it.title)}" tabindex="0">
+            <img class="poster-img" src="${esc(it.poster)}" alt="${esc(it.title)}" loading="lazy" />
+            <div class="poster-info"><strong>${esc(it.title)}</strong><small>${esc([it.year, "🆓 Archive.org MP4"].filter(Boolean).join(" • "))}</small></div>
+          </button>`).join("") || '<div class="empty">Na Archive.org nic nenalezeno.</div>'}</div>`;
+        box.querySelectorAll("[data-arc-id]").forEach((b) => {
+          b.onclick = async () => {
+            showToast(`🎞️ Načítám zdarma stream: ${b.dataset.arcT}…`, 2500);
+            try {
+              const r = await apiGet(`/api/archive/resolve?id=${encodeURIComponent(b.dataset.arcId)}`);
+              openVideoStream({ title: r.title || b.dataset.arcT, subtitle: "🆓 Internet Archive (MP4 zdarma)", url: r.stream_url });
+            } catch (err) { showToast(err.message, 4500); }
+          };
+        });
+      } else if (state.searchScope === "webshare") {
+        const res = await apiPost("/api/webshare/search", { q, token: state.wsToken, category: "video" });
+        const items = res.items || [];
+        box.innerHTML = `${closeBar}<div class="list-stack">${items.map((f) => `
+          <button class="list-item" data-ws-id="${esc(f.ident)}" data-ws-nm="${esc(f.name)}" tabindex="0">
+            <div style="flex:1;min-width:0;"><strong>▶ ${esc(f.name)}</strong><small style="display:block;color:#94a3b8;">${esc(f.sizeLabel)} ${(f.tags || []).map((t) => `<span class="tag-mini">${esc(t)}</span>`).join("")}</small></div>
+            <span class="${f.browserPlayable ? "pill-mp4" : "pill-mkv"}">${f.browserPlayable ? "✅ MP4 (TV)" : "MKV"}</span>
+          </button>`).join("") || '<div class="empty">Na Webshare nic nenalezeno.</div>'}</div>`;
+        box.querySelectorAll("[data-ws-id]").forEach((b) => {
+          b.onclick = async () => {
+            if (!state.wsToken) { showToast("Přihlas se k Webshare v ⚙️ Systém.", 4000); switchTab("system"); return; }
+            try {
+              const l = await apiPost("/api/webshare/link", { ident: b.dataset.wsId, token: state.wsToken });
+              openVideoStream({ title: b.dataset.wsNm, subtitle: "Webshare stream", url: l.link });
+            } catch (e) { showToast(e.message, 4500); }
+          };
+        });
+      } else if (state.searchScope === "books") {
+        const [freeRes, wsRes] = await Promise.all([
+          apiGet(`/api/books/search?q=${encodeURIComponent(q)}`),
+          state.wsToken ? apiPost("/api/webshare/search", { q, token: state.wsToken, category: "all" }).catch(() => ({ items: [] })) : Promise.resolve({ items: [] }),
+        ]);
+        const wsBooks = (wsRes.items || []).filter((f) => f.isBook).slice(0, 8);
+        const freeBooks = freeRes.items || [];
+        box.innerHTML = `${closeBar}
+          <div class="grid-books">
+            ${freeBooks.map((b) => `<button class="card" data-bk-url="${esc(b.read_url)}" data-bk-t="${esc(b.title)}" data-bk-a="${esc(b.author)}" tabindex="0"><strong>📖 ${esc(b.title)}</strong><small style="color:#93c5fd;">✍️ ${esc(b.author)}</small><small style="color:#94a3b8;">${esc(b.source)}</small></button>`).join("")}
+            ${wsBooks.map((f) => `<button class="card" data-ws-bk="${esc(f.ident)}" data-ws-t="${esc(f.name)}" tabindex="0"><strong>☁️ ${esc(f.name)}</strong><small style="color:#86efac;">Webshare EPUB/TXT • ${esc(f.sizeLabel)}</small></button>`).join("")}
+          </div>`;
+        wireBookButtons(box);
+      } else {
+        const r = await apiGet(`/api/radios?q=${encodeURIComponent(q)}&kids=${state.kids}`);
+        box.innerHTML = `${closeBar}<div class="grid-channels">${(r.items || []).map((x) => `<button class="card" data-rad-u="${esc(x.stream_url)}" data-rad-n="${esc(x.name)}" data-rad-g="${esc(x.genre || "")}" tabindex="0"><strong>📻 ${esc(x.name)}</strong><small style="color:#94a3b8;">${esc(x.genre || "")}</small></button>`).join("")}</div>`;
+        box.querySelectorAll("[data-rad-u]").forEach((b) => { b.onclick = () => playAudio(`📻 ${b.dataset.radN}`, b.dataset.radG, b.dataset.radU); });
+      }
+      wireClose();
+    } catch (e) { box.innerHTML = `${closeBar}<div class="empty">Chyba: ${esc(e.message)}</div>`; wireClose(); }
+  }
+
   async function renderSearch(initialQuery = "") {
     $("stageTitle").textContent = "🔍 Hledat vše";
     $("stageBadge").textContent = "Filmy • Webshare • Knihy • Rádia";
