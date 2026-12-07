@@ -437,6 +437,7 @@
 
   function destroyHls() { if (state.hls) { try { state.hls.destroy(); } catch {} state.hls = null; } }
   function closeVideo() {
+    window.KekVrCinema?.close();
     setScreenWakeLock(false);
     _activeVideoCtx = null;
     destroyHls();
@@ -2266,6 +2267,18 @@
   $("audioCloseBtn").onclick = closeAudio;
   $("videoCloseBtn").onclick = closeVideo;
   $("videoFsBtn").onclick = () => { const v = $("videoEl"); if (v.requestFullscreen) v.requestFullscreen().catch(() => {}); };
+  if ($("videoVrBtn")) {
+    $("videoVrBtn").onclick = () => {
+      const v = $("videoEl");
+      if (!window.KekVrCinema) {
+        showToast("VR modul se ještě načítá, zkus to za sekundu.");
+        return;
+      }
+      window.KekVrCinema.open(v, {
+        title: _activeVideoCtx?.title || $("videoTitle")?.textContent || "KEK Cinema VR",
+      });
+    };
+  }
   $("videoPrevChBtn").onclick = () => { if (state.tvChannels.length) playLiveChannelByIndex((state.activeVideoIdx - 1 + state.tvChannels.length) % state.tvChannels.length); };
   $("videoNextChBtn").onclick = () => { if (state.tvChannels.length) playLiveChannelByIndex((state.activeVideoIdx + 1) % state.tvChannels.length); };
 
