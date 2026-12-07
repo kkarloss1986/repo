@@ -1,0 +1,667 @@
+{
+  "ct_channels": [
+    {
+      "id": "ct_1",
+      "ct_code": "CH_1",
+      "epg_id": "ČT1 HD.cz",
+      "name": "ČT1",
+      "category": "cz",
+      "extra_categories": [
+        "entertainment"
+      ],
+      "country": "CZ",
+      "description": "Česká televize 1 — filmy, seriály, zábava (oficiální HD stream)",
+      "logo": "https://imgct.ceskatelevize.cz/cache/w200/images/channels/ct1.png",
+      "media_scene": "cinema",
+      "kids_safe": false,
+      "quality": "HD"
+    },
+    {
+      "id": "ct_2",
+      "ct_code": "CH_2",
+      "epg_id": "ČT2 HD.cz",
+      "name": "ČT2",
+      "category": "cz",
+      "extra_categories": [
+        "docs"
+      ],
+      "country": "CZ",
+      "description": "Česká televize 2 — dokumenty, příroda, klubové filmy",
+      "logo": "https://imgct.ceskatelevize.cz/cache/w200/images/channels/ct2.png",
+      "media_scene": "cinema",
+      "kids_safe": false,
+      "quality": "HD"
+    },
+    {
+      "id": "ct_24",
+      "ct_code": "CH_24",
+      "epg_id": "ČT 24 HD.cz",
+      "name": "ČT24",
+      "category": "cz",
+      "extra_categories": [
+        "news"
+      ],
+      "country": "CZ",
+      "description": "Zpravodajský kanál České televize 24/7",
+      "logo": "https://imgct.ceskatelevize.cz/cache/w200/images/channels/ct24.png",
+      "media_scene": "ai",
+      "kids_safe": false,
+      "quality": "HD"
+    },
+    {
+      "id": "ct_sport",
+      "ct_code": "CH_4",
+      "epg_id": "ČT Sport HD.cz",
+      "name": "ČT sport",
+      "category": "sports",
+      "extra_categories": [
+        "cz"
+      ],
+      "country": "CZ",
+      "description": "Sportovní přenosy České televize (hokej, fotbal, biatlon, tenis)",
+      "logo": "https://imgct.ceskatelevize.cz/cache/w200/images/channels/ct4.png",
+      "media_scene": "sports",
+      "kids_safe": false,
+      "quality": "HD"
+    },
+    {
+      "id": "ct_decko",
+      "ct_code": "CH_5",
+      "epg_id": "ČT :D / ČT art HD.cz",
+      "name": "ČT :D (Déčko)",
+      "category": "kids",
+      "extra_categories": [
+        "cz"
+      ],
+      "country": "CZ",
+      "description": "Pohádky, Večerníček a dětské pořady České televize",
+      "logo": "https://imgct.ceskatelevize.cz/cache/w200/images/channels/ct5.png",
+      "media_scene": "cinema",
+      "kids_safe": true,
+      "quality": "HD"
+    },
+    {
+      "id": "ct_art",
+      "ct_code": "CH_6",
+      "epg_id": "ČT :D / ČT art HD.cz",
+      "name": "ČT art",
+      "category": "cz",
+      "extra_categories": [
+        "entertainment",
+        "music"
+      ],
+      "country": "CZ",
+      "description": "Kultura, koncerty, divadlo a umění (vysílá od 20:00)",
+      "logo": "https://imgct.ceskatelevize.cz/cache/w200/images/channels/ct6.png",
+      "media_scene": "cinema",
+      "kids_safe": false,
+      "quality": "HD"
+    }
+  ],
+  "free_channels": [
+    {
+      "id": "cz_kviff",
+      "name": "KVIFF.TV",
+      "category": "entertainment",
+      "extra_categories": [
+        "cz"
+      ],
+      "country": "CZ",
+      "description": "Český filmový kanál Karlovarského festivalu — filmy a rozhovory (1080p)",
+      "stream_url": "https://antik.streaming.tivio.studio/channels/HC7JIqyyvQMl0mnqbbnI/index.m3u8",
+      "logo": "https://kviff.tv/favicon.ico",
+      "media_scene": "cinema",
+      "kids_safe": false,
+      "quality": "1080p"
+    },
+    {
+      "id": "cz_dvtv",
+      "name": "DVTV Extra",
+      "category": "news",
+      "extra_categories": [
+        "cz"
+      ],
+      "country": "CZ",
+      "description": "Česká publicistika, rozhovory a aktuální zpravodajství 24/7 (1080p)",
+      "stream_url": "https://antik.streaming.tivio.studio/channels/IxLi19VRasgu94bIaXbH/index.m3u8",
+      "logo": "https://www.dvtv.cz/favicon.ico",
+      "media_scene": "ai",
+      "kids_safe": false,
+      "quality": "1080p"
+    },
+    {
+      "id": "cz_mnau",
+      "name": "Mňau TV",
+      "category": "cz",
+      "extra_categories": [
+        "kids",
+        "entertainment"
+      ],
+      "country": "CZ",
+      "description": "Česká rodinná televize o zvířatech, mazlíčcích a přírodě (1080p)",
+      "stream_url": "https://5ca49f2417d90.streamlock.net/mnau/livestream/playlist.m3u8",
+      "logo": "",
+      "media_scene": "cinema",
+      "kids_safe": true,
+      "quality": "1080p"
+    },
+    {
+      "id": "cz_noe",
+      "epg_id": "TV Noe.cz",
+      "name": "TV Noe",
+      "category": "cz",
+      "extra_categories": [
+        "docs",
+        "kids"
+      ],
+      "country": "CZ",
+      "description": "Rodinná televize, dokumenty, pohádky a kultura bez reklam",
+      "stream_url": "https://n105.quickmedia.tv/noetv/live/noetv/Ifd4_1_4/chunks_dvr_timeshift-0-7200.m3u8",
+      "logo": "https://www.tvnoe.cz/favicon.ico",
+      "media_scene": "cinema",
+      "kids_safe": true,
+      "quality": "720p"
+    },
+    {
+      "id": "cz_noe_plus",
+      "epg_id": "TV Noe.cz",
+      "name": "TV Noe+",
+      "category": "cz",
+      "extra_categories": [
+        "docs",
+        "kids"
+      ],
+      "country": "CZ",
+      "description": "Druhý program TV Noe — dokumenty, koncerty a rodinné pořady",
+      "stream_url": "https://n105.quickmedia.tv/noetvplus/live/noetvplus/Shz3_1_1/chunks_dvr_timeshift-0-7200.m3u8",
+      "logo": "https://www.tvnoe.cz/favicon.ico",
+      "media_scene": "cinema",
+      "kids_safe": true,
+      "quality": "720p"
+    },
+    {
+      "id": "cz_ocko",
+      "epg_id": "Óčko.cz",
+      "name": "Óčko TV",
+      "category": "music",
+      "extra_categories": [
+        "cz"
+      ],
+      "country": "CZ",
+      "description": "Česká hudební televize — aktuální klipy & hitparády",
+      "stream_url": "https://ocko-live-dash.ssl.cdn.cra.cz/cra_live2/ocko.stream.1.smil/playlist.m3u8",
+      "logo": "https://ocko.tv/favicon.ico",
+      "media_scene": "music",
+      "kids_safe": false,
+      "quality": "HD"
+    },
+    {
+      "id": "cz_ocko_expres",
+      "epg_id": "Óčko Expres.cz",
+      "name": "Óčko Expres",
+      "category": "music",
+      "extra_categories": [
+        "cz"
+      ],
+      "country": "CZ",
+      "description": "Moderní indie, elektronika a alternativní klipy",
+      "stream_url": "https://ocko-live.ssl.cdn.cra.cz/channels/ocko_expres/playlist.m3u8",
+      "logo": "https://ocko.tv/favicon.ico",
+      "media_scene": "music",
+      "kids_safe": false,
+      "quality": "HD"
+    },
+    {
+      "id": "cz_ocko_gold",
+      "epg_id": "Óčko STAR.cz",
+      "name": "Óčko Star / Gold",
+      "category": "music",
+      "extra_categories": [
+        "cz"
+      ],
+      "country": "CZ",
+      "description": "Největší hity 80., 90. let a zlaté klasiky",
+      "stream_url": "https://ocko-live.ssl.cdn.cra.cz/channels/ocko_gold/playlist.m3u8",
+      "logo": "https://ocko.tv/favicon.ico",
+      "media_scene": "music",
+      "kids_safe": false,
+      "quality": "HD"
+    },
+    {
+      "id": "cz_retro_music",
+      "epg_id": "Retro Music.cz",
+      "name": "Retro Music TV",
+      "category": "music",
+      "extra_categories": [
+        "cz"
+      ],
+      "country": "CZ",
+      "description": "Legendární hity od 60. do 90. let non-stop",
+      "stream_url": "https://stream.mediawork.cz/retrotv/retrotvHQ1/playlist.m3u8",
+      "logo": "https://www.retromusic.cz/favicon.ico",
+      "media_scene": "music",
+      "kids_safe": false,
+      "quality": "SD"
+    },
+    {
+      "id": "cz_slagr_muzika",
+      "name": "Šlágr Muzika",
+      "category": "music",
+      "extra_categories": [
+        "cz"
+      ],
+      "country": "CZ",
+      "description": "Lidová hudba, dechovka a české šlágry",
+      "stream_url": "https://stream-23.mazana.tv/slagrmuzika.m3u8s",
+      "logo": "",
+      "media_scene": "music",
+      "kids_safe": false,
+      "quality": "HD"
+    },
+    {
+      "id": "cz_slagr_orig",
+      "name": "Šlágr Originál",
+      "category": "music",
+      "extra_categories": [
+        "cz"
+      ],
+      "country": "CZ",
+      "description": "Klasické české a moravské písničky",
+      "stream_url": "https://stream-13.mazana.tv/slagroriginal.m3u8s",
+      "logo": "",
+      "media_scene": "music",
+      "kids_safe": false,
+      "quality": "HD"
+    },
+    {
+      "id": "cz_ballcasterz",
+      "name": "Ballcasterz CZ",
+      "category": "sports",
+      "extra_categories": [
+        "cz"
+      ],
+      "country": "CZ",
+      "description": "Český basketbal, zápasy a sportovní magazíny",
+      "stream_url": "https://antik.streaming.tivio.studio/channels/yXDwkH0CbFfkhU7ZnHlT/index.m3u8",
+      "logo": "",
+      "media_scene": "sports",
+      "kids_safe": false,
+      "quality": "HD"
+    },
+    {
+      "id": "cz_praha",
+      "epg_id": "Praha TV.cz",
+      "name": "Praha TV",
+      "category": "cz",
+      "extra_categories": [
+        "news"
+      ],
+      "country": "CZ",
+      "description": "Metropolitní televize pro Prahu a střední Čechy (HD)",
+      "stream_url": "https://1977134029.rsc.cdn77.org/1977134029/index.m3u8",
+      "logo": "https://prahatv.eu/favicon.ico",
+      "media_scene": "ai",
+      "kids_safe": false,
+      "quality": "HD"
+    },
+    {
+      "id": "cz_polar",
+      "epg_id": "Polar TV.cz",
+      "name": "TV Polar",
+      "category": "cz",
+      "extra_categories": [
+        "news"
+      ],
+      "country": "CZ",
+      "description": "Moravskoslezská regionální televize (1080p)",
+      "stream_url": "https://stream.polar.cz/polar/polarlive-1/playlist.m3u8",
+      "logo": "",
+      "media_scene": "ai",
+      "kids_safe": false,
+      "quality": "1080p"
+    },
+    {
+      "id": "cz_brno1",
+      "epg_id": "TV Brno 1.cz",
+      "name": "TV Brno 1",
+      "category": "cz",
+      "extra_categories": [
+        "news"
+      ],
+      "country": "CZ",
+      "description": "Jihomoravská regionální televize (1080p)",
+      "stream_url": "https://stream.polar.cz/tvbrno1/tvbrno1live-1/playlist.m3u8",
+      "logo": "",
+      "media_scene": "ai",
+      "kids_safe": false,
+      "quality": "1080p"
+    },
+    {
+      "id": "cz_jtv",
+      "name": "Jihočeská TV (JTV)",
+      "category": "cz",
+      "extra_categories": [
+        "news"
+      ],
+      "country": "CZ",
+      "description": "Jihočeská regionální televize a zpravodajství (1080p)",
+      "stream_url": "https://vysilani.zaktv.cz/broadcast/hls/jtv/index.m3u8",
+      "logo": "",
+      "media_scene": "ai",
+      "kids_safe": false,
+      "quality": "1080p"
+    },
+    {
+      "id": "cz_plzen",
+      "epg_id": "ZAK TV.cz",
+      "name": "Plzeň TV",
+      "category": "cz",
+      "extra_categories": [
+        "news"
+      ],
+      "country": "CZ",
+      "description": "Západočeská regionální televize (1080p)",
+      "stream_url": "https://vysilani.zaktv.cz/broadcast/hls/ptv/index.m3u8",
+      "logo": "",
+      "media_scene": "ai",
+      "kids_safe": false,
+      "quality": "1080p"
+    },
+    {
+      "id": "cz_utv",
+      "name": "ÚTV (Ústecká TV)",
+      "category": "cz",
+      "extra_categories": [
+        "news"
+      ],
+      "country": "CZ",
+      "description": "Severočeská regionální televize pro Ústecký kraj (1080p)",
+      "stream_url": "https://vysilani.zaktv.cz/broadcast/hls/utv/index.m3u8",
+      "logo": "",
+      "media_scene": "ai",
+      "kids_safe": false,
+      "quality": "1080p"
+    },
+    {
+      "id": "cz_vctv",
+      "name": "Východočeská TV",
+      "category": "cz",
+      "extra_categories": [
+        "news"
+      ],
+      "country": "CZ",
+      "description": "Regionální zpravodajství z východních Čech (1080p)",
+      "stream_url": "https://stream.polar.cz/vctv/vctvlive-1/playlist.m3u8",
+      "logo": "",
+      "media_scene": "ai",
+      "kids_safe": false,
+      "quality": "1080p"
+    },
+    {
+      "id": "cz_jc1",
+      "name": "JC1 Jihočeská",
+      "category": "cz",
+      "extra_categories": [
+        "news"
+      ],
+      "country": "CZ",
+      "description": "Regionální zprávy a magazíny z jižních Čech (1080p)",
+      "stream_url": "https://stream.jc1.cz/hls/jc1.m3u8",
+      "logo": "",
+      "media_scene": "ai",
+      "kids_safe": false,
+      "quality": "1080p"
+    },
+    {
+      "id": "cz_elektrika",
+      "name": "Elektrika TV",
+      "category": "docs",
+      "extra_categories": [
+        "cz"
+      ],
+      "country": "CZ",
+      "description": "Česká technická a elektrotechnická televize (1080p)",
+      "stream_url": "https://rtmp.elektrika.cz/live/myStream.sdp/playlist.m3u8",
+      "logo": "",
+      "media_scene": "cinema",
+      "kids_safe": false,
+      "quality": "1080p"
+    },
+    {
+      "id": "sk_stvr1",
+      "stvr_code": "1",
+      "epg_id": "Jednotka.cz",
+      "name": "STVR Jednotka",
+      "category": "sk",
+      "extra_categories": [
+        "entertainment"
+      ],
+      "country": "SK",
+      "description": "Slovenská televízia 1 — filmy, seriály, zábava a správy (oficiální HD)",
+      "logo": "https://www.stvr.sk/favicon.ico",
+      "media_scene": "cinema",
+      "kids_safe": false,
+      "quality": "HD"
+    },
+    {
+      "id": "sk_stvr2",
+      "stvr_code": "2",
+      "epg_id": "Dvojka.cz",
+      "name": "STVR Dvojka",
+      "category": "sk",
+      "extra_categories": [
+        "docs"
+      ],
+      "country": "SK",
+      "description": "Slovenská televízia 2 — dokumenty, príroda, kultúra a rozprávky (HD)",
+      "logo": "https://www.stvr.sk/favicon.ico",
+      "media_scene": "cinema",
+      "kids_safe": false,
+      "quality": "HD"
+    },
+    {
+      "id": "sk_stvr24",
+      "stvr_code": "3",
+      "epg_id": "24.sk",
+      "name": "STVR :24",
+      "category": "sk",
+      "extra_categories": [
+        "news"
+      ],
+      "country": "SK",
+      "description": "Slovenský spravodajský kanál STVR 24/7 (oficiální HD)",
+      "logo": "https://www.stvr.sk/favicon.ico",
+      "media_scene": "ai",
+      "kids_safe": false,
+      "quality": "HD"
+    },
+    {
+      "id": "sk_stvr_sport",
+      "stvr_code": "15",
+      "epg_id": ":ŠPORT.HD.sk",
+      "name": "STVR :Šport",
+      "category": "sports",
+      "extra_categories": [
+        "sk"
+      ],
+      "country": "SK",
+      "description": "Živé športové prenosy STVR — hokej, futbal, lyžovanie a tenis (HD)",
+      "logo": "https://www.stvr.sk/favicon.ico",
+      "media_scene": "sports",
+      "kids_safe": false,
+      "quality": "HD"
+    },
+    {
+      "id": "sk_lifetv",
+      "name": "LifeTV SK",
+      "category": "sk",
+      "extra_categories": [
+        "docs"
+      ],
+      "country": "SK",
+      "description": "Slovenská rodinná a dokumentární televize (1080p)",
+      "stream_url": "https://lifetv.mpks.sk/s.m3u8",
+      "logo": "",
+      "media_scene": "cinema",
+      "kids_safe": false,
+      "quality": "1080p"
+    },
+    {
+      "id": "sk_panorama",
+      "name": "TV Panorama SK",
+      "category": "sk",
+      "extra_categories": [],
+      "country": "SK",
+      "description": "Slovenská regionální televize (1080p)",
+      "stream_url": "https://public.live.rebit.tv/live/20750f0b-e12d-4915-a4c3-47c5db9ccbf6/main.m3u8",
+      "logo": "",
+      "media_scene": "cinema",
+      "kids_safe": false,
+      "quality": "1080p"
+    },
+    {
+      "id": "sk_mtr",
+      "name": "MTR Ružomberok",
+      "category": "sk",
+      "extra_categories": [
+        "news"
+      ],
+      "country": "SK",
+      "description": "Městská televize Ružomberok (1080p)",
+      "stream_url": "https://cdnsk003.panaccess.com/local/Ruzomberok/index.m3u8",
+      "logo": "",
+      "media_scene": "ai",
+      "kids_safe": false,
+      "quality": "1080p"
+    },
+    {
+      "id": "sk_mocenok",
+      "name": "Televízia Močenok",
+      "category": "sk",
+      "extra_categories": [],
+      "country": "SK",
+      "description": "Slovenská regionální televize (720p)",
+      "stream_url": "https://5ca49f2417d90.streamlock.net/mocenok/livestream/playlist.m3u8",
+      "logo": "",
+      "media_scene": "cinema",
+      "kids_safe": false,
+      "quality": "720p"
+    },
+    {
+      "id": "sk_nrsr",
+      "name": "TV NRSR",
+      "category": "sk",
+      "extra_categories": [
+        "news"
+      ],
+      "country": "SK",
+      "description": "Přímé přenosy ze slovenské Národní rady (720p)",
+      "stream_url": "https://n11.stv.livebox.sk/stv-tv/stv4.stream/playlist.m3u8",
+      "logo": "",
+      "media_scene": "ai",
+      "kids_safe": false,
+      "quality": "720p"
+    },
+    {
+      "id": "sport_redbull",
+      "name": "Red Bull TV",
+      "category": "sports",
+      "extra_categories": [
+        "entertainment"
+      ],
+      "country": "INT",
+      "description": "Extrémní sporty, motorsport, MTB, snowboarding a živé eventy (1080p)",
+      "stream_url": "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8",
+      "logo": "https://www.redbull.com/favicon.ico",
+      "media_scene": "sports",
+      "kids_safe": false,
+      "quality": "1080p"
+    },
+    {
+      "id": "sport_yachting",
+      "name": "Yachting TV",
+      "category": "sports",
+      "extra_categories": [],
+      "country": "INT",
+      "description": "Jachting, regaty a vodní sporty v 1080p",
+      "stream_url": "https://streams2.sofast.tv/vglive-sk-461164/index.m3u8",
+      "logo": "",
+      "media_scene": "sports",
+      "kids_safe": false,
+      "quality": "1080p"
+    },
+    {
+      "id": "news_dw",
+      "name": "DW English",
+      "category": "news",
+      "extra_categories": [
+        "docs"
+      ],
+      "country": "DE",
+      "description": "Deutsche Welle — světové zprávy a dokumenty v angličtině (HD)",
+      "stream_url": "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8",
+      "logo": "https://www.dw.com/favicon.ico",
+      "media_scene": "ai",
+      "kids_safe": false,
+      "quality": "1080p"
+    },
+    {
+      "id": "news_france24",
+      "name": "France 24 English",
+      "category": "news",
+      "extra_categories": [],
+      "country": "FR",
+      "description": "Evropské a světové zpravodajství 24/7",
+      "stream_url": "https://live.france24.com/hls/live/2037218/F24_EN_HI_HLS/master_5000.m3u8",
+      "logo": "https://www.france24.com/favicon.ico",
+      "media_scene": "ai",
+      "kids_safe": false,
+      "quality": "1080p"
+    },
+    {
+      "id": "news_aljazeera",
+      "epg_id": "AlJazeera.cz",
+      "name": "Al Jazeera English",
+      "category": "news",
+      "extra_categories": [
+        "docs"
+      ],
+      "country": "INT",
+      "description": "Mezinárodní zpravodajství a dokumenty v HD",
+      "stream_url": "https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8",
+      "logo": "https://www.aljazeera.com/favicon.ico",
+      "media_scene": "ai",
+      "kids_safe": false,
+      "quality": "1080p"
+    },
+    {
+      "id": "news_bloomberg",
+      "epg_id": "Bloomberg.cz",
+      "name": "Bloomberg TV Europe",
+      "category": "news",
+      "extra_categories": [],
+      "country": "INT",
+      "description": "Světové ekonomické a finanční zpravodajství živě (HD)",
+      "stream_url": "https://www.bloomberg.com/media-manifest/streams/eu.m3u8",
+      "logo": "https://www.bloomberg.com/favicon.ico",
+      "media_scene": "ai",
+      "kids_safe": false,
+      "quality": "1080p"
+    },
+    {
+      "id": "doc_nasa",
+      "name": "NASA+ (Vesmír živě)",
+      "category": "docs",
+      "extra_categories": [
+        "kids"
+      ],
+      "country": "US",
+      "description": "Starty raket, živé pohledy z ISS a vesmírné dokumenty",
+      "stream_url": "https://ntv1.akamaized.net/hls/live/2014075/NASA-NTV1-HLS/master.m3u8",
+      "logo": "https://www.nasa.gov/favicon.ico",
+      "media_scene": "cinema",
+      "kids_safe": true,
+      "quality": "1080p"
+    }
+  ]
+}
