@@ -1,41 +1,134 @@
-/* KEK Cinema Web TV — Smart TV D-pad + Mobile + Desktop client (100% NAS-FREE!) */
+/* KEK Cinema Web TV v2.8 — Full Android-TV-Parity Client (100% NAS-FREE!) */
 (() => {
   "use strict";
-
   const $ = (id) => document.getElementById(id);
+
+  // Unified 6-tab order matching Android TV HomeShell (home_shell.dart) 1:1!
+  const ADULT_TABS = [
+    { id: "home", icon: "🏠", label: "Domů" },
+    { id: "search", icon: "🔍", label: "Hledat" },
+    { id: "livetv", icon: "📺", label: "Živá TV" },
+    { id: "audio", icon: "🎧", label: "Audio" },
+    { id: "my", icon: "🔖", label: "Moje" },
+    { id: "system", icon: "⚙️", label: "Systém" },
+  ];
+  const KIDS_TABS = [
+    { id: "home", icon: "✨", label: "Pohádky" },
+    { id: "search", icon: "🔍", label: "Hledat" },
+    { id: "livetv", icon: "📺", label: "Živá TV" },
+    { id: "audio", icon: "🎧", label: "Audio" },
+    { id: "games", icon: "🎮", label: "Hry" },
+    { id: "system", icon: "🔒", label: "Rodič" },
+  ];
+
+  const DEFAULT_PROFILES = [
+    { id: "karel", name: "Karel", color: "#6366f1", kids: false },
+    { id: "eva", name: "Eva", color: "#ec4899", kids: false },
+    { id: "karla", name: "Karla", color: "#14b8a6", kids: true },
+  ];
+
+  const SAGAS = [
+    { title: "⚡ Harry Potter (sága)", q: "Harry Potter", icon: "⚡" },
+    { title: "💍 Pán prstenů & Hobit", q: "Lord of the Rings", icon: "💍" },
+    { title: "🌌 Star Wars", q: "Star Wars", icon: "🌌" },
+    { title: "🕶️ Matrix", q: "The Matrix", icon: "🕶️" },
+    { title: "🤠 Indiana Jones", q: "Indiana Jones", icon: "🤠" },
+    { title: "🦖 Jurský park", q: "Jurassic Park", icon: "🦖" },
+    { title: "🦸 Avengers / Marvel", q: "Avengers", icon: "🦸" },
+  ];
+
+  const PRVNI_CTENI_STORIES = [
+    {
+      id: "kids_kocicka",
+      title: "🐱 Kočička Míca a klubíčko",
+      author: "První čtení (pro nejmenší)",
+      paragraphs: [
+        "Malá kočička Míca měla ráda červené klubíčko. Jednoho rána se klubíčko rozkutálelo po celé zahradě až k potůčku.",
+        "Míca běžela za ním a potkala ježka Tondu. „Ahoj Tondo, neviděl jsi moje klubíčko?“ zeptala se tiše.",
+        "Ježek se usmál a ukázal packou pod starý dub. Tam leželo klubíčko v měkkém mechu. Míca mu poděkovala a společně si hráli až do večera.",
+      ],
+    },
+    {
+      id: "kids_pejsek",
+      title: "🐶 Pejsek Alík a ztracená bačkora",
+      author: "První čtení (slabikování)",
+      paragraphs: [
+        "Ráno hledal Honzík svou modrou bačkoru. Pod postelí nebyla, ani u dveří. Najednou uslyšel tiché ťapání ze zahrady.",
+        "To pejsek Alík si půjčil bačkoru jako domeček pro plyšového medvídka. Honzík se zasmál, pohladil Alíka a dal medvídkovi vlastní pelíšek.",
+      ],
+    },
+    {
+      id: "kids_hvezdicka",
+      title: "⭐ O zvědavé hvězdičce",
+      author: "První čtení (na dobrou noc)",
+      paragraphs: [
+        "Vysoko na noční obloze svítila maličká hvězdička Bětka. Chtěla vědět, o čem se zdá dětem na zemi.",
+        "Snesla se k oknu a poslouchala pohádku o drakovi, který místo ohně chrlil barevné bubliny. Hvězdička se spokojeně vrátila na nebe a svítila dětem na klidný spánek.",
+      ],
+    },
+  ];
+
+  const THEMES = [
+    { cls: "theme-parchment", label: "📜 Pergamen" },
+    { cls: "theme-evening", label: "🕯️ Večerní" },
+    { cls: "theme-night", label: "🌙 Noční" },
+    { cls: "theme-light", label: "☀️ Světlý" },
+  ];
+
+  function loadJson(key, fallback) {
+    try { return JSON.parse(localStorage.getItem(key) || "null") ?? fallback; } catch { return fallback; }
+  }
+  function saveJson(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+  }
+
   const state = {
-    tab: "livetv",
-    kids: localStorage.getItem("kek_web_kids") === "1",
+    tab: "home",
+    profiles: loadJson("kek_w_profiles", DEFAULT_PROFILES),
+    profileId: localStorage.getItem("kek_w_profile_id") || "karel",
+    pin: localStorage.getItem("kek_w_pin") || "1234",
+    kids: localStorage.getItem("kek_w_kids") === "1",
     wsUser: localStorage.getItem("kek_web_ws_user") || "",
     wsToken: localStorage.getItem("kek_web_ws_token") || "",
+    customM3u: loadJson("kek_w_m3u", []),
+    tvMode: "channels", // "channels" | "epg"
     tvCat: "cz",
     tvChannels: [],
     tvCategories: [],
     epgChannelId: "ct_1",
-    epgData: null,
-    movieType: "movie",
-    movieGenre: "",
+    audioSub: "radios", // "radios" | "audiobooks" | "books"
+    searchScope: "movies",
     hls: null,
     activeVideoIdx: -1,
+    ttsAudio: null,
+    ttsQueue: [],
     reader: {
-      title: "",
-      author: "",
-      bookInfo: [],
-      pages: [],
-      pageIdx: 0,
-      themeIdx: 0,
-      fontSize: 20,
-      translated: false,
-      translatedPages: {},
-      speaking: false,
+      id: "", title: "", author: "", bookInfo: [], pages: [], pageIdx: 0,
+      themeIdx: 0, fontSize: 19, kidsSyllables: false, translated: false,
+      translatedPages: {}, speaking: false,
     },
   };
 
-  const THEMES = [
-    { cls: "theme-parchment", label: "📜 Pergamen" },
-    { cls: "theme-night", label: "🌙 Noční" },
-    { cls: "theme-light", label: "☀️ Světlý" },
-  ];
+  function activeProfile() {
+    return state.profiles.find((p) => p.id === state.profileId) || state.profiles[0];
+  }
+  function pKey(suffix) { return `kek_w_p_${state.profileId}_${suffix}`; }
+  function getFavorites() { return loadJson(pKey("favs"), []); }
+  function setFavorites(arr) { saveJson(pKey("favs"), arr.slice(0, 60)); }
+  function getHistory() { return loadJson(pKey("hist"), []); }
+  function pushHistory(item) {
+    const arr = getHistory().filter((x) => x.id !== item.id);
+    arr.unshift({ ...item, ts: Date.now() });
+    saveJson(pKey("hist"), arr.slice(0, 24));
+  }
+  function getStars() { return Number(localStorage.getItem(pKey("stars")) || "0"); }
+  function addStars(n) { localStorage.setItem(pKey("stars"), String(getStars() + n)); }
+  function getSavedBooks() { return loadJson(pKey("books"), []); }
+  function saveBookProgress(book) {
+    const arr = getSavedBooks().filter((b) => b.id !== book.id);
+    arr.unshift({ ...book, ts: Date.now() });
+    saveJson(pKey("books"), arr.slice(0, 20));
+  }
 
   function showToast(msg, ms = 3200) {
     const t = $("toast");
@@ -46,11 +139,7 @@
   }
 
   function esc(s) {
-    return String(s || "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
 
   async function apiGet(path) {
@@ -59,13 +148,8 @@
     if (!r.ok) throw new Error(data.error || `HTTP ${r.status}`);
     return data;
   }
-
   async function apiPost(path, body) {
-    const r = await fetch(path, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
-    });
+    const r = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
     const data = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(data.error || `HTTP ${r.status}`);
     return data;
@@ -86,47 +170,32 @@
   function activeContainer() {
     if (!$("videoOverlay").classList.contains("hidden")) return $("videoOverlay");
     if (!$("readerOverlay").classList.contains("hidden")) return $("readerOverlay");
+    if (!$("modalBackdrop").classList.contains("hidden")) return $("modalCard");
     return document.body;
   }
 
-  function moveFocusInDirection(dir) {
+  function moveFocus(dir) {
     const root = activeContainer();
     const items = getFocusable(root);
     if (!items.length) return;
     const cur = document.activeElement;
-    if (!cur || !items.includes(cur)) {
-      items[0].focus();
-      return;
-    }
-
+    if (!cur || !items.includes(cur)) { items[0].focus(); return; }
     const cr = cur.getBoundingClientRect();
-    const cx = cr.left + cr.width / 2;
-    const cy = cr.top + cr.height / 2;
-
-    let best = null;
-    let bestScore = Infinity;
+    const cx = cr.left + cr.width / 2, cy = cr.top + cr.height / 2;
+    let best = null, bestScore = Infinity;
     for (const el of items) {
       if (el === cur) continue;
       const r = el.getBoundingClientRect();
-      const ex = r.left + r.width / 2;
-      const ey = r.top + r.height / 2;
-      const dx = ex - cx;
-      const dy = ey - cy;
-
+      const dx = r.left + r.width / 2 - cx, dy = r.top + r.height / 2 - cy;
       if (dir === "left" && dx >= -6) continue;
       if (dir === "right" && dx <= 6) continue;
       if (dir === "up" && dy >= -6) continue;
       if (dir === "down" && dy <= 6) continue;
-
       const primary = dir === "left" || dir === "right" ? Math.abs(dx) : Math.abs(dy);
       const secondary = dir === "left" || dir === "right" ? Math.abs(dy) : Math.abs(dx);
       const score = primary + secondary * 2.4;
-      if (score < bestScore) {
-        bestScore = score;
-        best = el;
-      }
+      if (score < bestScore) { bestScore = score; best = el; }
     }
-
     if (best) {
       best.focus({ preventScroll: false });
       best.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
@@ -134,67 +203,50 @@
   }
 
   document.addEventListener("keydown", (e) => {
-    const key = e.key;
-    const code = e.keyCode || e.which;
+    const key = e.key, code = e.keyCode || e.which;
     const isInput = document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
-
-    // Back key: Escape, Samsung Tizen 10009, LG webOS 461, or Backspace outside input
     if (key === "Escape" || code === 10009 || code === 461 || (key === "Backspace" && !isInput)) {
-      if (!$("videoOverlay").classList.contains("hidden")) {
-        e.preventDefault();
-        closeVideo();
-        return;
-      }
-      if (!$("readerOverlay").classList.contains("hidden")) {
-        e.preventDefault();
-        closeReader();
-        return;
-      }
+      if (!$("videoOverlay").classList.contains("hidden")) { e.preventDefault(); closeVideo(); return; }
+      if (!$("readerOverlay").classList.contains("hidden")) { e.preventDefault(); closeReader(); return; }
+      if (!$("modalBackdrop").classList.contains("hidden")) { e.preventDefault(); closeModal(); return; }
       return;
     }
-
-    // Reader quick page turn when paper is focused
-    if (!$("readerOverlay").classList.contains("hidden") && !isInput) {
-      if (key === "ArrowRight" && document.activeElement === $("readerPaper")) {
-        e.preventDefault();
-        turnReaderPage(1);
-        return;
-      }
-      if (key === "ArrowLeft" && document.activeElement === $("readerPaper")) {
-        e.preventDefault();
-        turnReaderPage(-1);
-        return;
-      }
+    if (!$("readerOverlay").classList.contains("hidden") && !isInput && document.activeElement === $("readerPaper")) {
+      if (key === "ArrowRight") { e.preventDefault(); turnReaderPage(1); return; }
+      if (key === "ArrowLeft") { e.preventDefault(); turnReaderPage(-1); return; }
     }
-
     if (isInput && (key === "ArrowLeft" || key === "ArrowRight")) return;
-
-    if (key === "ArrowLeft") { e.preventDefault(); moveFocusInDirection("left"); }
-    else if (key === "ArrowRight") { e.preventDefault(); moveFocusInDirection("right"); }
-    else if (key === "ArrowUp") { e.preventDefault(); moveFocusInDirection("up"); }
-    else if (key === "ArrowDown") { e.preventDefault(); moveFocusInDirection("down"); }
+    if (key === "ArrowLeft") { e.preventDefault(); moveFocus("left"); }
+    else if (key === "ArrowRight") { e.preventDefault(); moveFocus("right"); }
+    else if (key === "ArrowUp") { e.preventDefault(); moveFocus("up"); }
+    else if (key === "ArrowDown") { e.preventDefault(); moveFocus("down"); }
   });
 
   // -------------------------------------------------------------------------
-  // Video Player (HLS.js + Native HLS + Proxy fallback)
+  // Modal, Video Player (HLS + Subtitles) & Audio Dock
   // -------------------------------------------------------------------------
-  function destroyHls() {
-    if (state.hls) {
-      try { state.hls.destroy(); } catch {}
-      state.hls = null;
-    }
+  function openModal(title, html) {
+    $("modalTitle").textContent = title;
+    $("modalBody").innerHTML = html;
+    $("modalBackdrop").classList.remove("hidden");
+    $("modalCloseBtn").focus();
   }
+  function closeModal() { $("modalBackdrop").classList.add("hidden"); }
+  $("modalCloseBtn").onclick = closeModal;
+  $("modalBackdrop").onclick = (e) => { if (e.target === $("modalBackdrop")) closeModal(); };
 
+  function destroyHls() { if (state.hls) { try { state.hls.destroy(); } catch {} state.hls = null; } }
   function closeVideo() {
     destroyHls();
     const v = $("videoEl");
     v.pause();
+    v.innerHTML = "";
     v.removeAttribute("src");
     v.load();
     $("videoOverlay").classList.add("hidden");
   }
 
-  function openVideoStream({ title, subtitle = "", url, fallbackUrl = "", channelIdx = -1 }) {
+  function openVideoStream({ title, subtitle = "", url, fallbackUrl = "", channelIdx = -1, subtitles = [] }) {
     closeAudio();
     destroyHls();
     state.activeVideoIdx = channelIdx;
@@ -202,195 +254,564 @@
     $("videoSub").textContent = subtitle;
     $("videoPrevChBtn").classList.toggle("hidden", channelIdx < 0);
     $("videoNextChBtn").classList.toggle("hidden", channelIdx < 0);
+    const subSel = $("videoSubSelect");
+    subSel.classList.toggle("hidden", !subtitles.length);
+    subSel.innerHTML = `<option value="">Titulky: Vyp</option>` + subtitles.map((s, i) => `<option value="${i}">${esc(s.label)}</option>`).join("");
+
     $("videoStatus").textContent = "Načítám stream…";
     $("videoStatus").classList.remove("hidden");
     $("videoOverlay").classList.remove("hidden");
     $("videoCloseBtn").focus();
 
     const v = $("videoEl");
-    let triedFallback = false;
+    v.innerHTML = "";
+    subtitles.forEach((s, idx) => {
+      const tr = document.createElement("track");
+      tr.kind = "subtitles";
+      tr.label = s.label;
+      tr.srclang = s.lang;
+      tr.src = s.vtt_url;
+      if (idx === 0 && s.lang === "cs") tr.default = true;
+      v.appendChild(tr);
+    });
+    if (subtitles.length && subtitles[0].lang === "cs") subSel.value = "0";
+    subSel.onchange = () => {
+      for (let i = 0; i < v.textTracks.length; i++) {
+        v.textTracks[i].mode = subSel.value === String(i) ? "showing" : "disabled";
+      }
+    };
 
+    let triedFallback = false;
     const attach = (src) => {
       destroyHls();
       const isHls = src.includes(".m3u8") || src.includes("/api/hls-proxy");
       if (isHls && window.Hls && window.Hls.isSupported()) {
-        const hls = new window.Hls({ enableWorker: true, lowLatencyMode: false });
+        const hls = new window.Hls({ enableWorker: true });
         state.hls = hls;
         hls.loadSource(src);
         hls.attachMedia(v);
-        hls.on(window.Hls.Events.MANIFEST_PARSED, () => {
-          $("videoStatus").classList.add("hidden");
-          v.play().catch(() => {});
-        });
+        hls.on(window.Hls.Events.MANIFEST_PARSED, () => { $("videoStatus").classList.add("hidden"); v.play().catch(() => {}); });
         hls.on(window.Hls.Events.ERROR, (_ev, data) => {
           if (data.fatal) {
-            if (!triedFallback && fallbackUrl && src !== fallbackUrl) {
-              triedFallback = true;
-              $("videoStatus").textContent = "Přepínám na kompatibilní TV proxy stream…";
-              attach(fallbackUrl);
-            } else {
-              $("videoStatus").textContent = "Stream se nepodařilo spustit (může být blokován pro tento prohlížeč nebo geo-omezen).";
-            }
+            if (!triedFallback && fallbackUrl && src !== fallbackUrl) { triedFallback = true; attach(fallbackUrl); }
+            else $("videoStatus").textContent = "Stream se nepodařilo spustit (může být blokován pro tento prohlížeč).";
           }
         });
       } else {
         v.src = src;
         v.onloadeddata = () => $("videoStatus").classList.add("hidden");
         v.onerror = () => {
-          if (!triedFallback && fallbackUrl && src !== fallbackUrl) {
-            triedFallback = true;
-            attach(fallbackUrl);
-          } else {
-            $("videoStatus").textContent = "Tento formát videa prohlížeč TV nepodporuje — zkuste MP4 verzi nebo Android TV aplikaci.";
-          }
+          if (!triedFallback && fallbackUrl && src !== fallbackUrl) { triedFallback = true; attach(fallbackUrl); }
+          else $("videoStatus").textContent = "Tento formát videa prohlížeč TV nepodporuje — zkuste MP4 verzi nebo nativní Android TV appku.";
         };
         v.play().catch(() => {});
       }
     };
-
     attach(url);
   }
 
-  async function playLiveChannelByIndex(idx) {
-    const ch = state.tvChannels[idx];
-    if (!ch) return;
-    showToast(`📺 Ladím ${ch.name}…`, 2000);
-    try {
-      const res = await apiGet(`/api/livetv/resolve?id=${encodeURIComponent(ch.id)}`);
-      // Use proxy_url first for ČT/CORS-strict streams, fallback to direct_url
-      const primary = ch.source === "ct" ? res.proxy_url : res.direct_url;
-      const secondary = ch.source === "ct" ? res.direct_url : res.proxy_url;
-      openVideoStream({
-        title: `📺 ${res.name} (${res.quality})`,
-        subtitle: res.description,
-        url: primary,
-        fallbackUrl: secondary,
-        channelIdx: idx,
-      });
-    } catch (e) {
-      showToast(e.message, 4500);
-    }
-  }
-
-  // -------------------------------------------------------------------------
-  // Audio Dock (Radios & Audiobooks)
-  // -------------------------------------------------------------------------
   function playAudio(title, sub, url) {
-    const dock = $("audioDock");
-    const el = $("audioEl");
     $("audioTitle").textContent = title;
     $("audioSub").textContent = sub;
-    dock.classList.remove("hidden");
-    el.src = url;
-    el.play().catch(() => {});
+    $("audioDock").classList.remove("hidden");
+    $("audioEl").src = url;
+    $("audioEl").play().catch(() => {});
   }
-
   function closeAudio() {
-    const el = $("audioEl");
-    el.pause();
-    el.removeAttribute("src");
+    $("audioEl").pause();
+    $("audioEl").removeAttribute("src");
     $("audioDock").classList.add("hidden");
   }
 
   // -------------------------------------------------------------------------
-  // Tab 1: Live TV
+  // Left Rail & Profile Switcher (Unified 1:1 with Android TV!)
   // -------------------------------------------------------------------------
-  async function renderLiveTv(cat = state.tvCat) {
-    state.tvCat = cat;
-    $("stageTitle").textContent = "📺 Živá TV zdarma";
-    $("stageActions").innerHTML = "";
-    $("stageBody").innerHTML = `<div class="loading">Načítám TV stanice…</div>`;
-    try {
-      const data = await apiGet(`/api/livetv/channels?category=${encodeURIComponent(cat)}&kids=${state.kids}`);
-      state.tvChannels = data.channels || [];
-      state.tvCategories = data.categories || [];
-      $("stageBadge").textContent = `${state.tvChannels.length} stanic`;
+  function renderRail() {
+    const prof = activeProfile();
+    $("railAvatar").textContent = (prof.name || "K")[0].toUpperCase();
+    $("railAvatar").style.background = prof.color || "#6366f1";
+    $("railProfileName").textContent = prof.name;
+    $("railModeSub").textContent = state.kids ? "👶 Dětský režim" : "Web TV • bez NASu";
+    const kb = $("kidsToggleBtn");
+    kb.textContent = state.kids ? "👶 Dětský režim: ZAP" : "👶 Dětský režim: VYP";
+    kb.classList.toggle("on", state.kids);
 
-      const chips = state.tvCategories
-        .map((c) => `<button class="chip ${c.id === cat ? "active" : ""}" data-cat="${esc(c.id)}" tabindex="0">${esc(c.label)}</button>`)
-        .join("");
+    const tabs = state.kids ? KIDS_TABS : ADULT_TABS;
+    if (!tabs.some((t) => t.id === state.tab)) state.tab = tabs[0].id;
+    $("railNav").innerHTML = tabs
+      .map((t) => `<button class="rail-btn ${t.id === state.tab ? "active" : ""}" data-tab="${t.id}" tabindex="0"><span>${t.icon}</span><em>${esc(t.label)}</em></button>`)
+      .join("");
+    $("railNav").querySelectorAll(".rail-btn").forEach((b) => { b.onclick = () => switchTab(b.dataset.tab); });
+  }
 
-      const cards = state.tvChannels
-        .map(
-          (ch, idx) => `
-          <button class="card ch-card" data-ch-idx="${idx}" tabindex="0">
-            <div class="ch-logo">${ch.logo ? `<img src="${esc(ch.logo)}" alt="" loading="lazy" onerror="this.remove()" />` : "📺"}</div>
-            <div class="ch-meta">
-              <div class="ch-top">
-                <strong>${esc(ch.name)}</strong>
-                <span class="q-tag">${esc(ch.quality || "HD")}</span>
-              </div>
-              <small>${esc(ch.description || "Živé internetové vysílání")}</small>
+  function openProfilePicker() {
+    openModal("👨‍👩‍👧 Přepnout rodinný profil", `
+      <p style="color:#94a3b8;margin-top:0;">Každý profil má vlastní rozkoukané filmy, oblíbené, rozečtené knihy i dětské hvězdičky (uloženo lokálně v tomto prohlížeči).</p>
+      <div class="list-stack" style="margin-bottom:14px;">
+        ${state.profiles.map((p) => `
+          <button class="list-item" data-pick-prof="${esc(p.id)}" tabindex="0">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <span class="profile-avatar" style="background:${esc(p.color)};width:34px;height:34px;font-size:14px;">${esc(p.name[0].toUpperCase())}</span>
+              <div><strong>${esc(p.name)}</strong><small style="display:block;color:#94a3b8;">${p.kids ? "👶 Dětský profil" : "Dospělý profil"}</small></div>
             </div>
-          </button>`
-        )
-        .join("");
+            <span class="q-tag">${p.id === state.profileId ? "Aktivní" : "Přepnout"}</span>
+          </button>`).join("")}
+      </div>
+      <form id="addProfForm" class="search-row" style="margin-bottom:0;">
+        <input class="input" id="newProfName" placeholder="Přidat nový profil (např. Honza)…" required />
+        <button class="btn btn-primary" type="submit" tabindex="0">+ Přidat</button>
+      </form>
+    `);
+    $("modalBody").querySelectorAll("[data-pick-prof]").forEach((b) => {
+      b.onclick = () => {
+        const chosen = state.profiles.find((p) => p.id === b.dataset.pickProf);
+        if (!chosen) return;
+        if (state.kids && !chosen.kids) {
+          const entered = prompt("Zadej rodičovský PIN pro opuštění Dětského režimu (výchozí 1234):");
+          if (entered !== state.pin) { showToast("Nesprávný PIN."); return; }
+        }
+        state.profileId = chosen.id;
+        state.kids = !!chosen.kids;
+        localStorage.setItem("kek_w_profile_id", chosen.id);
+        localStorage.setItem("kek_w_kids", state.kids ? "1" : "0");
+        closeModal();
+        renderRail();
+        switchTab("home");
+      };
+    });
+    $("addProfForm").onsubmit = (e) => {
+      e.preventDefault();
+      const name = $("newProfName").value.trim();
+      if (!name) return;
+      const id = "p_" + Date.now();
+      state.profiles.push({ id, name, color: "#0ea5e9", kids: false });
+      saveJson("kek_w_profiles", state.profiles);
+      openProfilePicker();
+    };
+  }
+  $("railProfileBtn").onclick = openProfilePicker;
+
+  // -------------------------------------------------------------------------
+  // TAB 0: 🏠 Domů / ✨ Pohádky (Netflix Hero + Horizontal Rails + Sagas!)
+  // -------------------------------------------------------------------------
+  function posterCardHtml(it, rank = 0) {
+    return `
+      <button class="card poster-card" data-open-id="${esc(it.id)}" data-open-type="${esc(it.type || "movie")}" data-open-title="${esc(it.title)}" data-open-year="${esc(it.year || "")}" data-open-poster="${esc(it.poster || "")}" tabindex="0">
+        ${rank ? `<span class="rank-badge">#${rank}</span>` : ""}
+        ${it.poster ? `<img class="poster-img" src="${esc(it.poster)}" alt="${esc(it.title)}" loading="lazy" />` : `<div class="poster-img"></div>`}
+        <div class="poster-info">
+          <strong>${esc(it.title)}</strong>
+          <small>${esc([it.year, it.rating ? `⭐ ${it.rating}` : ""].filter(Boolean).join(" • "))}</small>
+        </div>
+      </button>`;
+  }
+
+  function wirePosterCards(root) {
+    root.querySelectorAll("[data-open-id]").forEach((b) => {
+      b.onclick = () => openTitleDetail({
+        id: b.dataset.openId,
+        type: b.dataset.openType,
+        title: b.dataset.openTitle,
+        year: b.dataset.openYear,
+        poster: b.dataset.openPoster,
+      });
+    });
+  }
+
+  async function renderHome() {
+    $("stageTitle").textContent = state.kids ? "✨ Pohádky & Rodinné filmy" : "🏠 Domů — KEK Cinema";
+    $("stageBadge").textContent = state.kids ? "Bezpečný dětský výběr" : "Filmy • Seriály • Ságy";
+    $("stageActions").innerHTML = `
+      <button class="btn btn-secondary" id="homeQuickTv" tabindex="0">📺 Živá TV</button>
+      <button class="btn btn-secondary" id="homeQuickBooks" tabindex="0">📚 Knihy</button>
+    `;
+    $("homeQuickTv").onclick = () => switchTab("livetv");
+    $("homeQuickBooks").onclick = () => { state.audioSub = "books"; switchTab("audio"); };
+    $("stageBody").innerHTML = `<div class="loading">Připravuji výběr pro ${esc(activeProfile().name)}…</div>`;
+
+    try {
+      const [topMovies, topSeries, familyMovies] = await Promise.all([
+        apiGet(`/api/discover?type=movie&genre=${state.kids ? "Animation" : ""}`),
+        apiGet(`/api/discover?type=series&genre=${state.kids ? "Family" : ""}`),
+        apiGet(`/api/discover?type=movie&genre=${state.kids ? "Family" : "Action"}`),
+      ]);
+      const movies = topMovies.items || [];
+      const series = topSeries.items || [];
+      const row3 = familyMovies.items || [];
+      const hero = movies[0] || row3[0];
+      const hist = getHistory();
+      const favs = getFavorites();
+
+      const heroHtml = hero ? `
+        <div class="hero" style="background-image:url('${esc(hero.background || hero.poster)}')">
+          <div class="hero-inner">
+            <div class="hero-meta">
+              <span>${state.kids ? "✨ DOPORUČENÁ POHÁDKA" : "🔥 DOPORUČUJEME DNES"}</span>
+              ${hero.year ? `<span>• ${esc(hero.year)}</span>` : ""}
+              ${hero.rating ? `<span>• ⭐ ${esc(hero.rating)}</span>` : ""}
+            </div>
+            <h2>${esc(hero.title)}</h2>
+            <p>${esc(hero.description || "Otevři detail pro výběr zdroje, českých titulků nebo epizod.")}</p>
+            <div class="hero-btns">
+              <button class="btn btn-primary" id="heroPlayBtn" tabindex="0">▶ Přehrát / Zdroje</button>
+              <button class="btn btn-secondary" id="heroFavBtn" tabindex="0">❤️ Oblíbené</button>
+            </div>
+          </div>
+        </div>` : "";
+
+      const histHtml = hist.length ? `
+        <div class="row-section">
+          <h3 class="row-title">⏱️ Pokračovat ve sledování</h3>
+          <div class="h-rail">${hist.map((it) => posterCardHtml(it)).join("")}</div>
+        </div>` : "";
+
+      const favHtml = favs.length ? `
+        <div class="row-section">
+          <h3 class="row-title">❤️ Oblíbené (${esc(activeProfile().name)})</h3>
+          <div class="h-rail">${favs.map((it) => posterCardHtml(it)).join("")}</div>
+        </div>` : "";
+
+      const sagasHtml = !state.kids ? `
+        <div class="row-section">
+          <h3 class="row-title">🧭 Chronologické ságy &amp; Kolekce</h3>
+          <div class="chip-bar">${SAGAS.map((s) => `<button class="chip" data-saga-q="${esc(s.q)}" tabindex="0">${esc(s.title)}</button>`).join("")}</div>
+        </div>` : "";
 
       $("stageBody").innerHTML = `
-        <div class="chip-bar" id="tvChipBar">${chips}</div>
-        <div class="grid-channels">${cards || '<div class="empty">Žádné stanice v této kategorii.</div>'}</div>
+        ${heroHtml}
+        ${histHtml}
+        ${favHtml}
+        <div class="row-section">
+          <h3 class="row-title">${state.kids ? "🦄 Animované pohádky" : "🏆 TOP 10 Filmy"}</h3>
+          <div class="h-rail">${movies.slice(0, 12).map((it, i) => posterCardHtml(it, i < 10 ? i + 1 : 0)).join("")}</div>
+        </div>
+        ${sagasHtml}
+        <div class="row-section">
+          <h3 class="row-title">${state.kids ? "👨‍👩‍👧 Rodinné filmy" : "💥 Akční & Dobrodružné"}</h3>
+          <div class="h-rail">${row3.slice(0, 14).map((it) => posterCardHtml(it)).join("")}</div>
+        </div>
+        <div class="row-section">
+          <h3 class="row-title">${state.kids ? "📺 Dětské seriály" : "📺 Populární seriály"}</h3>
+          <div class="h-rail">${series.slice(0, 14).map((it) => posterCardHtml(it)).join("")}</div>
+        </div>
       `;
 
-      $("tvChipBar").querySelectorAll(".chip").forEach((b) => {
-        b.onclick = () => renderLiveTv(b.dataset.cat);
-      });
-      $("stageBody").querySelectorAll("[data-ch-idx]").forEach((b) => {
-        b.onclick = () => playLiveChannelByIndex(Number(b.dataset.chIdx));
+      wirePosterCards($("stageBody"));
+      if (hero && $("heroPlayBtn")) $("heroPlayBtn").onclick = () => openTitleDetail(hero);
+      if (hero && $("heroFavBtn")) $("heroFavBtn").onclick = () => toggleFavorite(hero);
+      $("stageBody").querySelectorAll("[data-saga-q]").forEach((b) => {
+        b.onclick = () => { state.searchScope = "webshare"; switchTab("search", b.dataset.sagaQ); };
       });
     } catch (e) {
-      $("stageBody").innerHTML = `<div class="empty">Chyba načtení: ${esc(e.message)}</div>`;
+      $("stageBody").innerHTML = `<div class="empty">Chyba načtení Domů: ${esc(e.message)}</div>`;
+    }
+  }
+
+  function toggleFavorite(item) {
+    const favs = getFavorites();
+    const exists = favs.some((x) => x.id === item.id);
+    if (exists) {
+      setFavorites(favs.filter((x) => x.id !== item.id));
+      showToast(`Odebráno z oblíbených: ${item.title}`);
+    } else {
+      favs.unshift({ id: item.id, type: item.type || "movie", title: item.title, year: item.year || "", poster: item.poster || "", rating: item.rating || "" });
+      setFavorites(favs);
+      showToast(`❤️ Přidáno do oblíbených: ${item.title}`);
     }
   }
 
   // -------------------------------------------------------------------------
-  // Tab 2: 2-Pane TV Program (EPG)
+  // Movie / Series Detail Modal (Episodes + Webshare MP4 + ZIP Peek + CZ Subtitles)
   // -------------------------------------------------------------------------
-  async function renderEpg(selectedId = state.epgChannelId) {
-    state.epgChannelId = selectedId;
-    $("stageTitle").textContent = "📅 TV Program (EPG)";
-    $("stageBadge").textContent = "Česká televize živý rozpis";
-    $("stageActions").innerHTML = "";
+  async function openTitleDetail(item) {
+    openModal(item.title, `<div class="loading">Načítám detail, epizody, titulky a zdroje…</div>`);
+    let meta = item;
+    if (/^tt\d+/i.test(item.id || "")) {
+      try { meta = await apiGet(`/api/discover/meta?type=${item.type || "movie"}&id=${encodeURIComponent(item.id)}`); } catch {}
+    }
+    const isFav = getFavorites().some((x) => x.id === meta.id);
+    const seasons = [...new Set((meta.videos || []).map((v) => v.season))].sort((a, b) => a - b);
 
-    if (!state.tvChannels.length) {
-      const data = await apiGet(`/api/livetv/channels?category=cz&kids=${state.kids}`).catch(() => ({ channels: [] }));
-      state.tvChannels = data.channels || [];
+    $("modalTitle").textContent = `${meta.title}${meta.year ? ` (${meta.year})` : ""}`;
+    $("modalBody").innerHTML = `
+      <div style="display:flex;gap:18px;flex-wrap:wrap;margin-bottom:16px;">
+        ${meta.poster ? `<img src="${esc(meta.poster)}" style="width:140px;border-radius:12px;object-fit:cover;" />` : ""}
+        <div style="flex:1;min-width:240px;">
+          <div style="color:#93c5fd;font-size:13px;font-weight:700;margin-bottom:6px;">
+            ${esc([meta.year, meta.runtime, meta.rating ? `⭐ ${meta.rating}` : "", (meta.genres || []).slice(0, 3).join(", ")].filter(Boolean).join(" • "))}
+          </div>
+          <p style="margin:0 0 10px;color:#cbd5e1;font-size:13.5px;line-height:1.5;">${esc(meta.description || "Popis není k dispozici.")}</p>
+          ${meta.cast?.length ? `<div style="font-size:12px;color:#94a3b8;margin-bottom:10px;">🎭 ${esc(meta.cast.join(", "))}</div>` : ""}
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-primary" id="detFavBtn" tabindex="0">${isFav ? "💔 Odebrat z oblíbených" : "❤️ Přidat do oblíbených"}</button>
+            <button class="btn btn-secondary" id="detSearchWsBtn" tabindex="0">☁️ Hledat na Webshare</button>
+          </div>
+        </div>
+      </div>
+      ${seasons.length ? `
+        <div style="margin-bottom:14px;">
+          <div class="chip-bar" id="detSeasonBar">
+            ${seasons.map((s, i) => `<button class="chip ${i === 0 ? "active" : ""}" data-season="${s}" tabindex="0">Série ${s}</button>`).join("")}
+          </div>
+          <div class="list-stack" id="detEpList" style="max-height:210px;overflow-y:auto;"></div>
+        </div>` : ""}
+      <div id="detSources"><div class="loading">Hledám dostupné zdroje na Webshare (MP4 řadím první)…</div></div>
+    `;
+
+    $("detFavBtn").onclick = () => {
+      toggleFavorite(meta);
+      const nowFav = getFavorites().some((x) => x.id === meta.id);
+      $("detFavBtn").textContent = nowFav ? "💔 Odebrat z oblíbených" : "❤️ Přidat do oblíbených";
+    };
+
+    const loadSources = async (queryStr, subId) => {
+      const box = $("detSources");
+      box.innerHTML = `<div class="loading">Hledám „${esc(queryStr)}“ na Webshare…</div>`;
+      const [wsRes, subRes] = await Promise.all([
+        apiPost("/api/webshare/search", { q: queryStr, token: state.wsToken, category: "video" }).catch(() => ({ items: [] })),
+        subId ? apiGet(`/api/subtitles?type=${meta.type || "movie"}&id=${encodeURIComponent(subId)}`).catch(() => ({ subtitles: [] })) : Promise.resolve({ subtitles: [] }),
+      ]);
+      const files = wsRes.items || [];
+      const subs = subRes.subtitles || [];
+      if (!files.length) {
+        box.innerHTML = `<div class="empty">Pro „${esc(queryStr)}“ nebyly na Webshare nalezeny soubory.</div>`;
+        return;
+      }
+      box.innerHTML = `
+        <div style="margin-bottom:8px;font-size:13px;color:#93c5fd;font-weight:700;">
+          ☁️ Nalezeno ${files.length} zdrojů ${subs.length ? `• 🇨🇿 ${subs.length} titulků připraveno` : ""}
+        </div>
+        <div class="list-stack">
+          ${files.slice(0, 14).map((f) => `
+            <div class="list-item" style="flex-wrap:wrap;">
+              <button class="btn btn-ghost" style="flex:1;text-align:left;padding:2px 4px;border:none;" data-play-ws="${esc(f.ident)}" data-play-name="${esc(f.name)}" tabindex="0">
+                <strong style="display:block;word-break:break-word;">▶ ${esc(f.name)}</strong>
+                <small style="color:#94a3b8;">${esc(f.sizeLabel)} ${(f.tags || []).map((t) => `<span class="tag-mini">${esc(t)}</span>`).join("")}</small>
+              </button>
+              <div style="display:flex;gap:6px;align-items:center;">
+                ${f.isZip ? `<button class="btn btn-secondary" data-zip-peek="${esc(f.ident)}" tabindex="0">🔍 Co je uvnitř</button>` : ""}
+                <span class="${f.browserPlayable ? "pill-mp4" : "pill-mkv"}">${f.browserPlayable ? "✅ MP4 (TV)" : "MKV"}</span>
+              </div>
+            </div>`).join("")}
+        </div>
+      `;
+      box.querySelectorAll("[data-play-ws]").forEach((btn) => {
+        btn.onclick = async () => {
+          if (!state.wsToken) { showToast("Přihlas se svým Webshare účtem v ⚙️ Systém.", 4000); closeModal(); switchTab("system"); return; }
+          showToast("Získávám Webshare stream…", 2000);
+          try {
+            const res = await apiPost("/api/webshare/link", { ident: btn.dataset.playWs, token: state.wsToken });
+            pushHistory({ id: meta.id, type: meta.type, title: meta.title, year: meta.year, poster: meta.poster, rating: meta.rating });
+            closeModal();
+            openVideoStream({ title: btn.dataset.playName, subtitle: meta.title, url: res.link, subtitles: subs });
+          } catch (err) { showToast(err.message, 4500); }
+        };
+      });
+      box.querySelectorAll("[data-zip-peek]").forEach((btn) => {
+        btn.onclick = async () => {
+          showToast("🔍 Nakukuji do ZIP archivu bez stahování…", 2000);
+          try {
+            const p = await apiPost("/api/webshare/zip_peek", { ident: btn.dataset.zipPeek, token: state.wsToken });
+            const list = (p.entries || []).slice(0, 12).map((e) => e.name).join(" • ");
+            showToast(list ? `📦 Obsah ZIP: ${list}` : (p.description || "Archiv neobsahuje čitelný seznam."), 6500);
+          } catch (e) { showToast(e.message); }
+        };
+      });
+    };
+
+    const renderSeasonEps = (sNum) => {
+      const eps = (meta.videos || []).filter((v) => v.season === sNum);
+      $("detEpList").innerHTML = eps.map((ep) => `
+        <button class="list-item" data-ep-s="${ep.season}" data-ep-e="${ep.episode}" tabindex="0">
+          <div><strong>S${String(ep.season).padStart(2, "0")}E${String(ep.episode).padStart(2, "0")} • ${esc(ep.title)}</strong></div>
+          <span class="q-tag">Hledat zdroje</span>
+        </button>`).join("");
+      $("detEpList").querySelectorAll("[data-ep-s]").forEach((b) => {
+        b.onclick = () => {
+          const code = `S${String(b.dataset.epS).padStart(2, "0")}E${String(b.dataset.epE).padStart(2, "0")}`;
+          loadSources(`${meta.title} ${code}`, `${meta.id}:${b.dataset.epS}:${b.dataset.epE}`);
+        };
+      });
+    };
+
+    if (seasons.length) {
+      renderSeasonEps(seasons[0]);
+      $("detSeasonBar").querySelectorAll("[data-season]").forEach((b) => {
+        b.onclick = () => {
+          $("detSeasonBar").querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
+          b.classList.add("active");
+          renderSeasonEps(Number(b.dataset.season));
+        };
+      });
     }
-    const epgChs = state.tvChannels.filter((c) => c.source === "ct");
-    const list = epgChs.length ? epgChs : state.tvChannels.slice(0, 10);
-    if (!list.some((c) => c.id === selectedId) && list.length) {
-      state.epgChannelId = list[0].id;
+    $("detSearchWsBtn").onclick = () => loadSources(`${meta.title} ${meta.year || ""}`.trim(), meta.id);
+    loadSources(`${meta.title} ${meta.year || ""}`.trim(), meta.id);
+  }
+
+  // -------------------------------------------------------------------------
+  // TAB 1: 🔍 Hledat (Movies, Webshare, Books, Radios in one place!)
+  // -------------------------------------------------------------------------
+  async function renderSearch(initialQuery = "") {
+    $("stageTitle").textContent = "🔍 Hledat vše";
+    $("stageBadge").textContent = "Filmy • Webshare • Knihy • Rádia";
+    $("stageActions").innerHTML = "";
+    $("stageBody").innerHTML = `
+      <div class="chip-bar" id="srScopeBar">
+        <button class="chip ${state.searchScope === "movies" ? "active" : ""}" data-sc="movies" tabindex="0">🎬 Filmy &amp; Seriály</button>
+        <button class="chip ${state.searchScope === "webshare" ? "active" : ""}" data-sc="webshare" tabindex="0">☁️ Webshare (MP4/MKV)</button>
+        <button class="chip ${state.searchScope === "books" ? "active" : ""}" data-sc="books" tabindex="0">📚 E-knihy (MLP + Webshare)</button>
+        <button class="chip ${state.searchScope === "radios" ? "active" : ""}" data-sc="radios" tabindex="0">📻 Rádia</button>
+      </div>
+      <form class="search-row" id="srForm">
+        <input class="input" id="srInput" type="search" value="${esc(initialQuery)}" placeholder="Zadej název filmu, seriálu, knihy, autora nebo rádia…" />
+        <button class="btn btn-primary" type="submit" tabindex="0">🔍 Hledat</button>
+      </form>
+      <div id="srResults"><div class="empty">Zadej dotaz a stiskni Hledat.</div></div>
+    `;
+
+    const runSearch = async (q) => {
+      if (!q) return;
+      const box = $("srResults");
+      box.innerHTML = `<div class="loading">Hledám „${esc(q)}“…</div>`;
+      try {
+        if (state.searchScope === "movies") {
+          const [m, s] = await Promise.all([
+            apiGet(`/api/discover?type=movie&q=${encodeURIComponent(q)}`),
+            apiGet(`/api/discover?type=series&q=${encodeURIComponent(q)}`),
+          ]);
+          const all = [...(m.items || []), ...(s.items || [])];
+          box.innerHTML = `<div class="grid-posters">${all.map((it) => posterCardHtml(it)).join("") || '<div class="empty">Nic nenalezeno.</div>'}</div>`;
+          wirePosterCards(box);
+        } else if (state.searchScope === "webshare") {
+          const res = await apiPost("/api/webshare/search", { q, token: state.wsToken, category: "video" });
+          const items = res.items || [];
+          box.innerHTML = `<div class="list-stack">${items.map((f) => `
+            <button class="list-item" data-ws-id="${esc(f.ident)}" data-ws-nm="${esc(f.name)}" tabindex="0">
+              <div style="flex:1;min-width:0;"><strong>▶ ${esc(f.name)}</strong><small style="display:block;color:#94a3b8;">${esc(f.sizeLabel)} ${(f.tags || []).map((t) => `<span class="tag-mini">${esc(t)}</span>`).join("")}</small></div>
+              <span class="${f.browserPlayable ? "pill-mp4" : "pill-mkv"}">${f.browserPlayable ? "✅ MP4 (TV)" : "MKV"}</span>
+            </button>`).join("") || '<div class="empty">Na Webshare nic nenalezeno.</div>'}</div>`;
+          box.querySelectorAll("[data-ws-id]").forEach((b) => {
+            b.onclick = async () => {
+              if (!state.wsToken) { showToast("Přihlas se k Webshare v ⚙️ Systém.", 4000); switchTab("system"); return; }
+              try {
+                const l = await apiPost("/api/webshare/link", { ident: b.dataset.wsId, token: state.wsToken });
+                openVideoStream({ title: b.dataset.wsNm, subtitle: "Webshare stream", url: l.link });
+              } catch (e) { showToast(e.message, 4500); }
+            };
+          });
+        } else if (state.searchScope === "books") {
+          const [freeRes, wsRes] = await Promise.all([
+            apiGet(`/api/books/search?q=${encodeURIComponent(q)}`),
+            state.wsToken ? apiPost("/api/webshare/search", { q, token: state.wsToken, category: "all" }).catch(() => ({ items: [] })) : Promise.resolve({ items: [] }),
+          ]);
+          const wsBooks = (wsRes.items || []).filter((f) => f.isBook).slice(0, 8);
+          const freeBooks = freeRes.items || [];
+          box.innerHTML = `
+            <div class="grid-books">
+              ${freeBooks.map((b) => `<button class="card" data-bk-url="${esc(b.read_url)}" data-bk-t="${esc(b.title)}" data-bk-a="${esc(b.author)}" tabindex="0"><strong>📖 ${esc(b.title)}</strong><small style="color:#93c5fd;">✍️ ${esc(b.author)}</small><small style="color:#94a3b8;">${esc(b.source)}</small></button>`).join("")}
+              ${wsBooks.map((f) => `<button class="card" data-ws-bk="${esc(f.ident)}" data-ws-t="${esc(f.name)}" tabindex="0"><strong>☁️ ${esc(f.name)}</strong><small style="color:#86efac;">Webshare EPUB/TXT • ${esc(f.sizeLabel)}</small></button>`).join("")}
+            </div>`;
+          wireBookButtons(box);
+        } else {
+          const r = await apiGet(`/api/radios?q=${encodeURIComponent(q)}&kids=${state.kids}`);
+          box.innerHTML = `<div class="grid-channels">${(r.items || []).map((x) => `<button class="card" data-rad-u="${esc(x.stream_url)}" data-rad-n="${esc(x.name)}" data-rad-g="${esc(x.genre || "")}" tabindex="0"><strong>📻 ${esc(x.name)}</strong><small style="color:#94a3b8;">${esc(x.genre || "")}</small></button>`).join("")}</div>`;
+          box.querySelectorAll("[data-rad-u]").forEach((b) => { b.onclick = () => playAudio(`📻 ${b.dataset.radN}`, b.dataset.radG, b.dataset.radU); });
+        }
+      } catch (e) { box.innerHTML = `<div class="empty">Chyba: ${esc(e.message)}</div>`; }
+    };
+
+    $("srScopeBar").querySelectorAll(".chip").forEach((c) => {
+      c.onclick = () => {
+        state.searchScope = c.dataset.sc;
+        $("srScopeBar").querySelectorAll(".chip").forEach((x) => x.classList.toggle("active", x.dataset.sc === state.searchScope));
+        if ($("srInput").value.trim()) runSearch($("srInput").value.trim());
+      };
+    });
+    $("srForm").onsubmit = (e) => { e.preventDefault(); runSearch($("srInput").value.trim()); };
+    if (initialQuery) runSearch(initialQuery);
+  }
+
+  // -------------------------------------------------------------------------
+  // TAB 2: 📺 Živá TV (Stanice | 📅 TV Program + XMLTV EPG + Custom M3U!)
+  // -------------------------------------------------------------------------
+  async function playLiveChannelByIndex(idx) {
+    const ch = state.tvChannels[idx];
+    if (!ch) return;
+    showToast(`📺 Ladím ${ch.name}…`, 2000);
+    if (ch.custom) {
+      openVideoStream({ title: `📺 ${ch.name}`, subtitle: "Vlastní M3U", url: ch.stream_url, fallbackUrl: `/api/hls-proxy?url=${encodeURIComponent(ch.stream_url)}`, channelIdx: idx });
+      return;
     }
+    try {
+      const res = await apiGet(`/api/livetv/resolve?id=${encodeURIComponent(ch.id)}`);
+      openVideoStream({
+        title: `📺 ${res.name} (${res.quality})`,
+        subtitle: res.description,
+        url: ch.source === "ct" ? res.proxy_url : res.direct_url,
+        fallbackUrl: ch.source === "ct" ? res.direct_url : res.proxy_url,
+        channelIdx: idx,
+      });
+    } catch (e) { showToast(e.message, 4500); }
+  }
+
+  async function renderLiveTv(cat = state.tvCat) {
+    state.tvCat = cat;
+    $("stageTitle").textContent = state.tvMode === "epg" ? "📅 TV Program (EPG)" : "📺 Živá TV zdarma";
+    $("stageActions").innerHTML = `
+      <button class="btn ${state.tvMode === "channels" ? "btn-primary" : "btn-secondary"}" id="tvModeCh" tabindex="0">📺 Stanice</button>
+      <button class="btn ${state.tvMode === "epg" ? "btn-primary" : "btn-secondary"}" id="tvModeEpg" tabindex="0">📅 TV Program</button>
+    `;
+    $("tvModeCh").onclick = () => { state.tvMode = "channels"; renderLiveTv(state.tvCat); };
+    $("tvModeEpg").onclick = () => { state.tvMode = "epg"; renderLiveTv(state.tvCat); };
+
+    $("stageBody").innerHTML = `<div class="loading">Načítám TV stanice…</div>`;
+    try {
+      const data = await apiGet(`/api/livetv/channels?category=${encodeURIComponent(cat)}&kids=${state.kids}`);
+      state.tvChannels = [...(data.channels || []), ...(cat === "all" || cat === "cz" ? state.customM3u : [])];
+      state.tvCategories = data.categories || [];
+      $("stageBadge").textContent = `${state.tvChannels.length} stanic`;
+
+      if (state.tvMode === "epg") {
+        renderEpgPane();
+        return;
+      }
+
+      const chips = state.tvCategories.map((c) => `<button class="chip ${c.id === cat ? "active" : ""}" data-cat="${esc(c.id)}" tabindex="0">${esc(c.label)}</button>`).join("");
+      const cards = state.tvChannels.map((ch, idx) => `
+        <button class="card ch-card" data-ch-idx="${idx}" tabindex="0">
+          <div class="ch-logo">${ch.logo ? `<img src="${esc(ch.logo)}" alt="" loading="lazy" onerror="this.remove()" />` : "📺"}</div>
+          <div class="ch-meta">
+            <div class="ch-top"><strong>${esc(ch.name)}</strong><span class="q-tag">${esc(ch.quality || "HD")}</span></div>
+            <small>${esc(ch.description || "Živé vysílání")}</small>
+          </div>
+        </button>`).join("");
+
+      $("stageBody").innerHTML = `<div class="chip-bar" id="tvChipBar">${chips}</div><div class="grid-channels">${cards || '<div class="empty">Žádné stanice.</div>'}</div>`;
+      $("tvChipBar").querySelectorAll(".chip").forEach((b) => { b.onclick = () => renderLiveTv(b.dataset.cat); });
+      $("stageBody").querySelectorAll("[data-ch-idx]").forEach((b) => { b.onclick = () => playLiveChannelByIndex(Number(b.dataset.chIdx)); });
+    } catch (e) { $("stageBody").innerHTML = `<div class="empty">Chyba: ${esc(e.message)}</div>`; }
+  }
+
+  async function renderEpgPane(selectedId = state.epgChannelId) {
+    const list = state.tvChannels.filter((c) => c.source === "ct" || c.epg_id);
+    const chs = list.length ? list : state.tvChannels.slice(0, 12);
+    if (!chs.some((c) => c.id === selectedId) && chs.length) selectedId = chs[0].id;
+    state.epgChannelId = selectedId;
 
     $("stageBody").innerHTML = `
       <div class="epg-layout">
         <div class="epg-channels" id="epgChList">
-          ${list
-            .map(
-              (c) => `
-              <button class="epg-row ${c.id === state.epgChannelId ? "current" : ""}" data-epg-ch="${esc(c.id)}" tabindex="0">
-                <div>
-                  <strong>${esc(c.name)}</strong>
-                  <div style="font-size:12px;color:#94a3b8;margin-top:2px;">${esc(c.quality || "HD")} • ${esc(c.country || "CZ")}</div>
-                </div>
-              </button>`
-            )
-            .join("")}
+          ${chs.map((c) => `<button class="epg-row ${c.id === selectedId ? "current" : ""}" data-epg-ch="${esc(c.id)}" tabindex="0"><div><strong>${esc(c.name)}</strong><div style="font-size:11.5px;color:#94a3b8;">${esc(c.quality || "HD")} • ${esc(c.country || "CZ")}</div></div></button>`).join("")}
         </div>
-        <div class="epg-schedule" id="epgSchedBox">
-          <div class="loading">Načítám denní TV program…</div>
-        </div>
+        <div class="epg-schedule" id="epgSchedBox"><div class="loading">Načítám TV program (ČT + XMLTV)…</div></div>
       </div>
     `;
-
-    $("epgChList").querySelectorAll("[data-epg-ch]").forEach((btn) => {
-      btn.onclick = () => renderEpg(btn.dataset.epgCh);
-    });
+    $("epgChList").querySelectorAll("[data-epg-ch]").forEach((b) => { b.onclick = () => renderEpgPane(b.dataset.epgCh); });
 
     try {
-      const epg = await apiGet(`/api/livetv/epg?id=${encodeURIComponent(state.epgChannelId)}`);
+      const epg = await apiGet(`/api/livetv/epg?id=${encodeURIComponent(selectedId)}`);
       const sched = epg.schedule || [];
-      const chIdx = state.tvChannels.findIndex((c) => c.id === state.epgChannelId);
-
+      const chIdx = state.tvChannels.findIndex((c) => c.id === selectedId);
       const head = `
         <div class="epg-head-bar">
           <div>
@@ -398,255 +819,233 @@
             <div style="font-size:12.5px;color:#93c5fd;">${epg.now ? `Právě běží: ${esc(epg.now.title)} (${esc(epg.now.start)}–${esc(epg.now.end)})` : esc(epg.channel_description)}</div>
           </div>
           ${chIdx >= 0 ? `<button class="btn btn-primary" id="epgWatchBtn" tabindex="0">▶ Sledovat živě</button>` : ""}
-        </div>
-      `;
-
-      const rows = sched
-        .map(
-          (item) => `
-          <button class="epg-row ${item.isCurrent ? "current" : ""}" data-epg-title="${esc(item.title)}" data-epg-desc="${esc(item.description || item.subtitle || "Bez podrobného popisu.")}" tabindex="0">
-            <div class="epg-time">${esc(item.start)}<div style="font-size:10.5px;color:#94a3b8;font-weight:500;">do ${esc(item.end)}</div></div>
-            <div style="flex:1;min-width:0;">
-              <div>${item.isCurrent ? '<span class="epg-live-pill">PRÁVĚ BĚŽÍ</span>' : ""}<strong>${esc(item.title)}</strong></div>
-              ${item.genre || item.subtitle ? `<div style="font-size:12px;color:#93c5fd;margin-top:2px;">${esc([item.genre, item.subtitle].filter(Boolean).join(" • "))}</div>` : ""}
-              ${item.description ? `<div style="font-size:12px;color:#cbd5e1;margin-top:3px;">${esc(item.description)}</div>` : ""}
-            </div>
-          </button>`
-        )
-        .join("");
-
-      $("epgSchedBox").innerHTML = head + (rows || '<div class="empty">Hodinový program pro tuto stanici není dostupný.</div>');
-      if ($("epgWatchBtn")) {
-        $("epgWatchBtn").onclick = () => playLiveChannelByIndex(chIdx);
-      }
-      $("epgSchedBox").querySelectorAll("[data-epg-title]").forEach((r) => {
-        r.onclick = () => showToast(`${r.dataset.epgTitle}: ${r.dataset.epgDesc}`, 5500);
-      });
-      const curRow = $("epgSchedBox").querySelector(".epg-row.current");
-      if (curRow) curRow.scrollIntoView({ block: "center" });
-    } catch (e) {
-      $("epgSchedBox").innerHTML = `<div class="empty">Nepodařilo se načíst EPG: ${esc(e.message)}</div>`;
-    }
+        </div>`;
+      const rows = sched.map((it) => `
+        <button class="epg-row ${it.isCurrent ? "current" : ""}" data-epg-t="${esc(it.title)}" data-epg-d="${esc(it.description || it.subtitle || "Bez popisu.")}" tabindex="0">
+          <div class="epg-time">${esc(it.start)}<div style="font-size:10.5px;color:#94a3b8;font-weight:500;">do ${esc(it.end)}</div></div>
+          <div style="flex:1;min-width:0;">
+            <div>${it.isCurrent ? '<span class="epg-live-pill">PRÁVĚ BĚŽÍ</span>' : ""}<strong>${esc(it.title)}</strong></div>
+            ${it.isCurrent && it.progressPercent ? `<div class="progress-bar"><i style="width:${it.progressPercent}%"></i></div>` : ""}
+            ${it.genre || it.subtitle ? `<div style="font-size:12px;color:#93c5fd;margin-top:2px;">${esc([it.genre, it.subtitle].filter(Boolean).join(" • "))}</div>` : ""}
+            ${it.description ? `<div style="font-size:12px;color:#cbd5e1;margin-top:3px;">${esc(it.description)}</div>` : ""}
+          </div>
+        </button>`).join("");
+      $("epgSchedBox").innerHTML = head + (rows || '<div class="empty">Hodinový program pro tuto stanici není v XMLTV feedu.</div>');
+      if ($("epgWatchBtn")) $("epgWatchBtn").onclick = () => playLiveChannelByIndex(chIdx);
+      $("epgSchedBox").querySelectorAll("[data-epg-t]").forEach((r) => { r.onclick = () => showToast(`${r.dataset.epgT}: ${r.dataset.epgD}`, 5500); });
+      const cur = $("epgSchedBox").querySelector(".epg-row.current");
+      if (cur) cur.scrollIntoView({ block: "center" });
+    } catch (e) { $("epgSchedBox").innerHTML = `<div class="empty">Chyba EPG: ${esc(e.message)}</div>`; }
   }
 
   // -------------------------------------------------------------------------
-  // Tab 3: Movies & Series (Cinemeta + User's Own Webshare MP4-First)
+  // TAB 3: 🎧 Audio (Hudba & Rádia | Audioknihy | Knihy & Čtečka — 1:1 Android TV!)
   // -------------------------------------------------------------------------
-  async function renderMovies(query = "") {
-    $("stageTitle").textContent = "🎬 Filmy & Seriály";
-    $("stageBadge").textContent = state.wsToken ? `Webshare: ${state.wsUser}` : "Katalog + Webshare";
+  async function renderAudioHub() {
+    $("stageTitle").textContent = state.kids ? "🎧 Pohádky, Knížky & Rádio" : "🎧 Audio & Knihy";
     $("stageActions").innerHTML = `
-      <button class="btn ${state.movieType === "movie" ? "btn-primary" : "btn-secondary"}" id="mvMovieBtn" tabindex="0">🎬 Filmy</button>
-      <button class="btn ${state.movieType === "series" ? "btn-primary" : "btn-secondary"}" id="mvSeriesBtn" tabindex="0">📺 Seriály</button>
+      <button class="btn ${state.audioSub === "radios" ? "btn-primary" : "btn-secondary"}" id="auRadBtn" tabindex="0">🎵 Rádia</button>
+      <button class="btn ${state.audioSub === "audiobooks" ? "btn-primary" : "btn-secondary"}" id="auAbBtn" tabindex="0">🎧 Audioknihy</button>
+      <button class="btn ${state.audioSub === "books" ? "btn-primary" : "btn-secondary"}" id="auBkBtn" tabindex="0">📚 Knihy &amp; Čtečka</button>
     `;
-    $("mvMovieBtn").onclick = () => { state.movieType = "movie"; renderMovies(); };
-    $("mvSeriesBtn").onclick = () => { state.movieType = "series"; renderMovies(); };
+    $("auRadBtn").onclick = () => { state.audioSub = "radios"; renderAudioHub(); };
+    $("auAbBtn").onclick = () => { state.audioSub = "audiobooks"; renderAudioHub(); };
+    $("auBkBtn").onclick = () => { state.audioSub = "books"; renderAudioHub(); };
 
-    $("stageBody").innerHTML = `
-      <form class="search-row" id="mvSearchForm">
-        <input class="input" id="mvSearchInput" type="search" value="${esc(query)}" placeholder="Hledat film/seriál (nebo rovnou na Webshare)…" />
-        <button class="btn btn-primary" type="submit" tabindex="0">🔍 Hledat</button>
-        <button class="btn btn-secondary" type="button" id="mvWsDirectBtn" tabindex="0">☁️ Hledat na Webshare</button>
-      </form>
-      <div id="mvResults"><div class="loading">Načítám katalog…</div></div>
-    `;
-
-    $("mvSearchForm").onsubmit = (e) => {
-      e.preventDefault();
-      renderMovies($("mvSearchInput").value.trim());
-    };
-    $("mvWsDirectBtn").onclick = () => searchWebshareMovies($("mvSearchInput").value.trim());
-
-    try {
-      const genre = state.kids ? "Family" : state.movieGenre;
-      const data = await apiGet(`/api/discover?type=${state.movieType}&genre=${encodeURIComponent(genre)}&q=${encodeURIComponent(query)}`);
-      const items = data.items || [];
-      $("mvResults").innerHTML = `
-        <div class="grid-posters">
-          ${items
-            .map(
-              (it) => `
-              <button class="card poster-card" data-mv-title="${esc(it.title)}" data-mv-year="${esc(it.year)}" tabindex="0">
-                ${it.poster ? `<img class="poster-img" src="${esc(it.poster)}" alt="${esc(it.title)}" loading="lazy" />` : `<div class="poster-img"></div>`}
-                <div class="poster-info">
-                  <strong>${esc(it.title)}</strong>
-                  <small>${esc([it.year, it.rating ? `⭐ ${it.rating}` : ""].filter(Boolean).join(" • "))}</small>
-                </div>
-              </button>`
-            )
-            .join("")}
-        </div>
-      `;
-      $("mvResults").querySelectorAll("[data-mv-title]").forEach((b) => {
-        b.onclick = () => searchWebshareMovies(`${b.dataset.mvTitle} ${b.dataset.mvYear}`.trim());
-      });
-    } catch (e) {
-      $("mvResults").innerHTML = `<div class="empty">Chyba katalogu: ${esc(e.message)}</div>`;
-    }
+    if (state.audioSub === "radios") renderRadiosBody();
+    else if (state.audioSub === "audiobooks") renderAudiobooksBody();
+    else renderBooksBody();
   }
 
-  async function searchWebshareMovies(q) {
-    if (!q) { showToast("Zadej název filmu nebo seriálu."); return; }
-    const box = $("mvResults");
-    box.innerHTML = `<div class="loading">Hledám „${esc(q)}“ na Webshare (MP4 pro TV prohlížeč řadím první)…</div>`;
+  async function renderRadiosBody(q = "") {
+    $("stageBadge").textContent = "CZ/SK rádia + RadioBrowser";
+    $("stageBody").innerHTML = `
+      <form class="search-row" id="radForm"><input class="input" id="radIn" value="${esc(q)}" placeholder="Hledat rádio (Evropa 2, Impuls, Rock, Pohádky)…" /><button class="btn btn-primary" type="submit" tabindex="0">🔍 Hledat</button></form>
+      <div id="radBox"><div class="loading">Načítám rádia…</div></div>`;
+    $("radForm").onsubmit = (e) => { e.preventDefault(); renderRadiosBody($("radIn").value.trim()); };
     try {
-      const data = await apiPost("/api/webshare/search", { q, token: state.wsToken, category: "video" });
+      const data = await apiGet(`/api/radios?q=${encodeURIComponent(q)}&kids=${state.kids}`);
       const items = data.items || [];
-      if (!items.length) {
-        box.innerHTML = `<div class="empty">Na Webshare nic nenalezeno pro „${esc(q)}“.</div>`;
-        return;
-      }
-      box.innerHTML = `
-        <div style="margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-          <strong>☁️ Výsledky Webshare pro „${esc(q)}“ (${items.length})</strong>
-          ${!state.wsToken ? `<span style="color:#fcd34d;font-size:12.5px;">💡 Pro přehrávání se přihlas vlastním Webshare účtem v „⚙️ Účet &amp; Appky“.</span>` : ""}
-        </div>
-        <div class="list-stack">
-          ${items
-            .map(
-              (f) => `
-              <button class="list-item" data-ws-ident="${esc(f.ident)}" data-ws-name="${esc(f.name)}" tabindex="0">
-                <div style="min-width:0;flex:1;">
-                  <strong style="display:block;word-break:break-word;">${esc(f.name)}</strong>
-                  <small style="color:#94a3b8;">${esc(f.sizeLabel)} ${f.isCz ? "• 🇨🇿 CZ/SK" : ""}</small>
-                </div>
-                <span class="${f.browserPlayable ? "pill-mp4" : "pill-mkv"}">
-                  ${f.browserPlayable ? "✅ MP4 (TV prohlížeč)" : "MKV (externí/PC)"}
-                </span>
-              </button>`
-            )
-            .join("")}
-        </div>
-      `;
-      box.querySelectorAll("[data-ws-ident]").forEach((btn) => {
-        btn.onclick = async () => {
-          if (!state.wsToken) {
-            showToast("Nejdřív se přihlas svým Webshare účtem v záložce ⚙️ Účet & Appky.", 4500);
-            switchTab("settings");
-            return;
-          }
-          showToast("Získávám stream link z Webshare…", 2000);
-          try {
-            const res = await apiPost("/api/webshare/link", { ident: btn.dataset.wsIdent, token: state.wsToken });
-            openVideoStream({
-              title: btn.dataset.wsName,
-              subtitle: "Webshare přímý HTTPS stream",
-              url: res.link,
-            });
-          } catch (err) {
-            showToast(err.message, 4500);
-          }
-        };
-      });
-    } catch (e) {
-      box.innerHTML = `<div class="empty">Chyba Webshare: ${esc(e.message)}</div>`;
-    }
+      $("radBox").innerHTML = `<div class="grid-channels">${items.map((r) => `
+        <button class="card" data-ru="${esc(r.stream_url)}" data-rn="${esc(r.name)}" data-rg="${esc(r.genre || "")}" tabindex="0">
+          <div class="ch-top"><strong>📻 ${esc(r.name)}</strong><span class="q-tag">${r.bitrate || 128}k</span></div>
+          <small style="color:#94a3b8;">${esc(r.genre || "Online rádio")}</small>
+        </button>`).join("")}</div>`;
+      $("radBox").querySelectorAll("[data-ru]").forEach((b) => { b.onclick = () => playAudio(`📻 ${b.dataset.rn}`, b.dataset.rg, b.dataset.ru); });
+    } catch (e) { $("radBox").innerHTML = `<div class="empty">${esc(e.message)}</div>`; }
+  }
+
+  async function renderAudiobooksBody() {
+    $("stageBadge").textContent = "mujRozhlas + LibriVox";
+    $("stageBody").innerHTML = `<div class="loading">Načítám audioknihy Českého rozhlasu…</div>`;
+    try {
+      const data = await apiGet(`/api/audiobooks/home?kids=${state.kids}`);
+      const sections = data.sections || [];
+      $("stageBody").innerHTML = `
+        <form class="search-row" id="lvForm">
+          <input class="input" id="lvIn" placeholder="Hledat světové audioknihy na LibriVox (Sherlock, Verne, Alice)…" />
+          <button class="btn btn-primary" type="submit" tabindex="0">🔍 LibriVox</button>
+        </form>
+        <div id="lvBox"></div>
+        ${sections.map((sec) => `
+          <h3 class="row-title" style="margin-top:16px;">${esc(sec.title)}</h3>
+          <div class="grid-books">
+            ${(sec.shows || []).map((sh) => `<button class="card" data-sh-id="${esc(sh.id)}" data-sh-t="${esc(sh.title)}" tabindex="0"><strong>🎧 ${esc(sh.title)}</strong><small style="color:#94a3b8;">${esc(sh.subtitle || "Český rozhlas")}</small></button>`).join("")}
+          </div>`).join("")}`;
+      $("stageBody").querySelectorAll("[data-sh-id]").forEach((b) => { b.onclick = () => openAudiobookShow(b.dataset.shId, b.dataset.shT); });
+      $("lvForm").onsubmit = async (e) => {
+        e.preventDefault();
+        const q = $("lvIn").value.trim();
+        if (!q) return;
+        $("lvBox").innerHTML = `<div class="loading">Hledám na LibriVox…</div>`;
+        const lv = await apiGet(`/api/audiobooks/librivox?q=${encodeURIComponent(q)}`).catch(() => ({ items: [] }));
+        $("lvBox").innerHTML = `<div class="grid-books" style="margin-bottom:16px;">${(lv.items || []).map((b) => `<div class="card"><strong>🎙️ ${esc(b.title)}</strong><small style="color:#93c5fd;">${esc(b.author)}</small><small style="color:#94a3b8;">${esc(b.lang)} • ${esc(b.duration)}</small></div>`).join("") || '<div class="empty">Nic na LibriVox nenalezeno.</div>'}</div>`;
+      };
+    } catch (e) { $("stageBody").innerHTML = `<div class="empty">${esc(e.message)}</div>`; }
+  }
+
+  async function openAudiobookShow(id, title) {
+    openModal(`🎧 ${title}`, `<div class="loading">Načítám epizody z mujRozhlas…</div>`);
+    try {
+      const data = await apiGet(`/api/audiobooks/show?id=${encodeURIComponent(id)}`);
+      const eps = data.episodes || [];
+      $("modalBody").innerHTML = `<div class="list-stack">${eps.map((ep) => `
+        <button class="list-item" data-ep-u="${esc(ep.audio_url)}" data-ep-t="${esc(ep.title)}" tabindex="0">
+          <div style="flex:1;min-width:0;"><strong>▶ ${esc(ep.title)}</strong>${ep.description ? `<small style="display:block;color:#94a3b8;margin-top:2px;">${esc(ep.description.slice(0, 150))}</small>` : ""}</div>
+          <span class="q-tag">${ep.duration ? `${Math.round(ep.duration / 60)} min` : "MP3"}</span>
+        </button>`).join("") || '<div class="empty">Žádné epizody.</div>'}</div>`;
+      $("modalBody").querySelectorAll("[data-ep-u]").forEach((b) => { b.onclick = () => { playAudio(b.dataset.epT, title, b.dataset.epU); closeModal(); }; });
+    } catch (e) { $("modalBody").innerHTML = `<div class="empty">${esc(e.message)}</div>`; }
+  }
+
+  function wireBookButtons(root) {
+    root.querySelectorAll("[data-bk-url]").forEach((b) => {
+      b.onclick = () => openBookFromUrl(b.dataset.bkT, b.dataset.bkA, b.dataset.bkUrl);
+    });
+    root.querySelectorAll("[data-ws-bk]").forEach((b) => {
+      b.onclick = () => openBookFromWebshare(b.dataset.wsT, b.dataset.wsBk);
+    });
+    root.querySelectorAll("[data-kids-st]").forEach((b) => {
+      b.onclick = () => {
+        const st = PRVNI_CTENI_STORIES.find((x) => x.id === b.dataset.kidsSt);
+        if (st) openBookDirect(st.id, st.title, st.author, st.paragraphs, [], true);
+      };
+    });
+  }
+
+  async function renderBooksBody(q = "") {
+    $("stageBadge").textContent = `⭐ ${getStars()} hvězdiček • MLP + Webshare`;
+    $("stageBody").innerHTML = `
+      <form class="search-row" id="bkForm">
+        <input class="input" id="bkIn" value="${esc(q)}" placeholder="Hledat knihu/autora (Čapek, Němcová, Bryndza, Verne)…" />
+        <button class="btn btn-primary" type="submit" tabindex="0">🔍 Hledat knihy</button>
+      </form>
+      <h3 class="row-title">🎒 První čtení (Pro děti se slabikováním)</h3>
+      <div class="grid-books" id="kidsBooksGrid" style="margin-bottom:18px;">
+        ${PRVNI_CTENI_STORIES.map((s) => `<button class="card" data-kids-st="${esc(s.id)}" tabindex="0"><strong>${esc(s.title)}</strong><small style="color:#2dd4bf;">${esc(s.author)}</small></button>`).join("")}
+      </div>
+      <h3 class="row-title">📚 Městská knihovna v Praze &amp; Gutenberg (Zdarma)${state.wsToken ? " + Webshare EPUB" : ""}</h3>
+      <div id="bkList"><div class="loading">Načítám knihovnu…</div></div>
+    `;
+    wireBookButtons($("kidsBooksGrid"));
+    $("bkForm").onsubmit = (e) => { e.preventDefault(); renderBooksBody($("bkIn").value.trim()); };
+    try {
+      const [freeRes, wsRes] = await Promise.all([
+        apiGet(`/api/books/search?q=${encodeURIComponent(q || (state.kids ? "pohádky" : "Čapek"))}`),
+        state.wsToken && q ? apiPost("/api/webshare/search", { q, token: state.wsToken, category: "all" }).catch(() => ({ items: [] })) : Promise.resolve({ items: [] }),
+      ]);
+      const free = freeRes.items || [];
+      const ws = (wsRes.items || []).filter((f) => f.isBook).slice(0, 8);
+      $("bkList").innerHTML = `<div class="grid-books">
+        ${free.map((b) => `<button class="card" data-bk-url="${esc(b.read_url)}" data-bk-t="${esc(b.title)}" data-bk-a="${esc(b.author)}" tabindex="0"><strong>📖 ${esc(b.title)}</strong><small style="color:#93c5fd;">✍️ ${esc(b.author)}</small><small style="color:#94a3b8;">${esc(b.source)}</small></button>`).join("")}
+        ${ws.map((f) => `<button class="card" data-ws-bk="${esc(f.ident)}" data-ws-t="${esc(f.name)}" tabindex="0"><strong>☁️ ${esc(f.name)}</strong><small style="color:#86efac;">Webshare EPUB/TXT • ${esc(f.sizeLabel)}</small></button>`).join("")}
+      </div>`;
+      wireBookButtons($("bkList"));
+    } catch (e) { $("bkList").innerHTML = `<div class="empty">${esc(e.message)}</div>`; }
   }
 
   // -------------------------------------------------------------------------
-  // Tab 4: Free E-Books + AI Sazeč + AI Překladač + Speech Reader
+  // 2-Page E-Book Reader + Czech Syllabifier (Pro děti) + Czech MP3 TTS
   // -------------------------------------------------------------------------
-  async function renderBooks(q = "") {
-    $("stageTitle").textContent = "📚 Knihy & Čtečka (AI Sazeč)";
-    $("stageBadge").textContent = "MLP Praha + Gutenberg zdarma";
-    $("stageActions").innerHTML = "";
-    $("stageBody").innerHTML = `
-      <form class="search-row" id="bkSearchForm">
-        <input class="input" id="bkSearchInput" type="search" value="${esc(q)}" placeholder="Hledat knihu nebo autora (Čapek, Němcová, Verne, Doyle)…" />
-        <button class="btn btn-primary" type="submit" tabindex="0">🔍 Hledat</button>
-      </form>
-      <div id="bkResults"><div class="loading">Načítám knihovnu…</div></div>
-    `;
-    $("bkSearchForm").onsubmit = (e) => {
-      e.preventDefault();
-      renderBooks($("bkSearchInput").value.trim());
-    };
-
-    try {
-      const data = await apiGet(`/api/books/search?q=${encodeURIComponent(q)}&kids=${state.kids}`);
-      const items = data.items || [];
-      $("bkResults").innerHTML = `
-        <div class="grid-books">
-          ${items
-            .map(
-              (b) => `
-              <button class="card" data-bk-url="${esc(b.read_url)}" data-bk-title="${esc(b.title)}" data-bk-author="${esc(b.author)}" tabindex="0">
-                <strong>📖 ${esc(b.title)}</strong>
-                <small style="color:#93c5fd;">✍️ ${esc(b.author)}</small>
-                <small style="color:#94a3b8;">${esc(b.source)} • ${esc((b.lang || "cs").toUpperCase())}</small>
-              </button>`
-            )
-            .join("")}
-        </div>
-      `;
-      $("bkResults").querySelectorAll("[data-bk-url]").forEach((btn) => {
-        btn.onclick = () => openBookReader(btn.dataset.bkTitle, btn.dataset.bkAuthor, btn.dataset.bkUrl);
-      });
-    } catch (e) {
-      $("bkResults").innerHTML = `<div class="empty">Chyba knihovny: ${esc(e.message)}</div>`;
-    }
+  function syllabifyCzechWord(w) {
+    if (w.length < 4) return w;
+    // Simple Czech vowel-nucleus syllabification for beginner readers
+    return w.replace(/([aeiouyáéěíóúůý])([bcčdďfghjklmnňpqrřsštťvwxzž])([aeiouyáéěíóúůý])/gi, "$1-$2$3")
+            .replace(/([aeiouyáéěíóúůý])([bcčdďfghjklmnňpqrřsštťvwxzž])([bcčdďfghjklmnňpqrřsštťvwxzž][aeiouyáéěíóúůý])/gi, "$1$2-$3");
+  }
+  function syllabifyText(t) {
+    return t.replace(/[A-Za-zÁČĎÉĚÍŇÓŘŠŤÚŮÝŽáčďéěíňóřšťúůýž]{4,}/g, syllabifyCzechWord);
   }
 
-  function paginateParagraphs(paras, charsPerPage = 1600) {
-    const pages = [];
-    let cur = [];
-    let len = 0;
+  function paginateBook(paras, charsPerCol = 1050) {
+    const cols = [];
+    let cur = [], len = 0;
     for (const p of paras) {
-      if (cur.length && len + p.length > charsPerPage) {
-        pages.push(cur);
-        cur = [];
-        len = 0;
-      }
-      cur.push(p);
-      len += p.length;
+      if (cur.length && len + p.length > charsPerCol) { cols.push(cur); cur = []; len = 0; }
+      cur.push(p); len += p.length;
     }
-    if (cur.length) pages.push(cur);
-    return pages.length ? pages : [["Kniha neobsahuje čitelný text."]];
+    if (cur.length) cols.push(cur);
+    return cols.length ? cols : [["Kniha neobsahuje čitelný text."]];
   }
 
-  function sanitizeForSpeech(raw) {
-    return String(raw || "")
-      .replace(/https?:\/\/\S+|www\.\S+/gi, " ")
-      .replace(/\ba\s*\/\s*nebo\b/gi, "a nebo")
-      .replace(/(\d+)\s*\/\s*(\d+)/g, "$1, $2")
-      .replace(/([A-Za-zÁČĎÉĚÍŇÓŘŠŤÚŮÝŽáčďéěíňóřšťúůýž]+)\s*\/\s*([A-Za-zÁČĎÉĚÍŇÓŘŠŤÚŮÝŽáčďéěíňóřšťúůýž]+)/g, "$1, nebo $2")
-      .replace(/[/\\*_|~^#<>[\]{}]+/g, " ")
-      .replace(/\s+[–—-]\s+/g, ", ")
-      .replace(/\s+/g, " ")
-      .trim();
+  function openBookDirect(id, title, author, paras, bookInfo, kidsDefault = false) {
+    const r = state.reader;
+    r.id = id; r.title = title; r.author = author; r.bookInfo = bookInfo || [];
+    r.pages = paginateBook(paras);
+    const saved = getSavedBooks().find((b) => b.id === id);
+    r.pageIdx = saved ? Math.min(saved.pageIdx || 0, r.pages.length - 1) : 0;
+    r.translated = false; r.translatedPages = {};
+    r.kidsSyllables = kidsDefault || state.kids;
+    $("readerTitle").textContent = `${title}${author ? ` — ${author}` : ""}`;
+    $("readerKidsBtn").textContent = r.kidsSyllables ? "🎒 Slabiky: ZAP" : "🎒 Slabiky: VYP";
+    $("readerOverlay").classList.remove("hidden");
+    renderReaderSpread();
+    $("readerPaper").focus();
   }
 
-  async function openBookReader(title, author, readUrl) {
+  async function openBookFromUrl(title, author, url) {
     showToast("✨ AI Sazeč připravuje knihu…", 2500);
     try {
-      const data = await apiGet(`/api/books/read?url=${encodeURIComponent(readUrl)}`);
-      state.reader.title = title;
-      state.reader.author = author;
-      state.reader.bookInfo = data.book_info || [];
-      state.reader.pages = paginateParagraphs(data.paragraphs || []);
-      state.reader.pageIdx = 0;
-      state.reader.translated = false;
-      state.reader.translatedPages = {};
-      $("readerTitle").textContent = `${title}${author ? ` — ${author}` : ""}`;
-      $("readerOverlay").classList.remove("hidden");
-      renderReaderPage();
-      $("readerPaper").focus();
-    } catch (e) {
-      showToast(e.message, 4500);
-    }
+      const d = await apiGet(`/api/books/read?url=${encodeURIComponent(url)}`);
+      openBookDirect("url:" + url, title, author, d.paragraphs || [], d.book_info || []);
+    } catch (e) { showToast(e.message, 4500); }
   }
 
-  function renderReaderPage() {
+  async function openBookFromWebshare(title, ident) {
+    showToast("☁️ Stahuji a sázím EPUB/TXT z Webshare…", 3000);
+    try {
+      const d = await apiPost("/api/webshare/read_book", { ident, token: state.wsToken });
+      openBookDirect("ws:" + ident, title, "Webshare", d.paragraphs || [], d.book_info || []);
+    } catch (e) { showToast(e.message, 4500); }
+  }
+
+  function isTwoPage() { return window.innerWidth > 900; }
+
+  function renderReaderSpread() {
     const r = state.reader;
-    const paras = (r.translated && r.translatedPages[r.pageIdx]) || r.pages[r.pageIdx] || [];
-    $("readerPageInfo").textContent = `Strana ${r.pageIdx + 1} / ${r.pages.length}${r.translated ? " • Přeloženo do CZ" : ""}`;
-    $("readerContent").style.fontSize = `${r.fontSize}px`;
-    $("readerContent").innerHTML = paras.map((p) => `<p>${esc(p)}</p>`).join("");
+    const step = isTwoPage() ? 2 : 1;
+    const leftIdx = r.pageIdx;
+    const rightIdx = step === 2 && leftIdx + 1 < r.pages.length ? leftIdx + 1 : -1;
+    const fmt = (arr) => arr.map((p) => `<p>${esc(r.kidsSyllables ? syllabifyText(p) : p)}</p>`).join("");
+    const leftParas = (r.translated && r.translatedPages[leftIdx]) || r.pages[leftIdx] || [];
+    const rightParas = rightIdx >= 0 ? ((r.translated && r.translatedPages[rightIdx]) || r.pages[rightIdx] || []) : null;
+
+    $("readerPageInfo").textContent = rightIdx >= 0
+      ? `Strany ${leftIdx + 1}–${rightIdx + 1} / ${r.pages.length}${r.translated ? " • CZ" : ""}`
+      : `Strana ${leftIdx + 1} / ${r.pages.length}${r.translated ? " • CZ" : ""}`;
+    $("readerSpread").style.fontSize = `${r.fontSize}px`;
+    $("readerSpread").innerHTML = `
+      <div class="reader-page-col">${fmt(leftParas)}</div>
+      ${rightParas ? `<div class="reader-page-col">${fmt(rightParas)}</div>` : ""}
+    `;
     $("readerPaper").scrollTop = 0;
+    saveBookProgress({ id: r.id, title: r.title, author: r.author, pageIdx: r.pageIdx, total: r.pages.length });
   }
 
   function stopSpeaking() {
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    if (state.ttsAudio) { state.ttsAudio.pause(); state.ttsAudio = null; }
+    state.ttsQueue = [];
     state.reader.speaking = false;
     $("readerSpeakBtn").textContent = "🎙️ Číst nahlas";
   }
@@ -654,177 +1053,137 @@
   function turnReaderPage(delta) {
     stopSpeaking();
     const r = state.reader;
-    const next = Math.max(0, Math.min(r.pages.length - 1, r.pageIdx + delta));
+    const step = isTwoPage() ? 2 : 1;
+    const next = Math.max(0, Math.min(r.pages.length - 1, r.pageIdx + delta * step));
     if (next !== r.pageIdx) {
+      if (delta > 0 && (state.kids || r.kidsSyllables)) addStars(1);
       r.pageIdx = next;
-      renderReaderPage();
-      if (r.translated && !r.translatedPages[next]) translateCurrentPage();
+      renderReaderSpread();
+      if (r.translated && !r.translatedPages[next]) translateVisiblePages();
     }
   }
 
-  async function translateCurrentPage() {
+  async function translateVisiblePages() {
     const r = state.reader;
-    const orig = r.pages[r.pageIdx] || [];
-    showToast("🌐 Překládám stránku do češtiny…", 2000);
+    const idxs = isTwoPage() && r.pageIdx + 1 < r.pages.length ? [r.pageIdx, r.pageIdx + 1] : [r.pageIdx];
+    showToast("🌐 AI Překladač překládá do češtiny…", 2000);
     try {
-      const res = await apiPost("/api/books/translate", { texts: orig });
-      r.translatedPages[r.pageIdx] = res.translations || orig;
+      for (const idx of idxs) {
+        const res = await apiPost("/api/books/translate", { texts: r.pages[idx] || [] });
+        r.translatedPages[idx] = res.translations || r.pages[idx];
+      }
       r.translated = true;
-      renderReaderPage();
-    } catch (e) {
-      showToast(e.message, 4000);
+      renderReaderSpread();
+    } catch (e) { showToast(e.message, 4000); }
+  }
+
+  function splitSpeechBeats(text) {
+    const out = [];
+    const parts = text.split(/(?:…\s+|\s+[–—-]\s+|(?<=[.!?])\s+)/);
+    let buf = "";
+    for (const p of parts) {
+      const s = p.trim();
+      if (!s) continue;
+      if ((buf + " " + s).length > 165 && buf) { out.push(buf); buf = s; }
+      else buf = buf ? buf + " " + s : s;
     }
+    if (buf) out.push(buf);
+    return out;
   }
 
   function toggleReaderSpeak() {
-    if (!("speechSynthesis" in window)) {
-      showToast("Tento TV prohlížeč nepodporuje hlasové předčítání.");
-      return;
-    }
-    if (state.reader.speaking) {
-      stopSpeaking();
-      return;
-    }
+    if (state.reader.speaking) { stopSpeaking(); return; }
     const r = state.reader;
     const paras = (r.translated && r.translatedPages[r.pageIdx]) || r.pages[r.pageIdx] || [];
-    const text = sanitizeForSpeech(paras.join(" "));
-    if (!text) return;
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = "cs-CZ";
-    u.rate = 0.92;
-    u.onend = () => {
-      state.reader.speaking = false;
-      $("readerSpeakBtn").textContent = "🎙️ Číst nahlas";
-    };
+    const chunks = splitSpeechBeats(paras.join(" "));
+    if (!chunks.length) return;
     state.reader.speaking = true;
+    state.ttsQueue = chunks;
     $("readerSpeakBtn").textContent = "⏹ Stop čtení";
-    window.speechSynthesis.speak(u);
-  }
 
-  function closeReader() {
-    stopSpeaking();
-    $("readerOverlay").classList.add("hidden");
-  }
-
-  // -------------------------------------------------------------------------
-  // Tab 5: Audiobooks (Český rozhlas mujRozhlas)
-  // -------------------------------------------------------------------------
-  async function renderAudiobooks() {
-    $("stageTitle").textContent = "🎧 Audioknihy & Pohádky";
-    $("stageBadge").textContent = "Český rozhlas (mujRozhlas)";
-    $("stageActions").innerHTML = "";
-    $("stageBody").innerHTML = `<div class="loading">Načítám pořady Českého rozhlasu…</div>`;
-    try {
-      const data = await apiGet(`/api/audiobooks/home?kids=${state.kids}`);
-      const sections = data.sections || [];
-      $("stageBody").innerHTML = sections
-        .map(
-          (sec) => `
-          <h2 style="margin:14px 0 10px;font-size:16px;">${esc(sec.title)}</h2>
-          <div class="grid-books">
-            ${(sec.shows || [])
-              .map(
-                (sh) => `
-                <button class="card" data-show-id="${esc(sh.id)}" data-show-title="${esc(sh.title)}" tabindex="0">
-                  <strong>🎧 ${esc(sh.title)}</strong>
-                  <small style="color:#94a3b8;">${esc(sh.subtitle || "Český rozhlas")}</small>
-                </button>`
-              )
-              .join("")}
-          </div>`
-        )
-        .join("");
-
-      $("stageBody").querySelectorAll("[data-show-id]").forEach((b) => {
-        b.onclick = () => openAudiobookShow(b.dataset.showId, b.dataset.showTitle);
-      });
-    } catch (e) {
-      $("stageBody").innerHTML = `<div class="empty">Chyba načtení: ${esc(e.message)}</div>`;
-    }
-  }
-
-  async function openAudiobookShow(id, title) {
-    $("stageTitle").textContent = `🎧 ${title}`;
-    $("stageActions").innerHTML = `<button class="btn btn-secondary" id="abBackBtn" tabindex="0">◀ Zpět na pořady</button>`;
-    $("abBackBtn").onclick = () => renderAudiobooks();
-    $("stageBody").innerHTML = `<div class="loading">Načítám epizody…</div>`;
-    try {
-      const data = await apiGet(`/api/audiobooks/show?id=${encodeURIComponent(id)}`);
-      const eps = data.episodes || [];
-      $("stageBody").innerHTML = `
-        <div class="list-stack">
-          ${eps
-            .map(
-              (ep) => `
-              <button class="list-item" data-audio-url="${esc(ep.audio_url)}" data-audio-title="${esc(ep.title)}" tabindex="0">
-                <div style="min-width:0;flex:1;">
-                  <strong>▶ ${esc(ep.title)}</strong>
-                  ${ep.description ? `<small style="display:block;color:#94a3b8;margin-top:3px;">${esc(ep.description.slice(0, 180))}</small>` : ""}
-                </div>
-                <span class="q-tag">${ep.duration ? `${Math.round(ep.duration / 60)} min` : "MP3"}</span>
-              </button>`
-            )
-            .join("") || '<div class="empty">Žádné dostupné epizody.</div>'}
-        </div>
-      `;
-      $("stageBody").querySelectorAll("[data-audio-url]").forEach((b) => {
-        b.onclick = () => playAudio(b.dataset.audioTitle, title, b.dataset.audioUrl);
-      });
-    } catch (e) {
-      $("stageBody").innerHTML = `<div class="empty">Chyba: ${esc(e.message)}</div>`;
-    }
-  }
-
-  // -------------------------------------------------------------------------
-  // Tab 6: Radios
-  // -------------------------------------------------------------------------
-  async function renderRadios(q = "") {
-    $("stageTitle").textContent = "🎵 Česká & Slovenská rádia";
-    $("stageActions").innerHTML = "";
-    $("stageBody").innerHTML = `
-      <form class="search-row" id="radSearchForm">
-        <input class="input" id="radSearchInput" type="search" value="${esc(q)}" placeholder="Hledat rádio (Evropa 2, Impuls, Rock, Jazz, Pohádky)…" />
-        <button class="btn btn-primary" type="submit" tabindex="0">🔍 Hledat</button>
-      </form>
-      <div id="radResults"><div class="loading">Načítám rádia…</div></div>
-    `;
-    $("radSearchForm").onsubmit = (e) => {
-      e.preventDefault();
-      renderRadios($("radSearchInput").value.trim());
+    const playNext = () => {
+      if (!state.reader.speaking || !state.ttsQueue.length) { stopSpeaking(); return; }
+      const chunk = state.ttsQueue.shift();
+      const a = new Audio(`/api/tts?text=${encodeURIComponent(chunk)}`);
+      a.playbackRate = 0.92;
+      state.ttsAudio = a;
+      a.onended = () => setTimeout(playNext, 260);
+      a.onerror = () => setTimeout(playNext, 150);
+      a.play().catch(() => { stopSpeaking(); showToast("Prohlížeč vyžaduje kliknutí pro zvuk."); });
     };
-    try {
-      const data = await apiGet(`/api/radios?q=${encodeURIComponent(q)}&kids=${state.kids}`);
-      const items = data.items || [];
-      $("stageBadge").textContent = `${items.length} stanic`;
-      $("radResults").innerHTML = `
-        <div class="grid-channels">
-          ${items
-            .map(
-              (r) => `
-              <button class="card" data-rad-url="${esc(r.stream_url)}" data-rad-name="${esc(r.name)}" data-rad-genre="${esc(r.genre || "")}" tabindex="0">
-                <div class="ch-top">
-                  <strong>📻 ${esc(r.name)}</strong>
-                  <span class="q-tag">${r.bitrate || 128}k</span>
-                </div>
-                <small style="color:#94a3b8;">${esc(r.genre || "Online rádio")}</small>
-              </button>`
-            )
-            .join("")}
-        </div>
-      `;
-      $("radResults").querySelectorAll("[data-rad-url]").forEach((b) => {
-        b.onclick = () => playAudio(`📻 ${b.dataset.radName}`, b.dataset.radGenre, b.dataset.radUrl);
+    playNext();
+  }
+
+  function closeReader() { stopSpeaking(); $("readerOverlay").classList.add("hidden"); }
+
+  // -------------------------------------------------------------------------
+  // TAB 4 (Adult): 🔖 Moje | TAB 4 (Kids): 🎮 Hry (Pexeso on TV Remote!)
+  // -------------------------------------------------------------------------
+  function renderMyLibrary() {
+    $("stageTitle").textContent = `🔖 Moje (${activeProfile().name})`;
+    $("stageBadge").textContent = `⭐ ${getStars()} čtenářských hvězdiček`;
+    $("stageActions").innerHTML = "";
+    const hist = getHistory(), favs = getFavorites(), books = getSavedBooks();
+    $("stageBody").innerHTML = `
+      <div class="row-section">
+        <h3 class="row-title">⏱️ Pokračovat ve sledování (${hist.length})</h3>
+        ${hist.length ? `<div class="h-rail">${hist.map((it) => posterCardHtml(it)).join("")}</div>` : '<div class="empty">Zatím nic rozkoukaného.</div>'}
+      </div>
+      <div class="row-section">
+        <h3 class="row-title">❤️ Oblíbené filmy &amp; seriály (${favs.length})</h3>
+        ${favs.length ? `<div class="h-rail">${favs.map((it) => posterCardHtml(it)).join("")}</div>` : '<div class="empty">Přidej si filmy kliknutím na ❤️ v detailu.</div>'}
+      </div>
+      <div class="row-section">
+        <h3 class="row-title">📖 Rozečtené knihy (${books.length})</h3>
+        ${books.length ? `<div class="list-stack">${books.map((b) => `<div class="list-item"><div><strong>📖 ${esc(b.title)}</strong><small style="display:block;color:#94a3b8;">${esc(b.author)} • Strana ${(b.pageIdx || 0) + 1} / ${b.total || "?"}</small></div><span class="q-tag">${Math.round(((b.pageIdx || 0) + 1) / Math.max(1, b.total || 1) * 100)} %</span></div>`).join("")}</div>` : '<div class="empty">Otevři libovolnou knihu v 🎧 Audio → 📚 Knihy.</div>'}
+      </div>`;
+    wirePosterCards($("stageBody"));
+  }
+
+  function renderKidsGames() {
+    $("stageTitle").textContent = "🎮 Pohádkové Pexeso (ovladačem i dotykem)";
+    $("stageBadge").textContent = `⭐ ${getStars()} hvězdiček`;
+    $("stageActions").innerHTML = `<button class="btn btn-primary" id="pexRestart" tabindex="0">🔄 Nová hra</button>`;
+    const icons = ["🦁", "🦄", "🐸", "🐼", "🦊", "🐙", "🦋", "🚀"];
+    const deck = [...icons, ...icons].sort(() => Math.random() - 0.5);
+    let flipped = [], matched = new Set(), moves = 0;
+
+    const draw = () => {
+      $("stageBody").innerHTML = `
+        <div style="text-align:center;margin-bottom:8px;color:#93c5fd;font-weight:700;">Najdi všechny dvojice! Tahy: ${moves} • Nalezeno: ${matched.size / 2} / 8</div>
+        <div class="pexeso-grid">
+          ${deck.map((ic, i) => {
+            const isOpen = flipped.includes(i) || matched.has(i);
+            return `<button class="pexeso-tile ${matched.has(i) ? "matched" : isOpen ? "open" : ""}" data-px="${i}" tabindex="0">${isOpen ? ic : "❓"}</button>`;
+          }).join("")}
+        </div>`;
+      $("stageBody").querySelectorAll("[data-px]").forEach((b) => {
+        b.onclick = () => {
+          const i = Number(b.dataset.px);
+          if (flipped.length >= 2 || flipped.includes(i) || matched.has(i)) return;
+          flipped.push(i);
+          draw();
+          if (flipped.length === 2) {
+            moves++;
+            const [a, c] = flipped;
+            if (deck[a] === deck[c]) {
+              matched.add(a); matched.add(c); flipped = [];
+              if (matched.size === deck.length) { addStars(5); showToast("🎉 Vyhrál jsi! +5 hvězdiček ⭐", 5000); }
+              setTimeout(draw, 250);
+            } else {
+              setTimeout(() => { flipped = []; draw(); }, 750);
+            }
+          }
+        };
       });
-    } catch (e) {
-      $("radResults").innerHTML = `<div class="empty">Chyba: ${esc(e.message)}</div>`;
-    }
+    };
+    $("pexRestart").onclick = renderKidsGames;
+    draw();
   }
 
   // -------------------------------------------------------------------------
-  // Tab 7: User's Own Webshare Account + Native App Downloads
+  // TAB 5: ⚙️ Systém / 🔒 Rodič (Profiles, Webshare, PIN, Custom M3U, Downloads)
   // -------------------------------------------------------------------------
-  // Minimal MD5 + Unix md5crypt ($1$) + SHA-1 for client-side Webshare login (password NEVER sent in plaintext!)
   function md5cycle(x, k) {
     let [a, b, c, d] = x;
     const cmn = (q, a, b, x, s, t) => { a = (((a + q) | 0) + ((x + t) | 0)) | 0; return (((a << s) | (a >>> (32 - s))) + b) | 0; };
@@ -850,207 +1209,146 @@
     a = ii(a, b, c, d, k[4], 6, -145523070); d = ii(d, a, b, c, k[11], 10, -1120210379); c = ii(c, d, a, b, k[2], 15, 718787259); b = ii(b, c, d, a, k[9], 21, -343485551);
     x[0] = (a + x[0]) | 0; x[1] = (b + x[1]) | 0; x[2] = (c + x[2]) | 0; x[3] = (d + x[3]) | 0;
   }
-
   function md5Bytes(bytes) {
-    const n = bytes.length;
-    const state4 = [1732584193, -271733879, -1732584194, 271733878];
-    const blk = new Int32Array(16);
+    const n = bytes.length, s4 = [1732584193, -271733879, -1732584194, 271733878], blk = new Int32Array(16);
     let i = 0;
-    for (; i + 64 <= n; i += 64) {
-      for (let j = 0; j < 16; j++) {
-        const o = i + j * 4;
-        blk[j] = bytes[o] | (bytes[o + 1] << 8) | (bytes[o + 2] << 16) | (bytes[o + 3] << 24);
-      }
-      md5cycle(state4, blk);
-    }
-    const tail = new Uint8Array(128);
-    const rem = n - i;
-    tail.set(bytes.subarray(i), 0);
-    tail[rem] = 0x80;
-    const totalLen = rem < 56 ? 64 : 128;
-    const bitLen = n * 8;
-    tail[totalLen - 8] = bitLen & 0xff;
-    tail[totalLen - 7] = (bitLen >>> 8) & 0xff;
-    tail[totalLen - 6] = (bitLen >>> 16) & 0xff;
-    tail[totalLen - 5] = (bitLen >>> 24) & 0xff;
-    for (let off = 0; off < totalLen; off += 64) {
-      for (let j = 0; j < 16; j++) {
-        const o = off + j * 4;
-        blk[j] = tail[o] | (tail[o + 1] << 8) | (tail[o + 2] << 16) | (tail[o + 3] << 24);
-      }
-      md5cycle(state4, blk);
-    }
+    for (; i + 64 <= n; i += 64) { for (let j = 0; j < 16; j++) { const o = i + j * 4; blk[j] = bytes[o] | (bytes[o + 1] << 8) | (bytes[o + 2] << 16) | (bytes[o + 3] << 24); } md5cycle(s4, blk); }
+    const tail = new Uint8Array(128), rem = n - i; tail.set(bytes.subarray(i), 0); tail[rem] = 0x80;
+    const tl = rem < 56 ? 64 : 128, bl = n * 8;
+    tail[tl - 8] = bl & 0xff; tail[tl - 7] = (bl >>> 8) & 0xff; tail[tl - 6] = (bl >>> 16) & 0xff; tail[tl - 5] = (bl >>> 24) & 0xff;
+    for (let off = 0; off < tl; off += 64) { for (let j = 0; j < 16; j++) { const o = off + j * 4; blk[j] = tail[o] | (tail[o + 1] << 8) | (tail[o + 2] << 16) | (tail[o + 3] << 24); } md5cycle(s4, blk); }
     const out = new Uint8Array(16);
-    for (let j = 0; j < 4; j++) {
-      out[j * 4] = state4[j] & 0xff;
-      out[j * 4 + 1] = (state4[j] >>> 8) & 0xff;
-      out[j * 4 + 2] = (state4[j] >>> 16) & 0xff;
-      out[j * 4 + 3] = (state4[j] >>> 24) & 0xff;
-    }
+    for (let j = 0; j < 4; j++) { out[j * 4] = s4[j] & 0xff; out[j * 4 + 1] = (s4[j] >>> 8) & 0xff; out[j * 4 + 2] = (s4[j] >>> 16) & 0xff; out[j * 4 + 3] = (s4[j] >>> 24) & 0xff; }
     return out;
   }
-
-  function concatU8(...arrs) {
-    const len = arrs.reduce((s, a) => s + a.length, 0);
-    const out = new Uint8Array(len);
-    let off = 0;
-    for (const a of arrs) { out.set(a, off); off += a.length; }
-    return out;
-  }
-
+  function concatU8(...arrs) { const out = new Uint8Array(arrs.reduce((s, a) => s + a.length, 0)); let o = 0; for (const a of arrs) { out.set(a, o); o += a.length; } return out; }
   function md5Crypt(password, salt) {
-    const enc = new TextEncoder();
-    const pw = enc.encode(password);
-    const s = enc.encode(salt.slice(0, 8));
-    const magic = enc.encode("$1$");
+    const enc = new TextEncoder(), pw = enc.encode(password), s = enc.encode(salt.slice(0, 8)), magic = enc.encode("$1$");
     let alt = md5Bytes(concatU8(pw, s, pw));
-    const initParts = [pw, magic, s];
-    for (let pl = pw.length; pl > 0; pl -= 16) initParts.push(alt.subarray(0, Math.min(16, pl)));
-    for (let i = pw.length; i > 0; i >>= 1) initParts.push(i & 1 ? new Uint8Array([0]) : pw.subarray(0, 1));
-    let final = md5Bytes(concatU8(...initParts));
-    for (let i = 0; i < 1000; i++) {
-      const p = [];
-      p.push(i & 1 ? pw : final);
-      if (i % 3) p.push(s);
-      if (i % 7) p.push(pw);
-      p.push(i & 1 ? final : pw);
-      final = md5Bytes(concatU8(...p));
-    }
+    const ip = [pw, magic, s];
+    for (let pl = pw.length; pl > 0; pl -= 16) ip.push(alt.subarray(0, Math.min(16, pl)));
+    for (let i = pw.length; i > 0; i >>= 1) ip.push(i & 1 ? new Uint8Array([0]) : pw.subarray(0, 1));
+    let f = md5Bytes(concatU8(...ip));
+    for (let i = 0; i < 1000; i++) { const p = [i & 1 ? pw : f]; if (i % 3) p.push(s); if (i % 7) p.push(pw); p.push(i & 1 ? f : pw); f = md5Bytes(concatU8(...p)); }
     const itoa = "./0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
     const to64 = (v, n) => { let r = ""; while (--n >= 0) { r += itoa[v & 0x3f]; v >>>= 6; } return r; };
-    let res = `$1$${salt.slice(0, 8)}$`;
-    res += to64((final[0] << 16) | (final[6] << 8) | final[12], 4);
-    res += to64((final[1] << 16) | (final[7] << 8) | final[13], 4);
-    res += to64((final[2] << 16) | (final[8] << 8) | final[14], 4);
-    res += to64((final[3] << 16) | (final[9] << 8) | final[15], 4);
-    res += to64((final[4] << 16) | (final[10] << 8) | final[5], 4);
-    res += to64(final[11], 2);
-    return res;
+    return `$1$${salt.slice(0, 8)}$${to64((f[0] << 16) | (f[6] << 8) | f[12], 4)}${to64((f[1] << 16) | (f[7] << 8) | f[13], 4)}${to64((f[2] << 16) | (f[8] << 8) | f[14], 4)}${to64((f[3] << 16) | (f[9] << 8) | f[15], 4)}${to64((f[4] << 16) | (f[10] << 8) | f[5], 4)}${to64(f[11], 2)}`;
   }
-
   async function sha1Hex(str) {
     const buf = await crypto.subtle.digest("SHA-1", new TextEncoder().encode(str));
     return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
   }
 
-  function renderSettings() {
-    $("stageTitle").textContent = "⚙️ Účet Webshare & Nativní aplikace";
-    $("stageBadge").textContent = "100% bez NASu";
+  function renderSystem() {
+    $("stageTitle").textContent = state.kids ? "🔒 Rodičovská zóna" : "⚙️ Systém & Nastavení";
+    $("stageBadge").textContent = "100% bez NASu • Cloudflare Edge";
     $("stageActions").innerHTML = "";
+    if (state.kids) {
+      $("stageBody").innerHTML = `
+        <div class="box" style="max-width:440px;">
+          <h2>🔒 Odemknout Dětský režim</h2>
+          <p>Zadej rodičovský PIN (výchozí <code>1234</code>):</p>
+          <form id="unlockForm" class="search-row"><input class="input" id="unlockPin" type="password" inputmode="numeric" placeholder="PIN" required /><button class="btn btn-primary" type="submit" tabindex="0">Odemknout</button></form>
+        </div>`;
+      $("unlockForm").onsubmit = (e) => {
+        e.preventDefault();
+        if ($("unlockPin").value.trim() === state.pin) {
+          state.kids = false;
+          localStorage.setItem("kek_w_kids", "0");
+          renderRail();
+          switchTab("home");
+          showToast("🔓 Dětský režim odemčen.");
+        } else showToast("Nesprávný PIN.");
+      };
+      return;
+    }
+
     $("stageBody").innerHTML = `
       <div class="settings-grid">
         <div class="box">
           <h2>☁️ Vlastní Webshare účet</h2>
-          <p>Přihlašovací token se ukládá <strong>pouze v tomto prohlížeči</strong>. Webová verze nepoužívá žádný cizí NAS ani serverové úložiště.</p>
-          ${
-            state.wsToken
-              ? `<p style="color:#86efac;font-weight:700;">✅ Přihlášen jako: ${esc(state.wsUser)}</p>
-                 <button class="btn btn-secondary" id="wsLogoutBtn" tabindex="0">Odhlásit Webshare</button>`
-              : `<form id="wsLoginForm">
-                  <div class="field"><label>Uživatelské jméno nebo e-mail</label><input class="input" id="wsUserIn" required value="${esc(state.wsUser)}" /></div>
-                  <div class="field"><label>Heslo</label><input class="input" id="wsPassIn" type="password" required /></div>
-                  <button class="btn btn-primary" type="submit" tabindex="0">Přihlásit Webshare</button>
-                 </form>`
-          }
+          <p>Token je uložen <strong>jen v tomto prohlížeči</strong>. Žádná data nejdou na žádný cizí NAS.</p>
+          ${state.wsToken
+            ? `<p style="color:#86efac;font-weight:700;">✅ Přihlášen jako: ${esc(state.wsUser)}</p><button class="btn btn-secondary" id="wsOutBtn" tabindex="0">Odhlásit Webshare</button>`
+            : `<form id="wsInForm"><div class="field"><label>Uživatel / e-mail</label><input class="input" id="wsU" required value="${esc(state.wsUser)}" /></div><div class="field"><label>Heslo</label><input class="input" id="wsP" type="password" required /></div><button class="btn btn-primary" type="submit" tabindex="0">Přihlásit Webshare</button></form>`}
         </div>
         <div class="box">
-          <h2>📦 Nativní aplikace KEK Cinema (4K HDR, MKV, AI Režisér)</h2>
-          <p>Pro Android TV, mobily a Windows doporučujeme nativní aplikaci s plnou podporou 4K MKV, Dolby Atmos a všech 3 vrstev českých AI hlasů:</p>
+          <h2>👨‍👩‍👧 Profily &amp; Vlastní TV stream (M3U)</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+            <button class="btn btn-secondary" id="sysProfBtn" tabindex="0">👨‍👩‍👧 Přepnout / přidat profil</button>
+            <button class="btn btn-secondary" id="sysKidsBtn" tabindex="0">👶 Zapnout Dětský režim</button>
+          </div>
+          <form id="m3uForm">
+            <div class="field"><label>Přidat vlastní HLS / M3U8 TV stanici</label><input class="input" id="m3uName" placeholder="Název stanice (např. Moje TV)" required /></div>
+            <div class="field"><input class="input" id="m3uUrl" placeholder="https://.../stream.m3u8" required /></div>
+            <button class="btn btn-secondary" type="submit" tabindex="0">+ Přidat do Živé TV</button>
+          </form>
+        </div>
+        <div class="box">
+          <h2>📦 Nativní aplikace (4K HDR, MKV, AI Režisér)</h2>
+          <p>Pro Android TV, mobily a Windows stáhni nativní aplikaci s automatickými aktualizacemi:</p>
           <div class="list-stack">
-            <a class="list-item" href="https://github.com/kkarloss1986/repo/releases/latest" target="_blank" rel="noopener">
-              <div><strong>📺 Android TV / Mobil / Windows (GitHub Releases)</strong><small style="display:block;color:#94a3b8;">Automatické aktualizace + Standalone režim</small></div>
-              <span class="q-tag">Stáhnout ↗</span>
-            </a>
-            <a class="list-item" href="https://github.com/kkarloss1986/repo" target="_blank" rel="noopener">
-              <div><strong>📖 Kompletní přehled verzí podle OS</strong><small style="display:block;color:#94a3b8;">github.com/kkarloss1986/repo</small></div>
-              <span class="q-tag">Otevřít ↗</span>
-            </a>
+            <a class="list-item" href="https://github.com/kkarloss1986/repo/releases/latest" target="_blank" rel="noopener"><div><strong>📺 Stáhnout KEK Cinema (Android TV / Mobil / Win)</strong><small style="display:block;color:#94a3b8;">GitHub Releases • Standalone režim</small></div><span class="q-tag">Otevřít ↗</span></a>
+            <a class="list-item" href="https://github.com/kkarloss1986/repo" target="_blank" rel="noopener"><div><strong>📖 Přehled verzí podle OS</strong><small style="display:block;color:#94a3b8;">github.com/kkarloss1986/repo</small></div><span class="q-tag">Otevřít ↗</span></a>
           </div>
         </div>
-      </div>
-    `;
+      </div>`;
 
-    if ($("wsLogoutBtn")) {
-      $("wsLogoutBtn").onclick = () => {
-        state.wsToken = "";
-        localStorage.removeItem("kek_web_ws_token");
-        showToast("Webshare odhlášen.");
-        renderSettings();
-      };
-    }
-    if ($("wsLoginForm")) {
-      $("wsLoginForm").onsubmit = async (e) => {
-        e.preventDefault();
-        const user = $("wsUserIn").value.trim();
-        const pass = $("wsPassIn").value;
-        showToast("Přihlašuji k Webshare…", 2000);
-        try {
-          const saltRes = await apiPost("/api/webshare/salt", { username: user });
-          if (saltRes.status !== "OK" || !saltRes.salt) throw new Error(saltRes.message || "Uživatel nenalezen.");
-          const hash = await sha1Hex(md5Crypt(pass, saltRes.salt));
-          const loginRes = await apiPost("/api/webshare/login", { username: user, password_hash: hash });
-          if (loginRes.status !== "OK" || !loginRes.token) throw new Error(loginRes.message || "Špatné heslo.");
-          state.wsUser = user;
-          state.wsToken = loginRes.token;
-          localStorage.setItem("kek_web_ws_user", user);
-          localStorage.setItem("kek_web_ws_token", loginRes.token);
-          showToast("✅ Webshare přihlášen!");
-          renderSettings();
-        } catch (err) {
-          showToast(`Chyba přihlášení: ${err.message}`, 4500);
-        }
-      };
-    }
+    if ($("wsOutBtn")) $("wsOutBtn").onclick = () => { state.wsToken = ""; localStorage.removeItem("kek_web_ws_token"); showToast("Webshare odhlášen."); renderSystem(); };
+    if ($("wsInForm")) $("wsInForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const user = $("wsU").value.trim(), pass = $("wsP").value;
+      try {
+        const s = await apiPost("/api/webshare/salt", { username: user });
+        if (s.status !== "OK" || !s.salt) throw new Error(s.message || "Uživatel nenalezen.");
+        const h = await sha1Hex(md5Crypt(pass, s.salt));
+        const l = await apiPost("/api/webshare/login", { username: user, password_hash: h });
+        if (l.status !== "OK" || !l.token) throw new Error(l.message || "Špatné heslo.");
+        state.wsUser = user; state.wsToken = l.token;
+        localStorage.setItem("kek_web_ws_user", user); localStorage.setItem("kek_web_ws_token", l.token);
+        showToast("✅ Webshare přihlášen!"); renderSystem();
+      } catch (err) { showToast(`Chyba: ${err.message}`, 4500); }
+    };
+    $("sysProfBtn").onclick = openProfilePicker;
+    $("sysKidsBtn").onclick = () => { state.kids = true; localStorage.setItem("kek_w_kids", "1"); renderRail(); switchTab("home"); };
+    $("m3uForm").onsubmit = (e) => {
+      e.preventDefault();
+      const name = $("m3uName").value.trim(), url = $("m3uUrl").value.trim();
+      if (!name || !url.startsWith("http")) return;
+      state.customM3u.push({ id: "custom_" + Date.now(), name, stream_url: url, quality: "M3U", description: "Vlastní stream", custom: true });
+      saveJson("kek_w_m3u", state.customM3u);
+      showToast(`✅ Stanice ${name} přidána do Živé TV!`);
+      $("m3uName").value = ""; $("m3uUrl").value = "";
+    };
   }
 
   // -------------------------------------------------------------------------
-  // Navigation & Bindings
+  // Main Tab Switcher & Global Control Bindings
   // -------------------------------------------------------------------------
-  function switchTab(tab) {
+  function switchTab(tab, arg = "") {
     state.tab = tab;
-    document.querySelectorAll(".rail-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
-    if (tab === "livetv") renderLiveTv();
-    else if (tab === "epg") renderEpg();
-    else if (tab === "movies") renderMovies();
-    else if (tab === "books") renderBooks();
-    else if (tab === "audiobooks") renderAudiobooks();
-    else if (tab === "radios") renderRadios();
-    else if (tab === "settings") renderSettings();
+    renderRail();
+    if (tab === "home") renderHome();
+    else if (tab === "search") renderSearch(arg);
+    else if (tab === "livetv") renderLiveTv();
+    else if (tab === "audio") renderAudioHub();
+    else if (tab === "my") renderMyLibrary();
+    else if (tab === "games") renderKidsGames();
+    else if (tab === "system") renderSystem();
   }
-
-  function syncKidsBtn() {
-    const b = $("kidsToggleBtn");
-    b.textContent = state.kids ? "👶 Dětský režim: ZAP" : "👶 Dětský režim: VYP";
-    b.classList.toggle("on", state.kids);
-  }
-
-  document.querySelectorAll(".rail-btn").forEach((b) => {
-    b.onclick = () => switchTab(b.dataset.tab);
-  });
 
   $("kidsToggleBtn").onclick = () => {
-    state.kids = !state.kids;
-    localStorage.setItem("kek_web_kids", state.kids ? "1" : "0");
-    syncKidsBtn();
-    switchTab(state.tab);
+    if (state.kids) { switchTab("system"); return; }
+    state.kids = true;
+    localStorage.setItem("kek_w_kids", "1");
+    renderRail();
+    switchTab("home");
   };
-
   $("audioCloseBtn").onclick = closeAudio;
   $("videoCloseBtn").onclick = closeVideo;
-  $("videoFsBtn").onclick = () => {
-    const v = $("videoEl");
-    if (v.requestFullscreen) v.requestFullscreen().catch(() => {});
-  };
-  $("videoPrevChBtn").onclick = () => {
-    if (!state.tvChannels.length) return;
-    const prev = (state.activeVideoIdx - 1 + state.tvChannels.length) % state.tvChannels.length;
-    playLiveChannelByIndex(prev);
-  };
-  $("videoNextChBtn").onclick = () => {
-    if (!state.tvChannels.length) return;
-    const next = (state.activeVideoIdx + 1) % state.tvChannels.length;
-    playLiveChannelByIndex(next);
-  };
+  $("videoFsBtn").onclick = () => { const v = $("videoEl"); if (v.requestFullscreen) v.requestFullscreen().catch(() => {}); };
+  $("videoPrevChBtn").onclick = () => { if (state.tvChannels.length) playLiveChannelByIndex((state.activeVideoIdx - 1 + state.tvChannels.length) % state.tvChannels.length); };
+  $("videoNextChBtn").onclick = () => { if (state.tvChannels.length) playLiveChannelByIndex((state.activeVideoIdx + 1) % state.tvChannels.length); };
 
   $("readerCloseBtn").onclick = closeReader;
   $("readerPrevBtn").onclick = () => turnReaderPage(-1);
@@ -1058,26 +1356,28 @@
   $("readerThemeBtn").onclick = () => {
     const r = state.reader;
     r.themeIdx = (r.themeIdx + 1) % THEMES.length;
-    const t = THEMES[r.themeIdx];
-    $("readerPaper").className = `reader-paper ${t.cls}`;
-    $("readerThemeBtn").textContent = t.label;
+    $("readerPaper").className = `reader-paper ${THEMES[r.themeIdx].cls}`;
+    $("readerThemeBtn").textContent = THEMES[r.themeIdx].label;
   };
-  $("readerFontMinusBtn").onclick = () => { state.reader.fontSize = Math.max(14, state.reader.fontSize - 2); renderReaderPage(); };
-  $("readerFontPlusBtn").onclick = () => { state.reader.fontSize = Math.min(34, state.reader.fontSize + 2); renderReaderPage(); };
+  $("readerKidsBtn").onclick = () => {
+    state.reader.kidsSyllables = !state.reader.kidsSyllables;
+    $("readerKidsBtn").textContent = state.reader.kidsSyllables ? "🎒 Slabiky: ZAP" : "🎒 Slabiky: VYP";
+    renderReaderSpread();
+  };
+  $("readerFontMinusBtn").onclick = () => { state.reader.fontSize = Math.max(14, state.reader.fontSize - 2); renderReaderSpread(); };
+  $("readerFontPlusBtn").onclick = () => { state.reader.fontSize = Math.min(32, state.reader.fontSize + 2); renderReaderSpread(); };
   $("readerTranslateBtn").onclick = () => {
-    if (state.reader.translated) {
-      state.reader.translated = false;
-      renderReaderPage();
-    } else {
-      translateCurrentPage();
-    }
+    if (state.reader.translated) { state.reader.translated = false; renderReaderSpread(); }
+    else translateVisiblePages();
   };
   $("readerSpeakBtn").onclick = toggleReaderSpeak;
   $("readerInfoBtn").onclick = () => {
     const info = state.reader.bookInfo;
-    showToast(info.length ? `Tiráž (${info.length} řádků): ${info.slice(0, 3).join(" · ")}` : "Kniha neobsahovala samostatnou tiráž.", 6000);
+    openModal(`ℹ️ Info o knize & tiráž — ${state.reader.title}`, info.length
+      ? `<div class="list-stack">${info.map((l) => `<p style="margin:0 0 6px;color:#cbd5e1;">${esc(l)}</p>`).join("")}</div>`
+      : `<p style="color:#94a3b8;">Kniha neobsahovala samostatnou tiráž.</p>`);
   };
 
-  syncKidsBtn();
-  switchTab("livetv");
+  renderRail();
+  switchTab("home");
 })();
