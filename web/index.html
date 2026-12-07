@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0f1a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="KEK Cinema" />
+  <link rel="manifest" href="/manifest.json" />
+  <title>KEK Cinema Web TV — Živá TV, Filmy, Knihy &amp; Rádia</title>
+  <link rel="stylesheet" href="/style.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/hls.js@1.5.15/dist/hls.min.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <!-- Left TV Navigation Rail (collapses to bottom bar on mobile) -->
+    <aside class="rail" id="rail" aria-label="Hlavní menu">
+      <div class="brand">
+        <span class="brand-logo">🎬</span>
+        <div class="brand-text">
+          <strong>KEK Cinema</strong>
+          <small>Web TV • bez NASu</small>
+        </div>
+      </div>
+
+      <nav class="rail-nav" id="railNav">
+        <button class="rail-btn active" data-tab="livetv" tabindex="0"><span>📺</span><em>Živá TV</em></button>
+        <button class="rail-btn" data-tab="epg" tabindex="0"><span>📅</span><em>TV Program</em></button>
+        <button class="rail-btn" data-tab="movies" tabindex="0"><span>🎬</span><em>Filmy &amp; Seriály</em></button>
+        <button class="rail-btn" data-tab="books" tabindex="0"><span>📚</span><em>Knihy &amp; Čtečka</em></button>
+        <button class="rail-btn" data-tab="audiobooks" tabindex="0"><span>🎧</span><em>Audioknihy</em></button>
+        <button class="rail-btn" data-tab="radios" tabindex="0"><span>🎵</span><em>Rádia</em></button>
+        <button class="rail-btn" data-tab="settings" tabindex="0"><span>⚙️</span><em>Účet &amp; Appky</em></button>
+      </nav>
+
+      <div class="rail-foot">
+        <button class="kids-pill" id="kidsToggleBtn" tabindex="0">👶 Dětský režim: VYP</button>
+      </div>
+    </aside>
+
+    <!-- Main Dynamic Stage -->
+    <main class="stage" id="stage">
+      <header class="stage-head">
+        <div class="stage-title-wrap">
+          <h1 id="stageTitle">📺 Živá TV zdarma</h1>
+          <span class="badge" id="stageBadge">43 stanic • HLS</span>
+        </div>
+        <div class="stage-actions" id="stageActions"></div>
+      </header>
+
+      <section class="stage-body" id="stageBody">
+        <div class="loading">Načítám KEK Cinema Web TV…</div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Global Mini Audio Bar (Radios & Audiobooks) -->
+  <div class="audio-dock hidden" id="audioDock">
+    <div class="audio-info">
+      <strong id="audioTitle">—</strong>
+      <small id="audioSub">—</small>
+    </div>
+    <audio id="audioEl" controls></audio>
+    <button class="btn btn-ghost" id="audioCloseBtn" tabindex="0">✕ Zavřít</button>
+  </div>
+
+  <!-- Fullscreen Video Overlay (Live TV & Webshare MP4) -->
+  <div class="overlay hidden" id="videoOverlay" role="dialog" aria-modal="true">
+    <div class="video-topbar">
+      <div>
+        <strong id="videoTitle">Přehrávač</strong>
+        <small id="videoSub"></small>
+      </div>
+      <div class="video-controls">
+        <button class="btn btn-secondary hidden" id="videoPrevChBtn" tabindex="0">◀ Předchozí TV</button>
+        <button class="btn btn-secondary hidden" id="videoNextChBtn" tabindex="0">Další TV ▶</button>
+        <button class="btn btn-secondary" id="videoFsBtn" tabindex="0">⛶ Celá obrazovka</button>
+        <button class="btn btn-primary" id="videoCloseBtn" tabindex="0">✕ Zavřít (Zpět)</button>
+      </div>
+    </div>
+    <div class="video-wrap">
+      <video id="videoEl" controls playsinline autoplay></video>
+      <div class="video-status hidden" id="videoStatus"></div>
+    </div>
+  </div>
+
+  <!-- E-Book Reader Overlay (AI Sazeč + AI Překladač + Předčítání) -->
+  <div class="overlay hidden" id="readerOverlay" role="dialog" aria-modal="true">
+    <div class="reader-bar">
+      <div class="reader-meta">
+        <strong id="readerTitle">E-kniha</strong>
+        <small id="readerPageInfo">Strana 1 / 1</small>
+      </div>
+      <div class="reader-btns">
+        <button class="btn btn-secondary" id="readerPrevBtn" tabindex="0">◀ Předchozí</button>
+        <button class="btn btn-secondary" id="readerNextBtn" tabindex="0">Další ▶</button>
+        <button class="btn btn-secondary" id="readerThemeBtn" tabindex="0">📜 Pergamen</button>
+        <button class="btn btn-secondary" id="readerFontMinusBtn" tabindex="0">A−</button>
+        <button class="btn btn-secondary" id="readerFontPlusBtn" tabindex="0">A+</button>
+        <button class="btn btn-secondary" id="readerTranslateBtn" tabindex="0">🌐 Přeložit CZ</button>
+        <button class="btn btn-secondary" id="readerSpeakBtn" tabindex="0">🎙️ Číst nahlas</button>
+        <button class="btn btn-secondary" id="readerInfoBtn" tabindex="0">ℹ️ Tiráž</button>
+        <button class="btn btn-primary" id="readerCloseBtn" tabindex="0">✕ Zavřít</button>
+      </div>
+    </div>
+    <div class="reader-paper theme-parchment" id="readerPaper" tabindex="0">
+      <div id="readerContent" class="reader-content"></div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast hidden" id="toast"></div>
+</body>
+</html>
