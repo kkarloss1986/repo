@@ -1,0 +1,10 @@
+{
+  "name": "KEK Cinema Web TV",
+  "short_name": "KEK Cinema",
+  "description": "Živá TV, TV Program, Filmy, E-knihy s AI Sazečem, Audioknihy a Rádia pro Smart TV i mobily.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0f1a",
+  "theme_color": "#0b0f1a",
+  "lang": "cs"
+}
