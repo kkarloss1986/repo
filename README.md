@@ -2,7 +2,7 @@
 
 DomĂˇcĂ­ multimediĂˇlnĂ­ centrum novĂ© generace pro **Android TV / Google TV, Android mobily a tablety, Windows PC i Smart TV pĹ™es webovĂ˝ prohlĂ­ĹľeÄŤ** (v reĹľimu **Standalone bez serveru** nebo s domĂˇcĂ­m **Synology NAS**).
 
-[![KEK Cinema](https://img.shields.io/badge/KEK%20Cinema-v2.7.2%20(build%2032)-6366f1?style=for-the-badge)](https://github.com/kkarloss1986/repo/releases/tag/kek-cinema-v2.7.2)
+[![KEK Cinema](https://img.shields.io/badge/KEK%20Cinema-v2.7.3%20(build%2033)-6366f1?style=for-the-badge)](https://github.com/kkarloss1986/repo/releases/tag/kek-cinema-v2.7.3)
 [![Web TV](https://img.shields.io/badge/đźŚ%20Web%20TV%20(bez%20instalace)-tv.kekcinema.workers.dev-0ea5e9?style=for-the-badge)](https://tv.kekcinema.workers.dev)
 [![CleanYourTV](https://img.shields.io/badge/CleanYourTV%20Launcher-v3.7%20(code%2016)-10b981?style=for-the-badge)](https://github.com/kkarloss1986/repo/releases/tag/cleanyourtv-v3.7)
 [![OTA Manifest](https://img.shields.io/badge/OTA-updates.json-64748b?style=for-the-badge)](https://raw.githubusercontent.com/kkarloss1986/repo/main/updates.json)
@@ -27,10 +27,10 @@ DomĂˇcĂ­ multimediĂˇlnĂ­ centrum novĂ© generace pro **Android TV / Goo
 | Soubor ke staĹľenĂ­ | VhodnĂ© OS / zaĹ™Ă­zenĂ­ | Velikost | DoporuÄŤenĂ­ |
 | :--- | :--- | :---: | :--- |
 | [**`đźŚ KEK Cinema Web TV`**](https://tv.kekcinema.workers.dev) | **Smart TV bez Androidu (Samsung Tizen, LG webOS, Hisense VIDAA), iPhone/iPad, macOS, Linux** | 0 MB (v prohlĂ­ĹľeÄŤi) | â­ **OkamĹľitĂ© spuĹˇtÄ›nĂ­ bez instalace a 100% bez NASu** (ovlĂˇdĂˇnĂ­ i TV ovladaÄŤem) |
-| [**`KEK-Cinema-AndroidTV-armv7.apk`**](https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.7.2/KEK-Cinema-AndroidTV-armv7.apk) | **Android TV / Google TV (32-bit ARM)**<br>Xiaomi TV Box S (1. a 2. gen), Chromecast s Google TV, vÄ›tĹˇina TV Sony / Philips / TCL / Thomson, Amazon Fire TV | ~41 MB | â­ **NejlepĹˇĂ­ volba pro vÄ›tĹˇinu Android TV boxĹŻ a televizĂ­** |
-| [**`KEK-Cinema-Android-arm64.apk`**](https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.7.2/KEK-Cinema-Android-arm64.apk) | **Android mobily, tablety a 64-bit Android TV (Android 8+)**<br>Samsung, Xiaomi, Pixel, tablety, Nvidia Shield TV Pro, Xiaomi TV Box S 3. gen | ~43 MB | â­ **NejlepĹˇĂ­ volba pro modernĂ­ mobily, tablety a vĂ˝konnĂ© TV boxy** |
-| [**`KEK-Cinema-Android.apk`**](https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.7.2/KEK-Cinema-Android.apk) | **JakĂ˝koli Android (univerzĂˇlnĂ­ balĂ­ÄŤek)**<br>Obsahuje `armeabi-v7a` + `arm64-v8a` + `x86_64` | ~114 MB | PouĹľij, pokud si nejsi jistĂ˝ architekturou zaĹ™Ă­zenĂ­ |
-| [**`KEK-Cinema-Windows.zip`**](https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.7.2/KEK-Cinema-Windows.zip) | **Windows 10 / Windows 11 (64-bit)** | ~34 MB | Portable verze â€” staÄŤĂ­ rozbalit a spustit `nas_cinema_app.exe` |
+| [**`KEK-Cinema-AndroidTV-armv7.apk`**](https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.7.3/KEK-Cinema-AndroidTV-armv7.apk) | **Android TV / Google TV (32-bit ARM)**<br>Xiaomi TV Box S (1. a 2. gen), Chromecast s Google TV, vÄ›tĹˇina TV Sony / Philips / TCL / Thomson, Amazon Fire TV | ~41 MB | â­ **NejlepĹˇĂ­ volba pro vÄ›tĹˇinu Android TV boxĹŻ a televizĂ­** |
+| [**`KEK-Cinema-Android-arm64.apk`**](https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.7.3/KEK-Cinema-Android-arm64.apk) | **Android mobily, tablety a 64-bit Android TV (Android 8+)**<br>Samsung, Xiaomi, Pixel, tablety, Nvidia Shield TV Pro, Xiaomi TV Box S 3. gen | ~43 MB | â­ **NejlepĹˇĂ­ volba pro modernĂ­ mobily, tablety a vĂ˝konnĂ© TV boxy** |
+| [**`KEK-Cinema-Android.apk`**](https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.7.3/KEK-Cinema-Android.apk) | **JakĂ˝koli Android (univerzĂˇlnĂ­ balĂ­ÄŤek)**<br>Obsahuje `armeabi-v7a` + `arm64-v8a` + `x86_64` | ~114 MB | PouĹľij, pokud si nejsi jistĂ˝ architekturou zaĹ™Ă­zenĂ­ |
+| [**`KEK-Cinema-Windows.zip`**](https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.7.3/KEK-Cinema-Windows.zip) | **Windows 10 / Windows 11 (64-bit)** | ~34 MB | Portable verze â€” staÄŤĂ­ rozbalit a spustit `nas_cinema_app.exe` |
 | [**`CleanYourTV-launcher.apk`**](https://github.com/kkarloss1986/repo/releases/download/cleanyourtv-v3.7/CleanYourTV-launcher.apk) | **Android TV / Google TV** | ~0,7 MB | ÄŚistĂˇ domovskĂˇ obrazovka bez reklam, spoĹ™iÄŤ s hodinami a vlastnĂ­ OTA aktualizace |
 
 ### đźŚ PĹ™ehled podpory operaÄŤnĂ­ch systĂ©mĹŻ
@@ -49,16 +49,16 @@ DomĂˇcĂ­ multimediĂˇlnĂ­ centrum novĂ© generace pro **Android TV / Goo
 
 ### Android TV / Google TV (Xiaomi TV Box S, Chromecast, TV)
 1. V televizi nainstaluj z Google Play aplikaci **Downloader** (nebo zkopĂ­ruj APK na USB flashku).
-2. StĂˇhni [`KEK-Cinema-AndroidTV-armv7.apk`](https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.7.2/KEK-Cinema-AndroidTV-armv7.apk) (pĹ™Ă­padnÄ› [`CleanYourTV-launcher.apk`](https://github.com/kkarloss1986/repo/releases/download/cleanyourtv-v3.7/CleanYourTV-launcher.apk)).
+2. StĂˇhni [`KEK-Cinema-AndroidTV-armv7.apk`](https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.7.3/KEK-Cinema-AndroidTV-armv7.apk) (pĹ™Ă­padnÄ› [`CleanYourTV-launcher.apk`](https://github.com/kkarloss1986/repo/releases/download/cleanyourtv-v3.7/CleanYourTV-launcher.apk)).
 3. PĹ™i prvnĂ­ instalaci povol v nastavenĂ­ TV **Instalovat neznĂˇmĂ© aplikace**.
 4. SpusĹĄ aplikaci â€” vĹˇechny dalĹˇĂ­ aktualizace uĹľ si aplikace nabĂ­dne sama jednĂ­m kliknutĂ­m!
 
 ### Android mobil / tablet
-1. StĂˇhni [`KEK-Cinema-Android-arm64.apk`](https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.7.2/KEK-Cinema-Android-arm64.apk) pĹ™Ă­mo v prohlĂ­ĹľeÄŤi telefonu.
+1. StĂˇhni [`KEK-Cinema-Android-arm64.apk`](https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.7.3/KEK-Cinema-Android-arm64.apk) pĹ™Ă­mo v prohlĂ­ĹľeÄŤi telefonu.
 2. Klepni na staĹľenĂ˝ soubor, povol instalaci z prohlĂ­ĹľeÄŤe a potvrÄŹ **Instalovat**.
 
 ### Windows 10 / 11
-1. StĂˇhni [`KEK-Cinema-Windows.zip`](https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.7.2/KEK-Cinema-Windows.zip).
+1. StĂˇhni [`KEK-Cinema-Windows.zip`](https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.7.3/KEK-Cinema-Windows.zip).
 2. Rozbal do libovolnĂ© sloĹľky a spusĹĄ `nas_cinema_app.exe`.
 
 ---
@@ -72,8 +72,9 @@ ObÄ› aplikace si samy hlĂ­dajĂ­ novĂ© verze z centrĂˇlnĂ­ho manifes
 
 ---
 
-## đź†• Novinky v KEK Cinema v2.7.2 (build 32)
+## đź†• Novinky v KEK Cinema v2.7.3 (build 33)
 
+- **AutomatickĂˇ zĂˇchrana pĹ™i chybÄ› HTTP 416 / 403 / 410 (v2.7.3):** PĹ™i 416 na startu (poĹˇkozenĂ˝ konec/index MP4) automatickĂ˝ fallback z ExoPlayeru na mpv HW; pĹ™i vyprĹˇenĂ­ Webshare/Hellspy linku po pauze/spoĹ™iÄŤi tichĂˇ obnova ÄŤerstvĂ©ho linku na pĹ™esnou sekundu.
 - **InternĂ­ audio odposlech scĂ©ny & plynulĂ˝ 2s EQ (v2.7.2):** Bez mikrofonu a bez zĂˇtÄ›Ĺľe CPU analyzuje internĂ­ PCM zvuk a nepostĹ™ehnutelnÄ› (2s crossfade) ladĂ­ zvuk i LG Soundbar â€” se zĂˇmkem metadat u filmĹŻ (pĂ­sniÄŤka ve filmu nic nerozhodĂ­), one-shot zĂˇmkem u neznĂˇmĂ˝ch souborĹŻ a 90s hysterezĂ­ u Ĺ˝ivĂ© TV.
 - **PĹ™eĹľitĂ­ spoĹ™iÄŤe obrazovky & pauzy (v2.7.1):** PĹ™ehrĂˇvaÄŤ se pĹ™i spoĹ™iÄŤi obrazovky, pauze ani uspĂˇnĂ­ TV nevypĂ­nĂˇ â€” okamĹľitÄ› uloĹľĂ­ pĹ™esnou sekundu a po probuzenĂ­ zĹŻstane otevĹ™enĂ˝ s fokusem pĹ™Ă­mo na **â–¶ PokraÄŤovat** (vÄŤetnÄ› automatickĂ©ho obnovenĂ­ streamu).
 - **VylepĹˇenĂ© GUI sĂ©riĂ­ seriĂˇlĹŻ & hledĂˇnĂ­ dĂ­lĹŻ (v2.7.1):** HorizontĂˇlnĂ­ pĂˇs vĹˇech sĂ©riĂ­ s poÄŤtem epizod + tlaÄŤĂ­tko **đź”Ť NajĂ­t dĂ­l** (podporuje ÄŤĂ­slo dĂ­lu, kĂłd `S02E05` i ÄŤĂˇst nĂˇzvu).
