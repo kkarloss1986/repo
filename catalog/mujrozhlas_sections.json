@@ -1,0 +1,118 @@
+[
+  {
+    "id": "kids_pohadky",
+    "title": "🦄 Pohádky & Hajaja (Rádio Junior)",
+    "kids_safe": true,
+    "shows": [
+      {
+        "id": "061d0467-51d2-3cd9-b340-cd9fad2c6606",
+        "title": "Hajaja",
+        "subtitle": "Večerní pohádky na dobrou noc"
+      },
+      {
+        "id": "48dcf401-e0b1-37b1-967b-8965df895ff1",
+        "title": "Klasické pohádky",
+        "subtitle": "České klasické audiopohádky"
+      },
+      {
+        "id": "06ca2ac6-609b-3aec-9b30-c5906233ada5",
+        "title": "Velká pohádka",
+        "subtitle": "Delší studiové pohádky ČRo"
+      },
+      {
+        "id": "d6726868-8b55-3b20-8989-e62fcfa68ca6",
+        "title": "Malá pohádka",
+        "subtitle": "Krátké pohádky pro nejmenší"
+      },
+      {
+        "id": "c97b504c-1b97-33ab-af45-2c5577d8958c",
+        "title": "Pohádkové poklady",
+        "subtitle": "Výběr z archivu Rádia Junior"
+      },
+      {
+        "id": "f6c67ab0-7b86-3ee0-a77c-f5a15c3c0fc4",
+        "title": "Ušounova pohádková školka",
+        "subtitle": "Veselé příběhy pro děti"
+      },
+      {
+        "id": "3e75f321-49ae-30fa-9116-e2f6a5ed42ab",
+        "title": "Tajemství dědy Vorlíka",
+        "subtitle": "Dobrodružné dětské příběhy"
+      },
+      {
+        "id": "791246b2-3550-3e66-a2dd-d736e4759cdf",
+        "title": "Rozhlasová hra (Junior)",
+        "subtitle": "Hrané příběhy pro děti"
+      }
+    ]
+  },
+  {
+    "id": "cetba",
+    "title": "📖 Četba na pokračování & Audioknihy",
+    "kids_safe": false,
+    "shows": [
+      {
+        "id": "be39d135-9e67-36c0-9d56-7e900c39cc8f",
+        "title": "Četba na pokračování (Dvojka)",
+        "subtitle": "Romány a audioknihy čtené českými herci"
+      },
+      {
+        "id": "bd617ec0-2b0c-3197-be5b-2b1742584552",
+        "title": "Četba na pokračování (Vltava)",
+        "subtitle": "Klasická i moderní literatura"
+      },
+      {
+        "id": "1e941700-d85a-358c-9862-1931899b1348",
+        "title": "Četba s hvězdičkou",
+        "subtitle": "Napínavé romány pro dospělé"
+      },
+      {
+        "id": "f72d3122-1d5e-3ac3-8713-2b5ee8436708",
+        "title": "Dopolední četba",
+        "subtitle": "Povídky a kratší knihy"
+      }
+    ]
+  },
+  {
+    "id": "hry_detektivky",
+    "title": "🕵️ Detektivky, Rozhlasové hry & Povídky",
+    "kids_safe": false,
+    "shows": [
+      {
+        "id": "fb9e66b6-83fa-3c73-88b7-449b22078af6",
+        "title": "Hra na sobotu (Detektivky)",
+        "subtitle": "Krimi, thrillery a detektivní hry"
+      },
+      {
+        "id": "0e65e92d-3eb9-329a-8b35-86d9b7e1ce76",
+        "title": "Hra na neděli",
+        "subtitle": "Velké rozhlasové inscenace"
+      },
+      {
+        "id": "18ce61f4-31fd-3240-ae4c-b14732658722",
+        "title": "Hra pro pamětníky",
+        "subtitle": "Zlatý fond českého rozhlasu"
+      },
+      {
+        "id": "daf5953a-297b-3572-99cf-8ef629e3f006",
+        "title": "Historické povídky",
+        "subtitle": "Příběhy z dějin"
+      },
+      {
+        "id": "3d3a20e0-5129-3d41-a5a5-e3f55c6feef9",
+        "title": "Hororové povídky",
+        "subtitle": "Tajemné a strašidelné příběhy"
+      },
+      {
+        "id": "0f801660-c3b5-3db4-8fd8-08fbad3775e0",
+        "title": "Klasická povídka",
+        "subtitle": "Česká i světová povídková tvorba"
+      },
+      {
+        "id": "f4f6e7b0-afd8-3477-a8f6-360c551c3d91",
+        "title": "Minutová hra",
+        "subtitle": "Krátké satirické minihry"
+      }
+    ]
+  }
+]
