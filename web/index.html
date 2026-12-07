@@ -7,32 +7,24 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="KEK Cinema" />
   <link rel="manifest" href="/manifest.json" />
-  <title>KEK Cinema Web TV — Živá TV, Filmy, Knihy &amp; Rádia</title>
+  <title>KEK Cinema Web TV — Domů, Živá TV, Audio &amp; Knihy</title>
   <link rel="stylesheet" href="/style.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/hls.js@1.5.15/dist/hls.min.js"></script>
   <script defer src="/app.js"></script>
 </head>
 <body>
   <div class="shell">
-    <!-- Left TV Navigation Rail (collapses to bottom bar on mobile) -->
+    <!-- Left TV Navigation Rail (1:1 order with Android TV HomeShell!) -->
     <aside class="rail" id="rail" aria-label="Hlavní menu">
-      <div class="brand">
-        <span class="brand-logo">🎬</span>
-        <div class="brand-text">
-          <strong>KEK Cinema</strong>
-          <small>Web TV • bez NASu</small>
+      <button class="profile-chip" id="railProfileBtn" tabindex="0" title="Přepnout rodinný profil">
+        <span class="profile-avatar" id="railAvatar">K</span>
+        <div class="profile-meta">
+          <strong id="railProfileName">Karel</strong>
+          <small id="railModeSub">KEK Cinema Web</small>
         </div>
-      </div>
+      </button>
 
-      <nav class="rail-nav" id="railNav">
-        <button class="rail-btn active" data-tab="livetv" tabindex="0"><span>📺</span><em>Živá TV</em></button>
-        <button class="rail-btn" data-tab="epg" tabindex="0"><span>📅</span><em>TV Program</em></button>
-        <button class="rail-btn" data-tab="movies" tabindex="0"><span>🎬</span><em>Filmy &amp; Seriály</em></button>
-        <button class="rail-btn" data-tab="books" tabindex="0"><span>📚</span><em>Knihy &amp; Čtečka</em></button>
-        <button class="rail-btn" data-tab="audiobooks" tabindex="0"><span>🎧</span><em>Audioknihy</em></button>
-        <button class="rail-btn" data-tab="radios" tabindex="0"><span>🎵</span><em>Rádia</em></button>
-        <button class="rail-btn" data-tab="settings" tabindex="0"><span>⚙️</span><em>Účet &amp; Appky</em></button>
-      </nav>
+      <nav class="rail-nav" id="railNav"></nav>
 
       <div class="rail-foot">
         <button class="kids-pill" id="kidsToggleBtn" tabindex="0">👶 Dětský režim: VYP</button>
@@ -43,8 +35,8 @@
     <main class="stage" id="stage">
       <header class="stage-head">
         <div class="stage-title-wrap">
-          <h1 id="stageTitle">📺 Živá TV zdarma</h1>
-          <span class="badge" id="stageBadge">43 stanic • HLS</span>
+          <h1 id="stageTitle">🏠 Domů</h1>
+          <span class="badge" id="stageBadge">KEK Cinema Web TV</span>
         </div>
         <div class="stage-actions" id="stageActions"></div>
       </header>
@@ -65,7 +57,18 @@
     <button class="btn btn-ghost" id="audioCloseBtn" tabindex="0">✕ Zavřít</button>
   </div>
 
-  <!-- Fullscreen Video Overlay (Live TV & Webshare MP4) -->
+  <!-- Detail / Modal Overlay (Movie/Series Detail, Profile Picker, ZIP Peek, PIN) -->
+  <div class="modal-backdrop hidden" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal-card" id="modalCard">
+      <div class="modal-head">
+        <strong id="modalTitle">Detail</strong>
+        <button class="btn btn-secondary" id="modalCloseBtn" tabindex="0">✕ Zavřít</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Video Overlay (Live TV + Webshare MP4 + Czech VTT Subtitles) -->
   <div class="overlay hidden" id="videoOverlay" role="dialog" aria-modal="true">
     <div class="video-topbar">
       <div>
@@ -75,17 +78,18 @@
       <div class="video-controls">
         <button class="btn btn-secondary hidden" id="videoPrevChBtn" tabindex="0">◀ Předchozí TV</button>
         <button class="btn btn-secondary hidden" id="videoNextChBtn" tabindex="0">Další TV ▶</button>
+        <select class="select-sm hidden" id="videoSubSelect" aria-label="Titulky"></select>
         <button class="btn btn-secondary" id="videoFsBtn" tabindex="0">⛶ Celá obrazovka</button>
         <button class="btn btn-primary" id="videoCloseBtn" tabindex="0">✕ Zavřít (Zpět)</button>
       </div>
     </div>
     <div class="video-wrap">
-      <video id="videoEl" controls playsinline autoplay></video>
+      <video id="videoEl" controls playsinline autoplay crossorigin="anonymous"></video>
       <div class="video-status hidden" id="videoStatus"></div>
     </div>
   </div>
 
-  <!-- E-Book Reader Overlay (AI Sazeč + AI Překladač + Předčítání) -->
+  <!-- 2-Page E-Book Reader Overlay (AI Sazeč + AI Překladač + Pro děti + AI Režisér TTS) -->
   <div class="overlay hidden" id="readerOverlay" role="dialog" aria-modal="true">
     <div class="reader-bar">
       <div class="reader-meta">
@@ -96,6 +100,7 @@
         <button class="btn btn-secondary" id="readerPrevBtn" tabindex="0">◀ Předchozí</button>
         <button class="btn btn-secondary" id="readerNextBtn" tabindex="0">Další ▶</button>
         <button class="btn btn-secondary" id="readerThemeBtn" tabindex="0">📜 Pergamen</button>
+        <button class="btn btn-secondary" id="readerKidsBtn" tabindex="0">🎒 Slabiky: VYP</button>
         <button class="btn btn-secondary" id="readerFontMinusBtn" tabindex="0">A−</button>
         <button class="btn btn-secondary" id="readerFontPlusBtn" tabindex="0">A+</button>
         <button class="btn btn-secondary" id="readerTranslateBtn" tabindex="0">🌐 Přeložit CZ</button>
@@ -105,11 +110,10 @@
       </div>
     </div>
     <div class="reader-paper theme-parchment" id="readerPaper" tabindex="0">
-      <div id="readerContent" class="reader-content"></div>
+      <div id="readerSpread" class="reader-spread"></div>
     </div>
   </div>
 
-  <!-- Toast notification -->
   <div class="toast hidden" id="toast"></div>
 </body>
 </html>
