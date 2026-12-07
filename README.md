@@ -1,8 +1,77 @@
-# KEK Cinema & CleanYourTV - OTA Releases
+# 🎬 KEK Cinema & 📺 CleanYourTV Launcher
 
-Centrální distribuční repozitář pro automatické aktualizace aplikací:
+Domácí multimediální centrum nové generace pro **Android TV / Google TV, Android mobily a tablety, Windows PC i Smart TV přes webový prohlížeč** (v režimu **Standalone bez serveru** nebo s domácím **Synology NAS**).
 
-- **KEK Cinema** (Android TV, Android mobil, Windows) - aktuálně **v2.7.0** (build 30)
-- **CleanYourTV Launcher** (Android TV) - aktuálně **v3.7** (versionCode 16)
+[![KEK Cinema](https://img.shields.io/badge/KEK%20Cinema-v2.7.0%20(build%2030)-6366f1?style=for-the-badge)](https://github.com/kkarloss1986/repo/releases/tag/kek-cinema-v2.7.0)
+[![CleanYourTV](https://img.shields.io/badge/CleanYourTV%20Launcher-v3.7%20(code%2016)-10b981?style=for-the-badge)](https://github.com/kkarloss1986/repo/releases/tag/cleanyourtv-v3.7)
+[![OTA Manifest](https://img.shields.io/badge/OTA-updates.json-0ea5e9?style=for-the-badge)](https://raw.githubusercontent.com/kkarloss1986/repo/main/updates.json)
 
-Manifest pro automatickou kontrolu aktualizací: [updates.json](https://raw.githubusercontent.com/kkarloss1986/repo/main/updates.json)
+---
+
+## ✨ Co KEK Cinema umí
+
+| Sekce | Hlavní funkce |
+| :--- | :--- |
+| **🎬 Filmy & Seriály** | Chytrý katalog (TOP 10, žánry, chronologické ságy, pokračování ve sledování), podpora **Webshare, HellSpy, NAS/Jellyfin i torrentů**, **Hluboký Luštič Webshare** (rozluští zkratky jako `LOTR`, `HP`, `GoT`, `CZDAB`, náhled obsahu ZIP bez stahování), nativní ExoPlayer / mpv přehrávač s 4K HDR a automatickými CZ titulky + AI živým překladem. |
+| **📺 Živá TV & TV Program (EPG)** | Desítky legálních CZ/SK i tematických TV stanic zdarma (ČT1–ČT art HD, STVR Jednotka/Dvojka/:24/:Šport, Óčko, TV Noe, regionální a sportovní/hudební kanály) + vlastní M3U playlisty. Plný 2-panelový **TV Program (EPG)** plně ovladatelný TV ovladačem s automatickým skokem na *Právě běží*. |
+| **📚 Virtuální knihkupectví & Čtečka e-knih** | Čtečka EPUB / FB2 / TXT / PDF s papírovými motivy a **AI Sazečem knihy** (opravuje rozlámané věty, rozdělená slova, slepená jména jako `RobertBryndza → Robert Bryndza` a čistě odděluje tiráž/ISBN do okna *Info o knize*). **AI Režisér předčítání** střídá mužský, ženský a dětský hlas (Antonín + Vlasta), čte v klidném audioknižním tempu s pauzami na pomlčkách a nikdy nečte symboly jako lomítko. Nechybí **AI Překladač cizojazyčných knih do češtiny** a režim **Pro děti** (slabikování, První čtení, hvězdičky a odznaky). |
+| **🎧 Audioknihy & 🎵 Hudba / Rádia** | Český rozhlas (mujRozhlas), LibriVox, Internet Archive, domácí knihovna + přes 37 českých/slovenských rádií a globální vyhledávání stanic. |
+| **👨‍👩‍👧 Rodinné profily & Dětský režim** | Samostatné profily se zálohou rozkoukaných filmů, rozečtených knih, záložek a oblíbených. Přísný **Dětský režim** s PINem rodičovské ochrany. |
+| **🚀 Standalone i NAS režim** | Funguje **ihned bez vlastního serveru** (Standalone) na libovolné TV, mobilu nebo Windows PC — a pokud je v síti Synology NAS, automaticky se k němu připojí pro plný výkon (Edge Neural hlasy, lokální knihovna, transkódování). |
+
+---
+
+## 📦 Kterou verzi stáhnout (podle OS a zařízení)
+
+| Soubor ke stažení | Vhodné OS / zařízení | Velikost | Doporučení |
+| :--- | :--- | :---: | :--- |
+| [**`KEK-Cinema-AndroidTV-armv7.apk`**](https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.7.0/KEK-Cinema-AndroidTV-armv7.apk) | **Android TV / Google TV (32-bit ARM)**<br>Xiaomi TV Box S (1. a 2. gen), Chromecast s Google TV, většina TV Sony / Philips / TCL / Thomson, Amazon Fire TV | ~41 MB | ⭐ **Nejlepší volba pro většinu Android TV boxů a televizí** |
+| [**`KEK-Cinema-Android-arm64.apk`**](https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.7.0/KEK-Cinema-Android-arm64.apk) | **Android mobily, tablety a 64-bit Android TV (Android 8+)**<br>Samsung, Xiaomi, Pixel, tablety, Nvidia Shield TV Pro, Xiaomi TV Box S 3. gen | ~43 MB | ⭐ **Nejlepší volba pro moderní mobily, tablety a výkonné TV boxy** |
+| [**`KEK-Cinema-Android.apk`**](https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.7.0/KEK-Cinema-Android.apk) | **Jakýkoli Android (univerzální balíček)**<br>Obsahuje `armeabi-v7a` + `arm64-v8a` + `x86_64` | ~114 MB | Použij, pokud si nejsi jistý architekturou zařízení |
+| [**`KEK-Cinema-Windows.zip`**](https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.7.0/KEK-Cinema-Windows.zip) | **Windows 10 / Windows 11 (64-bit)** | ~34 MB | Portable verze — stačí rozbalit a spustit `nas_cinema_app.exe` |
+| [**`CleanYourTV-launcher.apk`**](https://github.com/kkarloss1986/repo/releases/download/cleanyourtv-v3.7/CleanYourTV-launcher.apk) | **Android TV / Google TV** | ~0,7 MB | Čistá domovská obrazovka bez reklam, spořič s hodinami a vlastní OTA aktualizace |
+
+### 🌐 Přehled podpory operačních systémů
+
+| Operační systém | Podpora | Jak používat |
+| :--- | :---: | :--- |
+| **Android TV / Google TV** | ✅ Nativní aplikace | Nainstaluj `KEK-Cinema-AndroidTV-armv7.apk` (nebo `arm64`) — plné D-pad ovládání dálkovým ovladačem |
+| **Android (mobil / tablet)** | ✅ Nativní aplikace | Nainstaluj `KEK-Cinema-Android-arm64.apk` — přizpůsobené dotykové rozhraní |
+| **Windows 10 / 11 (64-bit)** | ✅ Nativní aplikace | Stáhni a rozbal `KEK-Cinema-Windows.zip`, spusť `nas_cinema_app.exe` |
+| **Smart TV bez Androidu**<br>*(Samsung Tizen, LG webOS, Hisense VIDAA)* | 🌐 Webová verze (přes NAS) | Otevři v prohlížeči televize adresu domácího Synology NAS (`http://<IP-NAS>:8090/`) — běží přímo v prohlížeči bez instalace |
+| **iPhone / iPad / macOS / Linux** | 🌐 Webová verze (přes NAS) | Otevři `http://<IP-NAS>:8090/` v Safari / Chrome / Firefox (lze uložit na plochu jako PWA) |
+
+---
+
+## 🛠️ Jak nainstalovat
+
+### Android TV / Google TV (Xiaomi TV Box S, Chromecast, TV)
+1. V televizi nainstaluj z Google Play aplikaci **Downloader** (nebo zkopíruj APK na USB flashku).
+2. Stáhni [`KEK-Cinema-AndroidTV-armv7.apk`](https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.7.0/KEK-Cinema-AndroidTV-armv7.apk) (případně [`CleanYourTV-launcher.apk`](https://github.com/kkarloss1986/repo/releases/download/cleanyourtv-v3.7/CleanYourTV-launcher.apk)).
+3. Při první instalaci povol v nastavení TV **Instalovat neznámé aplikace**.
+4. Spusť aplikaci — všechny další aktualizace už si aplikace nabídne sama jedním kliknutím!
+
+### Android mobil / tablet
+1. Stáhni [`KEK-Cinema-Android-arm64.apk`](https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.7.0/KEK-Cinema-Android-arm64.apk) přímo v prohlížeči telefonu.
+2. Klepni na stažený soubor, povol instalaci z prohlížeče a potvrď **Instalovat**.
+
+### Windows 10 / 11
+1. Stáhni [`KEK-Cinema-Windows.zip`](https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.7.0/KEK-Cinema-Windows.zip).
+2. Rozbal do libovolné složky a spusť `nas_cinema_app.exe`.
+
+---
+
+## 🔄 Automatické OTA aktualizace
+
+Obě aplikace si samy hlídají nové verze z centrálního manifestu [`updates.json`](https://raw.githubusercontent.com/kkarloss1986/repo/main/updates.json) (a KEK Cinema navíc kontroluje i lokální Synology NAS) s ověřením integrity **SHA-256**:
+
+- **KEK Cinema:** kontroluje aktualizace automaticky po spuštění (nebo ručně v `⚙️ Systém → Zkontrolovat aktualizaci`).
+- **CleanYourTV Launcher:** kontroluje aktualizace automaticky každých 12 hodin (nebo ručně v `Nastavení launcheru → Zkontrolovat aktualizace`).
+
+---
+
+## 🆕 Novinky v KEK Cinema v2.7.0 (build 30)
+
+- **TV Program (EPG) plně na ovladač:** Plynulé posouvání a přechod šipkami Vlevo/Vpravo mezi stanicemi a rozpisem v 2-panelovém průvodci, mobilním přehledu i přímo v přehrávači + automatický skok na *Právě běží* a čitelný detail pořadu.
+- **Chytřejší AI Sazeč knihy:** Dokonale odděluje tiráž, copyright, ISBN, překladatele i nakladatele do okna **ℹ️ Info & tiráž**, takže Strana 1 začíná rovnou příběhem; opravuje chybějící mezery ve slepených jménech (`RobertBryndza → Robert Bryndza`) i za interpunkcí.
+- **Klidnější AI Režisér & Vypravěč:** Přirozené audioknižní tempo, skutečné pauzy na pomlčkách (`–` / `—`) i třech tečkách (`…`) a čistič textu, díky kterému předčítač nikdy nečte nahlas znaky jako lomítko, hvězdička nebo webové odkazy.
