@@ -1,26 +1,26 @@
 {
-    "updated_at":  "2026-12-07T09:44:14Z",
+    "updated_at":  "2026-12-07T12:12:06Z",
     "kek_cinema":  {
-                       "version":  "2.7.4",
-                       "build":  34,
-                       "notes":  "KEK Cinema v2.7.4 - Čistší 5položkové levé menu a vyhledávání přímo nahoře v Domů: Sekce Hledat se přesunula přímo nahoru do hlavičky Domů (vedle Hledat v katalogu je hned tlačítko Hledat soubory), takže levé menu je přehlednější (Domů · Živá TV · Audio · Moje · Systém, v dětském Pohádky · Živá TV · Audio · Hry · Rodič) a sjednocené 1:1 s Web TV.",
+                       "version":  "2.7.5",
+                       "build":  35,
+                       "notes":  "KEK Cinema v2.7.5 - Oprava automatickĂ© OTA aktualizace: SynchronizovanĂˇ verze aplikace s pubspec.yaml (konec opakovanĂ© nabĂ­dky stejnĂ© aktualizace po instalaci), opravenĂˇ soubÄ›Ĺľnost mazĂˇnĂ­ cache staĹľenĂ©ho APK pĹ™i startu a pĹ™idanĂ˝ ClipData URI grant pro spolehlivÄ›jĹˇĂ­ instalaci na vĹˇech Android TV.",
                        "assets":  {
-                                      "android_armv7":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.7.4/KEK-Cinema-AndroidTV-armv7.apk",
-                                      "android_arm64":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.7.4/KEK-Cinema-Android-arm64.apk",
-                                      "android_universal":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.7.4/KEK-Cinema-Android.apk",
-                                      "windows_zip":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.7.4/KEK-Cinema-Windows.zip"
+                                      "android_armv7":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.7.5/KEK-Cinema-AndroidTV-armv7.apk",
+                                      "android_arm64":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.7.5/KEK-Cinema-Android-arm64.apk",
+                                      "android_universal":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.7.5/KEK-Cinema-Android.apk",
+                                      "windows_zip":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.7.5/KEK-Cinema-Windows.zip"
                                   },
                        "sha256":  {
-                                      "android_armv7":  "77fa5de54afd363418b9e265d03a5c2de6023701d1619a93c4b8032db57516f8",
-                                      "android_arm64":  "54dad9b474ca5c7e11d0b6e55f699d9adb34e2137e2e45b81aa6fd0bf5960e97",
-                                      "android_universal":  "47a1d005323116994351103e957aedf0b5fdbd7379112a82a3112515d75e466d",
-                                      "windows_zip":  "112324d435871ec90fe6b125a29dc0d9766cf742eb4b9de471f0aa1ff545f514"
+                                      "android_armv7":  "af616fef3e51925957fbd84c98c275ef330593f0998a327ae2fad964773b3d37",
+                                      "android_arm64":  "bad92a8efc783336f99dd14086139255ab794ee82de7cdcb41b50a31d2d23963",
+                                      "android_universal":  "f3cd75254e5652c2a9e09282640c560f85e111c9d84476903ab4f1cdc78a7e3c",
+                                      "windows_zip":  "f84ce59aa19e5f277c914dc8102d0b2325c862b0cb817a1cabe0e9aedd1429f7"
                                   }
                    },
     "cleanyourtv":  {
                         "version":  "3.7",
                         "version_code":  16,
-                        "notes":  "Automatická kontrola a instalace aktualizací z GitHubu (kkarloss1986/repo) + vylepšený spořič hodin.",
+                        "notes":  "AutomatickĂˇ kontrola a instalace aktualizacĂ­ z GitHubu (kkarloss1986/repo) + vylepĹˇenĂ˝ spoĹ™iÄŤ hodin.",
                         "apk_url":  "https://github.com/kkarloss1986/repo/releases/download/cleanyourtv-v3.7/CleanYourTV-launcher.apk"
                     }
 }
