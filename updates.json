@@ -1,20 +1,20 @@
 {
-    "updated_at":  "2026-12-07T09:01:18Z",
+    "updated_at":  "2026-12-07T09:24:01Z",
     "kek_cinema":  {
-                       "version":  "2.7.2",
-                       "build":  32,
-                       "notes":  "KEK Cinema v2.7.2 - InternĂ­ audio odposlech scĂ©ny \u0026 plynulĂ˝ 2s EQ crossfade se 3 pojistkami: PĹ™ehrĂˇvaÄŤ na Android TV novÄ› analyzuje internĂ­ PCM zvuk (bez mikrofonu a bez zĂˇtÄ›Ĺľe CPU) a automaticky ladĂ­ zvukovĂ˝ profil i LG Soundbar (Kino / Hudba / Sport / ĹeÄŤ) s nepostĹ™ehnutelnĂ˝m 2sekundovĂ˝m plynulĂ˝m pĹ™echodem. ZĂˇmek metadat u filmĹŻ zaruÄŤuje, Ĺľe pĂ­sniÄŤka uprostĹ™ed filmu nikdy nerozhodĂ­ reĹľim Kino; u neznĂˇmĂ˝ch souborĹŻ se scĂ©na urÄŤĂ­ jednou po 8 s a uzamkne; u Ĺ˝ivĂ© TV platĂ­ 90s hystereze proti reklamĂˇm.",
+                       "version":  "2.7.3",
+                       "build":  33,
+                       "notes":  "KEK Cinema v2.7.3 - AutomatickĂˇ oprava chyby HTTP 416 / 403 / 410 na Webshare \u0026 Hellspy: Pokud ExoPlayer narazĂ­ na poĹˇkozenĂ˝ konec/index souboru (HTTP 416 pĹ™i startu, napĹ™. u starĹˇĂ­ch MP4 uploadĹŻ), pĹ™ehrĂˇvaÄŤ se sĂˇm plynule pĹ™epne na mpv HW a film normĂˇlnÄ› pĹ™ehraje. Pokud link vyprĹˇĂ­ bÄ›hem pauzy nebo spoĹ™iÄŤe obrazovky (403/410/416), pĹ™ehrĂˇvaÄŤ si sĂˇm potichu vyĹľĂˇdĂˇ ÄŤerstvĂ˝ Webshare/Hellspy odkaz a pokraÄŤuje pĹ™esnÄ› od uloĹľenĂ© sekundy.",
                        "assets":  {
-                                      "android_armv7":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.7.2/KEK-Cinema-AndroidTV-armv7.apk",
-                                      "android_arm64":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.7.2/KEK-Cinema-Android-arm64.apk",
-                                      "android_universal":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.7.2/KEK-Cinema-Android.apk",
-                                      "windows_zip":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.7.2/KEK-Cinema-Windows.zip"
+                                      "android_armv7":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.7.3/KEK-Cinema-AndroidTV-armv7.apk",
+                                      "android_arm64":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.7.3/KEK-Cinema-Android-arm64.apk",
+                                      "android_universal":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.7.3/KEK-Cinema-Android.apk",
+                                      "windows_zip":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.7.3/KEK-Cinema-Windows.zip"
                                   },
                        "sha256":  {
-                                      "android_armv7":  "67bf0ef8b78447fd76ad6ab2cbca549cdb63f7adde87a88f8e36083c153bbb95",
-                                      "android_arm64":  "790569763be5d3e59ceeaddd914dbbf694fa96c319a59f2f4d25e82976f4d8af",
-                                      "android_universal":  "48bb29f64f0283ca5285f950ee2de031eed19eb4cce44ea464c1a623bc2502cb",
-                                      "windows_zip":  "f67a96af743889fab32a2b7e73df17dcbb622b607607452074149ec39dd22e90"
+                                      "android_armv7":  "5bf5f6a4d36a5c39d86be5cf61e84d53aa6e47095c90b166af76522d86d8d79e",
+                                      "android_arm64":  "f6862511dd067e7fc01600ddd27b51be76af2e78b37521077326a64b07e6c893",
+                                      "android_universal":  "372da33c2e31bcb746f633154f5782c2ee0591789d8323d92afa944c85d530b1",
+                                      "windows_zip":  "2324ba9228d7e8dc8c272025cdab3a968283e1d222fb6cd8873b0aace0bc72a6"
                                   }
                    },
     "cleanyourtv":  {
