@@ -2,7 +2,7 @@
 
 Domácí multimediální centrum nové generace pro **Android TV / Google TV, Android mobily a tablety, Windows PC i Smart TV přes webový prohlížeč** (v režimu **Standalone bez serveru** nebo s domácím **Synology NAS**).
 
-[![KEK Cinema](https://img.shields.io/badge/KEK%20Cinema-v3.0.1%20(build%2039)-6366f1?style=for-the-badge)](https://github.com/kkarloss1986/repo/releases/tag/kek-cinema-v3.0.1)
+[![KEK Cinema](https://img.shields.io/badge/KEK%20Cinema-v3.1.0%20(build%2040)-6366f1?style=for-the-badge)](https://github.com/kkarloss1986/repo/releases/tag/kek-cinema-v3.1.0)
 [![Web TV](https://img.shields.io/badge/🌐%20Web%20TV%20(bez%20instalace)-tv.kekcinema.workers.dev-0ea5e9?style=for-the-badge)](https://tv.kekcinema.workers.dev)
 [![CleanYourTV](https://img.shields.io/badge/CleanYourTV%20Launcher-v3.7%20(code%2016)-10b981?style=for-the-badge)](https://github.com/kkarloss1986/repo/releases/tag/cleanyourtv-v3.7)
 [![OTA Manifest](https://img.shields.io/badge/OTA-updates.json-64748b?style=for-the-badge)](https://raw.githubusercontent.com/kkarloss1986/repo/main/updates.json)
@@ -27,10 +27,10 @@ Domácí multimediální centrum nové generace pro **Android TV / Google TV, An
 | Soubor ke stažení | Vhodné OS / zařízení | Velikost | Doporučení |
 | :--- | :--- | :---: | :--- |
 | [**`🌐 KEK Cinema Web TV`**](https://tv.kekcinema.workers.dev) | **Smart TV bez Androidu (Samsung Tizen, LG webOS, Hisense VIDAA), iPhone/iPad, macOS, Linux** | 0 MB (v prohlížeči) | ⭐ **Okamžité spuštění bez instalace a 100% bez NASu** (ovládání i TV ovladačem) |
-| [**`KEK-Cinema-AndroidTV-armv7.apk`**](https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v3.0.1/KEK-Cinema-AndroidTV-armv7.apk) | **Android TV / Google TV (32-bit ARM)**<br>Xiaomi TV Box S (1. a 2. gen), Chromecast s Google TV, většina TV Sony / Philips / TCL / Thomson, Amazon Fire TV | ~41 MB | ⭐ **Nejlepší volba pro většinu Android TV boxů a televizí** |
-| [**`KEK-Cinema-Android-arm64.apk`**](https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v3.0.1/KEK-Cinema-Android-arm64.apk) | **Android mobily, tablety a 64-bit Android TV (Android 8+)**<br>Samsung, Xiaomi, Pixel, tablety, Nvidia Shield TV Pro, Xiaomi TV Box S 3. gen | ~43 MB | ⭐ **Nejlepší volba pro moderní mobily, tablety a výkonné TV boxy** |
-| [**`KEK-Cinema-Android.apk`**](https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v3.0.1/KEK-Cinema-Android.apk) | **Jakýkoli Android (univerzální balíček)**<br>Obsahuje `armeabi-v7a` + `arm64-v8a` + `x86_64` | ~114 MB | Použij, pokud si nejsi jistý architekturou zařízení |
-| [**`KEK-Cinema-Windows.zip`**](https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v3.0.1/KEK-Cinema-Windows.zip) | **Windows 10 / Windows 11 (64-bit)** | ~34 MB | Portable verze — stačí rozbalit a spustit `nas_cinema_app.exe` |
+| [**`KEK-Cinema-AndroidTV-armv7.apk`**](https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v3.1.0/KEK-Cinema-AndroidTV-armv7.apk) | **Android TV / Google TV (32-bit ARM)**<br>Xiaomi TV Box S (1. a 2. gen), Chromecast s Google TV, většina TV Sony / Philips / TCL / Thomson, Amazon Fire TV | ~41 MB | ⭐ **Nejlepší volba pro většinu Android TV boxů a televizí** |
+| [**`KEK-Cinema-Android-arm64.apk`**](https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v3.1.0/KEK-Cinema-Android-arm64.apk) | **Android mobily, tablety a 64-bit Android TV (Android 8+)**<br>Samsung, Xiaomi, Pixel, tablety, Nvidia Shield TV Pro, Xiaomi TV Box S 3. gen | ~43 MB | ⭐ **Nejlepší volba pro moderní mobily, tablety a výkonné TV boxy** |
+| [**`KEK-Cinema-Android.apk`**](https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v3.1.0/KEK-Cinema-Android.apk) | **Jakýkoli Android (univerzální balíček)**<br>Obsahuje `armeabi-v7a` + `arm64-v8a` + `x86_64` | ~114 MB | Použij, pokud si nejsi jistý architekturou zařízení |
+| [**`KEK-Cinema-Windows.zip`**](https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v3.1.0/KEK-Cinema-Windows.zip) | **Windows 10 / Windows 11 (64-bit)** | ~34 MB | Portable verze — stačí rozbalit a spustit `nas_cinema_app.exe` |
 | [**`CleanYourTV-launcher.apk`**](https://github.com/kkarloss1986/repo/releases/download/cleanyourtv-v3.7/CleanYourTV-launcher.apk) | **Android TV / Google TV** | ~0,7 MB | Čistá domovská obrazovka bez reklam, spořič s hodinami a vlastní OTA aktualizace |
 
 ### 🌐 Přehled podpory operačních systémů
@@ -49,16 +49,16 @@ Domácí multimediální centrum nové generace pro **Android TV / Google TV, An
 
 ### Android TV / Google TV (Xiaomi TV Box S, Chromecast, TV)
 1. V televizi nainstaluj z Google Play aplikaci **Downloader** (nebo zkopíruj APK na USB flashku).
-2. Stáhni [`KEK-Cinema-AndroidTV-armv7.apk`](https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v3.0.1/KEK-Cinema-AndroidTV-armv7.apk) (případně [`CleanYourTV-launcher.apk`](https://github.com/kkarloss1986/repo/releases/download/cleanyourtv-v3.7/CleanYourTV-launcher.apk)).
+2. Stáhni [`KEK-Cinema-AndroidTV-armv7.apk`](https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v3.1.0/KEK-Cinema-AndroidTV-armv7.apk) (případně [`CleanYourTV-launcher.apk`](https://github.com/kkarloss1986/repo/releases/download/cleanyourtv-v3.7/CleanYourTV-launcher.apk)).
 3. Při první instalaci povol v nastavení TV **Instalovat neznámé aplikace**.
 4. Spusť aplikaci — všechny další aktualizace už si aplikace nabídne sama jedním kliknutím!
 
 ### Android mobil / tablet
-1. Stáhni [`KEK-Cinema-Android-arm64.apk`](https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v3.0.1/KEK-Cinema-Android-arm64.apk) přímo v prohlížeči telefonu.
+1. Stáhni [`KEK-Cinema-Android-arm64.apk`](https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v3.1.0/KEK-Cinema-Android-arm64.apk) přímo v prohlížeči telefonu.
 2. Klepni na stažený soubor, povol instalaci z prohlížeče a potvrď **Instalovat**.
 
 ### Windows 10 / 11
-1. Stáhni [`KEK-Cinema-Windows.zip`](https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v3.0.1/KEK-Cinema-Windows.zip).
+1. Stáhni [`KEK-Cinema-Windows.zip`](https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v3.1.0/KEK-Cinema-Windows.zip).
 2. Rozbal do libovolné složky a spusť `nas_cinema_app.exe`.
 
 ---
@@ -72,7 +72,7 @@ Obě aplikace si samy hlídají nové verze z centrálního manifestu [`updates.
 
 ---
 
-## 🆕 Novinky v KEK Cinema v3.0.1 (build 39)
+## 🆕 Novinky v KEK Cinema v3.1.0 (build 40)
 
 - **Čistší 5položkové levé menu & Hledání nahoře v Domů (v2.7.4):** Sekce Hledat se přesunula přímo nahoru do Domů, takže levé menu má jen 5 přehledných položek sjednocených 1:1 s Web TV.
 - **Automatická záchrana při chybě HTTP 416 / 403 / 410 (v2.7.3):** Při 416 na startu (poškozený konec/index MP4) automatický fallback z ExoPlayeru na mpv HW; při vypršení Webshare/Hellspy linku po pauze/spořiči tichá obnova čerstvého linku na přesnou sekundu.
