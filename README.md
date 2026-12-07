@@ -3,8 +3,9 @@
 Domácí multimediální centrum nové generace pro **Android TV / Google TV, Android mobily a tablety, Windows PC i Smart TV přes webový prohlížeč** (v režimu **Standalone bez serveru** nebo s domácím **Synology NAS**).
 
 [![KEK Cinema](https://img.shields.io/badge/KEK%20Cinema-v2.7.0%20(build%2030)-6366f1?style=for-the-badge)](https://github.com/kkarloss1986/repo/releases/tag/kek-cinema-v2.7.0)
+[![Web TV](https://img.shields.io/badge/🌐%20Web%20TV%20(bez%20instalace)-kek--cinema.karel--stetkar.workers.dev-0ea5e9?style=for-the-badge)](https://kek-cinema.karel-stetkar.workers.dev)
 [![CleanYourTV](https://img.shields.io/badge/CleanYourTV%20Launcher-v3.7%20(code%2016)-10b981?style=for-the-badge)](https://github.com/kkarloss1986/repo/releases/tag/cleanyourtv-v3.7)
-[![OTA Manifest](https://img.shields.io/badge/OTA-updates.json-0ea5e9?style=for-the-badge)](https://raw.githubusercontent.com/kkarloss1986/repo/main/updates.json)
+[![OTA Manifest](https://img.shields.io/badge/OTA-updates.json-64748b?style=for-the-badge)](https://raw.githubusercontent.com/kkarloss1986/repo/main/updates.json)
 
 ---
 
@@ -25,6 +26,7 @@ Domácí multimediální centrum nové generace pro **Android TV / Google TV, An
 
 | Soubor ke stažení | Vhodné OS / zařízení | Velikost | Doporučení |
 | :--- | :--- | :---: | :--- |
+| [**`🌐 KEK Cinema Web TV`**](https://kek-cinema.karel-stetkar.workers.dev) | **Smart TV bez Androidu (Samsung Tizen, LG webOS, Hisense VIDAA), iPhone/iPad, macOS, Linux** | 0 MB (v prohlížeči) | ⭐ **Okamžité spuštění bez instalace a 100% bez NASu** (ovládání i TV ovladačem) |
 | [**`KEK-Cinema-AndroidTV-armv7.apk`**](https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.7.0/KEK-Cinema-AndroidTV-armv7.apk) | **Android TV / Google TV (32-bit ARM)**<br>Xiaomi TV Box S (1. a 2. gen), Chromecast s Google TV, většina TV Sony / Philips / TCL / Thomson, Amazon Fire TV | ~41 MB | ⭐ **Nejlepší volba pro většinu Android TV boxů a televizí** |
 | [**`KEK-Cinema-Android-arm64.apk`**](https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.7.0/KEK-Cinema-Android-arm64.apk) | **Android mobily, tablety a 64-bit Android TV (Android 8+)**<br>Samsung, Xiaomi, Pixel, tablety, Nvidia Shield TV Pro, Xiaomi TV Box S 3. gen | ~43 MB | ⭐ **Nejlepší volba pro moderní mobily, tablety a výkonné TV boxy** |
 | [**`KEK-Cinema-Android.apk`**](https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v2.7.0/KEK-Cinema-Android.apk) | **Jakýkoli Android (univerzální balíček)**<br>Obsahuje `armeabi-v7a` + `arm64-v8a` + `x86_64` | ~114 MB | Použij, pokud si nejsi jistý architekturou zařízení |
@@ -38,8 +40,8 @@ Domácí multimediální centrum nové generace pro **Android TV / Google TV, An
 | **Android TV / Google TV** | ✅ Nativní aplikace | Nainstaluj `KEK-Cinema-AndroidTV-armv7.apk` (nebo `arm64`) — plné D-pad ovládání dálkovým ovladačem |
 | **Android (mobil / tablet)** | ✅ Nativní aplikace | Nainstaluj `KEK-Cinema-Android-arm64.apk` — přizpůsobené dotykové rozhraní |
 | **Windows 10 / 11 (64-bit)** | ✅ Nativní aplikace | Stáhni a rozbal `KEK-Cinema-Windows.zip`, spusť `nas_cinema_app.exe` |
-| **Smart TV bez Androidu**<br>*(Samsung Tizen, LG webOS, Hisense VIDAA)* | 🌐 Webová verze (přes NAS) | Otevři v prohlížeči televize adresu domácího Synology NAS (`http://<IP-NAS>:8090/`) — běží přímo v prohlížeči bez instalace |
-| **iPhone / iPad / macOS / Linux** | 🌐 Webová verze (přes NAS) | Otevři `http://<IP-NAS>:8090/` v Safari / Chrome / Firefox (lze uložit na plochu jako PWA) |
+| **Smart TV bez Androidu**<br>*(Samsung Tizen, LG webOS, Hisense VIDAA)* | 🌐 Veřejná Web TV | Otevři v prohlížeči TV adresu [**`https://kek-cinema.karel-stetkar.workers.dev`**](https://kek-cinema.karel-stetkar.workers.dev) — plné ovládání šipkami ovladače, Živá TV + EPG, Filmy (MP4 přes vlastní Webshare), Knihy s AI Sazečem, Audioknihy i Rádia |
+| **iPhone / iPad / macOS / Linux** | 🌐 Veřejná Web TV (PWA) | Otevři [**`https://kek-cinema.karel-stetkar.workers.dev`**](https://kek-cinema.karel-stetkar.workers.dev) v Safari / Chrome / Firefox (lze uložit na plochu jako aplikaci) |
 
 ---
 
