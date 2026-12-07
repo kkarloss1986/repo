@@ -155,6 +155,47 @@
     if (!r.ok) throw new Error(data.error || `HTTP ${r.status}`);
     return data;
   }
+  async function hellspySearchDirect(q) {
+    try {
+      const r = await fetch(`https://api.hellspy.to/gw/search?query=${encodeURIComponent(q)}&offset=0&limit=24`);
+      if (!r.ok) throw new Error("hs");
+      const raw = (await r.json())?.items || [];
+      return {
+        items: raw.filter((x) => x && x.id && x.fileHash && x.title).map((x) => {
+          const size = Number(x.size || 0), dur = Number(x.duration || 0);
+          const title = String(x.title).replace(/\+/g, " ").replace(/\s+/g, " ").trim();
+          return {
+            id: String(x.id), hash: String(x.fileHash), title, size,
+            sizeLabel: size >= 1024 ** 3 ? `${(size / 1024 ** 3).toFixed(2)} GB` : `${Math.max(1, Math.round(size / 1024 ** 2))} MB`,
+            duration: dur > 0 ? `${Math.round(dur / 60)} min` : "",
+            tags: [/\b(?:2160p|4k)\b/i.test(title) ? "4K" : /\b1080p\b/i.test(title) ? "1080p" : /\b720p\b/i.test(title) ? "720p" : "", /\b(?:cz|czdab|dabing)\b/i.test(title) ? "🇨🇿 CZ" : ""].filter(Boolean),
+          };
+        }),
+      };
+    } catch {
+      return apiGet(`/api/hellspy/search?q=${encodeURIComponent(q)}`).catch(() => ({ items: [] }));
+    }
+  }
+
+  async function hellspyResolveDirect(id, hash) {
+    try {
+      const r = await fetch(`https://api.hellspy.to/gw/video/${encodeURIComponent(id)}/${encodeURIComponent(hash)}`);
+      if (!r.ok) throw new Error("hs");
+      const data = await r.json();
+      const conv = data?.conversions || {};
+      const qualities = Object.keys(conv).filter((k) => typeof conv[k] === "string" && conv[k].startsWith("http")).sort((a, b) => Number(b) - Number(a));
+      if (!qualities.length) throw new Error("Pro toto Hellspy video není dostupný přímý stream.");
+      const bestQ = qualities[0];
+      const subs = (Array.isArray(data?.subtitles) ? data.subtitles : [])
+        .filter((s) => s && s.url && String(s.url).startsWith("http"))
+        .slice(0, 6)
+        .map((s, idx) => ({ id: `hs_sub_${idx}`, lang: String(s.lang || "cs").slice(0, 2).toLowerCase(), label: s.label || `Titulky #${idx + 1}`, vtt_url: `/api/subtitles/vtt?url=${encodeURIComponent(s.url)}` }));
+      return { quality: `${bestQ}p`, stream_url: conv[bestQ], subtitles: subs };
+    } catch {
+      return apiGet(`/api/hellspy/resolve?id=${encodeURIComponent(id)}&hash=${encodeURIComponent(hash)}`);
+    }
+  }
+
   async function apiPost(path, body) {
     const r = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
     const data = await r.json().catch(() => ({}));
@@ -771,7 +812,7 @@
       const shortQ = queryStr.replace(/\b(?:19|20)\d{2}\b/g, "").trim() || queryStr;
       const [wsRes, hsRes, prRes, debRes, subRes] = await Promise.all([
         apiPost("/api/webshare/search", { q: queryStr, alt_q: altQuery, token: state.wsToken, category: "video" }).catch(() => ({ items: [] })),
-        apiGet(`/api/hellspy/search?q=${encodeURIComponent(shortQ)}`).catch(() => ({ items: [] })),
+        hellspySearchDirect(shortQ),
         apiGet(`/api/prehraj/search?q=${encodeURIComponent(shortQ)}`).catch(() => ({ items: [] })),
         state.debridKey && subId
           ? apiPost("/api/debrid/streams", { type: meta.type || "movie", id: subId, provider: state.debridProvider, api_key: state.debridKey }).catch(() => ({ streams: [] }))
@@ -843,7 +884,7 @@
         btn.onclick = async () => {
           showToast("🔥 Načítám Hellspy stream…", 2000);
           try {
-            const r = await apiGet(`/api/hellspy/resolve?id=${encodeURIComponent(btn.dataset.playHsId)}&hash=${encodeURIComponent(btn.dataset.playHsHash)}`);
+            const r = await hellspyResolveDirect(btn.dataset.playHsId, btn.dataset.playHsHash);
             pushHistory({ id: meta.id, type: meta.type, title: meta.title, year: meta.year, poster: meta.poster, rating: meta.rating });
             closeModal();
             openVideoStream({ title: btn.dataset.playHsName, subtitle: `🔥 Hellspy ${r.quality || ""}`, url: r.stream_url, subtitles: [...(r.subtitles || []), ...subs] });
@@ -957,7 +998,7 @@
           box.innerHTML = `<div class="grid-posters">${all.map((it) => posterCardHtml(it, 0, q)).join("") || '<div class="empty">Nic nenalezeno. Zkus přepnout na ☁️ Webshare nebo 🎞️ Free Filmy.</div>'}</div>`;
           wirePosterCards(box);
         } else if (state.searchScope === "hellspy") {
-          const res = await apiGet(`/api/hellspy/search?q=${encodeURIComponent(q)}`);
+          const res = await hellspySearchDirect(q);
           const items = res.items || [];
           box.innerHTML = `<div class="list-stack">${items.map((h) => `
             <button class="list-item" data-hs-id="${esc(h.id)}" data-hs-hash="${esc(h.hash)}" data-hs-nm="${esc(h.title)}" tabindex="0">
@@ -968,7 +1009,7 @@
             b.onclick = async () => {
               showToast("🔥 Načítám Hellspy stream…", 2000);
               try {
-                const r = await apiGet(`/api/hellspy/resolve?id=${encodeURIComponent(b.dataset.hsId)}&hash=${encodeURIComponent(b.dataset.hsHash)}`);
+                const r = await hellspyResolveDirect(b.dataset.hsId, b.dataset.hsHash);
                 openVideoStream({ title: b.dataset.hsNm, subtitle: `🔥 Hellspy ${r.quality || ""}`, url: r.stream_url, subtitles: r.subtitles || [] });
               } catch (err) { showToast(err.message, 4500); }
             };
