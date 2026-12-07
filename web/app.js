@@ -580,9 +580,9 @@
   // -------------------------------------------------------------------------
   // TAB 0: 🏠 Domů / ✨ Pohádky (Netflix Hero + Horizontal Rails + Sagas!)
   // -------------------------------------------------------------------------
-  function posterCardHtml(it, rank = 0) {
+  function posterCardHtml(it, rank = 0, searchQuery = "") {
     return `
-      <button class="card poster-card" data-open-id="${esc(it.id)}" data-open-type="${esc(it.type || "movie")}" data-open-title="${esc(it.title)}" data-open-year="${esc(it.year || "")}" data-open-poster="${esc(it.poster || "")}" tabindex="0">
+      <button class="card poster-card" data-open-id="${esc(it.id)}" data-open-type="${esc(it.type || "movie")}" data-open-title="${esc(it.title)}" data-open-year="${esc(it.year || "")}" data-open-poster="${esc(it.poster || "")}" data-open-query="${esc(searchQuery)}" tabindex="0">
         ${rank ? `<span class="rank-badge">#${rank}</span>` : ""}
         ${it.poster ? `<img class="poster-img" src="${esc(it.poster)}" alt="${esc(it.title)}" loading="lazy" />` : `<div class="poster-img"></div>`}
         <div class="poster-info">
@@ -600,6 +600,7 @@
         title: b.dataset.openTitle,
         year: b.dataset.openYear,
         poster: b.dataset.openPoster,
+        searchQuery: b.dataset.openQuery || "",
       });
     });
   }
@@ -712,13 +713,20 @@
   async function openTitleDetail(item) {
     openModal(item.title, `<div class="loading">Načítám detail, epizody, titulky a zdroje…</div>`);
     let meta = item;
+    const origSearchQuery = (item.searchQuery || "").trim();
     if (/^tt\d+/i.test(item.id || "")) {
       try { meta = await apiGet(`/api/discover/meta?type=${item.type || "movie"}&id=${encodeURIComponent(item.id)}`); } catch {}
     }
     const isFav = getFavorites().some((x) => x.id === meta.id);
     const seasons = [...new Set((meta.videos || []).map((v) => v.season))].sort((a, b) => a - b);
+    const primaryWsQuery = origSearchQuery && origSearchQuery.toLowerCase() !== (meta.title || "").toLowerCase()
+      ? `${origSearchQuery} ${meta.year || ""}`.trim()
+      : `${meta.title} ${meta.year || ""}`.trim();
+    const altWsQuery = origSearchQuery && origSearchQuery.toLowerCase() !== (meta.title || "").toLowerCase()
+      ? `${meta.title} ${meta.year || ""}`.trim()
+      : "";
 
-    $("modalTitle").textContent = `${meta.title}${meta.year ? ` (${meta.year})` : ""}`;
+    $("modalTitle").textContent = `${origSearchQuery && origSearchQuery.toLowerCase() !== (meta.title || "").toLowerCase() ? `${origSearchQuery} — ` : ""}${meta.title}${meta.year ? ` (${meta.year})` : ""}`;
     $("modalBody").innerHTML = `
       <div style="display:flex;gap:18px;flex-wrap:wrap;margin-bottom:16px;">
         ${meta.poster ? `<img src="${esc(meta.poster)}" style="width:140px;border-radius:12px;object-fit:cover;" />` : ""}
@@ -741,6 +749,10 @@
           </div>
           <div class="list-stack" id="detEpList" style="max-height:210px;overflow-y:auto;"></div>
         </div>` : ""}
+      <form id="detWsForm" class="search-row" style="margin-bottom:12px;">
+        <input class="input" id="detWsInput" value="${esc(primaryWsQuery)}" placeholder="Upravit dotaz pro Webshare (např. Pelíšky CZ)…" />
+        <button class="btn btn-secondary" type="submit" tabindex="0">🔍 Přehledat</button>
+      </form>
       <div id="detSources"><div class="loading">Hledám dostupné zdroje na Webshare (MP4 řadím první)…</div></div>
     `;
 
@@ -750,11 +762,12 @@
       $("detFavBtn").textContent = nowFav ? "💔 Odebrat z oblíbených" : "❤️ Přidat do oblíbených";
     };
 
-    const loadSources = async (queryStr, subId) => {
+    const loadSources = async (queryStr, subId, altQuery = "") => {
       const box = $("detSources");
-      box.innerHTML = `<div class="loading">Hledám „${esc(queryStr)}“ na Webshare…</div>`;
+      if ($("detWsInput")) $("detWsInput").value = queryStr;
+      box.innerHTML = `<div class="loading">Hledám „${esc(queryStr)}“${altQuery ? ` (+ „${esc(altQuery)}“)` : ""} na Webshare…</div>`;
       const [wsRes, subRes] = await Promise.all([
-        apiPost("/api/webshare/search", { q: queryStr, token: state.wsToken, category: "video" }).catch(() => ({ items: [] })),
+        apiPost("/api/webshare/search", { q: queryStr, alt_q: altQuery, token: state.wsToken, category: "video" }).catch(() => ({ items: [] })),
         subId ? apiGet(`/api/subtitles?type=${meta.type || "movie"}&id=${encodeURIComponent(subId)}`).catch(() => ({ subtitles: [] })) : Promise.resolve({ subtitles: [] }),
       ]);
       const files = wsRes.items || [];
@@ -830,8 +843,13 @@
         };
       });
     }
-    $("detSearchWsBtn").onclick = () => loadSources(`${meta.title} ${meta.year || ""}`.trim(), meta.id);
-    loadSources(`${meta.title} ${meta.year || ""}`.trim(), meta.id);
+    $("detSearchWsBtn").onclick = () => loadSources(primaryWsQuery, meta.id, altWsQuery);
+    $("detWsForm").onsubmit = (e) => {
+      e.preventDefault();
+      const customQ = $("detWsInput").value.trim();
+      if (customQ) loadSources(customQ, meta.id, "");
+    };
+    loadSources(primaryWsQuery, meta.id, altWsQuery);
   }
 
   // -------------------------------------------------------------------------
@@ -845,6 +863,7 @@
       <div class="chip-bar" id="srScopeBar">
         <button class="chip ${state.searchScope === "movies" ? "active" : ""}" data-sc="movies" tabindex="0">🎬 Filmy &amp; Seriály</button>
         <button class="chip ${state.searchScope === "webshare" ? "active" : ""}" data-sc="webshare" tabindex="0">☁️ Webshare (MP4/MKV)</button>
+        <button class="chip ${state.searchScope === "archive" ? "active" : ""}" data-sc="archive" tabindex="0">🎞️ Free Filmy (Archive.org)</button>
         <button class="chip ${state.searchScope === "books" ? "active" : ""}" data-sc="books" tabindex="0">📚 E-knihy (MLP + Webshare)</button>
         <button class="chip ${state.searchScope === "radios" ? "active" : ""}" data-sc="radios" tabindex="0">📻 Rádia</button>
       </div>
@@ -866,8 +885,25 @@
             apiGet(`/api/discover?type=series&q=${encodeURIComponent(q)}`),
           ]);
           const all = [...(m.items || []), ...(s.items || [])];
-          box.innerHTML = `<div class="grid-posters">${all.map((it) => posterCardHtml(it)).join("") || '<div class="empty">Nic nenalezeno.</div>'}</div>`;
+          box.innerHTML = `<div class="grid-posters">${all.map((it) => posterCardHtml(it, 0, q)).join("") || '<div class="empty">Nic nenalezeno. Zkus přepnout na ☁️ Webshare nebo 🎞️ Free Filmy.</div>'}</div>`;
           wirePosterCards(box);
+        } else if (state.searchScope === "archive") {
+          const res = await apiGet(`/api/archive/search?q=${encodeURIComponent(q)}`);
+          const items = res.items || [];
+          box.innerHTML = `<div class="grid-posters">${items.map((it) => `
+            <button class="card poster-card" data-arc-id="${esc(it.id)}" data-arc-t="${esc(it.title)}" tabindex="0">
+              <img class="poster-img" src="${esc(it.poster)}" alt="${esc(it.title)}" loading="lazy" />
+              <div class="poster-info"><strong>${esc(it.title)}</strong><small>${esc([it.year, "🆓 Archive.org MP4"].filter(Boolean).join(" • "))}</small></div>
+            </button>`).join("") || '<div class="empty">Na Archive.org nic nenalezeno (zkus anglický název klasiky, např. Chaplin, Hitchcock, Metropolis).</div>'}</div>`;
+          box.querySelectorAll("[data-arc-id]").forEach((b) => {
+            b.onclick = async () => {
+              showToast(`🎞️ Načítám zdarma stream: ${b.dataset.arcT}…`, 2500);
+              try {
+                const r = await apiGet(`/api/archive/resolve?id=${encodeURIComponent(b.dataset.arcId)}`);
+                openVideoStream({ title: r.title || b.dataset.arcT, subtitle: "🆓 Internet Archive (MP4 zdarma)", url: r.stream_url });
+              } catch (err) { showToast(err.message, 4500); }
+            };
+          });
         } else if (state.searchScope === "webshare") {
           const res = await apiPost("/api/webshare/search", { q, token: state.wsToken, category: "video" });
           const items = res.items || [];
