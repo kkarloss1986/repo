@@ -1,20 +1,20 @@
 {
-    "updated_at":  "2026-12-07T22:20:28Z",
+    "updated_at":  "2026-12-07T22:40:46Z",
     "kek_cinema":  {
-                       "version":  "3.0.0",
-                       "build":  38,
-                       "notes":  "KEK Cinema v3.0.0 - Profi Blender Dolby Atmos IMAX VR Kino pro Meta Quest 3: Luxusní vymodelovaný kinosál z Blenderu 5.3 s napečenou okluzí stínů (sedíš přímo v VIP středové sedačce, 3 řady pod tebou), plynulé zhasínání sálu do pravé tmy při spuštění filmu, prostorový zvuk Dolby Atmos / 7.1.4, vstup rovnou do kinosálu a výběr filmů/TV laserem ze sedačky, 3D ruce, chytré hodinky na levém zápěstí (živý čas + baterie + konec filmu + reálné notifikace z telefonu po Wi-Fi) a 3D mobil na pravé opěrce + Passthrough.",
+                       "version":  "3.0.1",
+                       "build":  39,
+                       "notes":  "KEK Cinema v3.0.1 - Oprava vstupu do Quest 3 VR kina + vylepšená grafika sálu: Přidána VR kategorie pro okamžité přepnutí Questu do imerzního OpenXR sálu, odstraněno překážející 2D okno s nápovědou, 3D menu posunuto čistě nad sedačky (bez prolínání) a vylepšená grafika sálu z Blenderu 5.3 (zaoblená křesla, mosazné detaily, teplé světelné kužely na dřevěných lamelách a PBR odlesky).",
                        "assets":  {
-                                      "android_armv7":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v3.0.0/KEK-Cinema-AndroidTV-armv7.apk",
-                                      "android_arm64":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v3.0.0/KEK-Cinema-Android-arm64.apk",
-                                      "android_universal":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v3.0.0/KEK-Cinema-Android.apk",
-                                      "windows_zip":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v3.0.0/KEK-Cinema-Windows.zip"
+                                      "android_armv7":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v3.0.1/KEK-Cinema-AndroidTV-armv7.apk",
+                                      "android_arm64":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v3.0.1/KEK-Cinema-Android-arm64.apk",
+                                      "android_universal":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v3.0.1/KEK-Cinema-Android.apk",
+                                      "windows_zip":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v3.0.1/KEK-Cinema-Windows.zip"
                                   },
                        "sha256":  {
-                                      "android_armv7":  "f4c172276dc028ea2a8b833b7b567491abae919c23aa095fc38e2b0d31dbb546",
-                                      "android_arm64":  "13061aeb4539f3b5bc18f747cfac47e1fccebf40adb0d12afb1780b97e2ed6d5",
-                                      "android_universal":  "fd728b4d6f1812047b6f19414106996cd9fea5825fe31f36803ba48682c5699b",
-                                      "windows_zip":  "d0b36f454223fc92950d695106a5f9fce52585ad56b0e844c4a142cad5daffe8"
+                                      "android_armv7":  "52df3c6141650c0c2d14022ba85c28ca5c1f6e36096da4d48545ae7b759e3d04",
+                                      "android_arm64":  "3cb3956e615860f95b68df4942201a23d29af114ccbcc742f8cdd4df3bcdaece",
+                                      "android_universal":  "f125e65a75a9ada8568105465b80aa943c552afbe215fcecd628d711f32024dd",
+                                      "windows_zip":  "19e513ccddbcbda4e95c6b6e5a90bc5322453a8a5184ebea06d106e6f5c8b2b4"
                                   }
                    },
     "cleanyourtv":  {
