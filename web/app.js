@@ -155,6 +155,141 @@
     if (!r.ok) throw new Error(data.error || `HTTP ${r.status}`);
     return data;
   }
+  // -------------------------------------------------------------------------
+  // Hardware Capability Detection & Smart Stream Recommender (Web TV)
+  // -------------------------------------------------------------------------
+  function detectDeviceHardware() {
+    const v = document.createElement("video");
+    const dpr = Math.min(window.devicePixelRatio || 1, 3);
+    const maxW = Math.round((window.screen?.width || window.innerWidth || 1920) * dpr);
+    const maxH = Math.round((window.screen?.height || window.innerHeight || 1080) * dpr);
+    const is4k = Math.max(maxW, maxH) >= 3200;
+    const is1080p = Math.max(maxW, maxH) >= 1600;
+    const canHevc = !!(v.canPlayType && (v.canPlayType('video/mp4; codecs="hvc1.1.6.L93.B0"') || v.canPlayType('video/mp4; codecs="hev1.1.6.L93.B0"')));
+    const canAv1 = !!(v.canPlayType && v.canPlayType('video/mp4; codecs="av01.0.04M.08"'));
+    const canHdr = !!(window.matchMedia && window.matchMedia("(dynamic-range: high)").matches);
+    const canMkv = !!(v.canPlayType && v.canPlayType("video/x-matroska"));
+    const ramGb = navigator.deviceMemory || 0;
+    const cores = navigator.hardwareConcurrency || 0;
+    const mbps = navigator.connection?.downlink || 0;
+    const resLabel = is4k ? "4K UHD" : is1080p ? "Full HD 1080p" : "HD 720p";
+    const summary = [
+      `🖥️ ${resLabel}`,
+      `H.264 ✅`,
+      `HEVC ${canHevc ? "✅" : "❌"}`,
+      canHdr ? "HDR ✅" : "SDR",
+      ramGb ? `${ramGb} GB RAM` : "",
+      mbps ? `~${Math.round(mbps)} Mb/s` : "",
+    ].filter(Boolean).join(" • ");
+    return { is4k, is1080p, canHevc, canAv1, canHdr, canMkv, ramGb, cores, mbps, resLabel, summary };
+  }
+  const DEVICE_HW = detectDeviceHardware();
+
+  function normTokens(s) {
+    const stop = new Set(["the", "and", "for", "with", "from", "that", "this", "cz", "sk", "dabing", "titulky", "hd", "uhd", "bluray", "webrip", "webdl", "mp4", "mkv", "avi", "x264", "x265", "hevc", "1080p", "720p", "2160p", "4k"]);
+    return String(s || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, " ")
+      .trim()
+      .split(/\s+/)
+      .filter((w) => w.length >= 2 && !stop.has(w) && !/^(?:19|20)\d{2}$/.test(w));
+  }
+
+  function titleMatchRatio(fileName, targetQueries) {
+    const fNorm = String(fileName || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ");
+    let best = 0;
+    for (const q of targetQueries) {
+      const toks = normTokens(q);
+      if (!toks.length) continue;
+      let hits = 0;
+      for (const t of toks) if (fNorm.includes(t)) hits++;
+      const ratio = hits / toks.length;
+      if (ratio > best) best = ratio;
+    }
+    return best;
+  }
+
+  function evaluateStreamForHw(s, hw) {
+    const n = String(s.title || "");
+    const low = n.toLowerCase();
+    const is4kFile = /\b(?:2160p|4k|uhd)\b/i.test(n);
+    const is1080 = /\b1080p\b/i.test(n);
+    const is720 = /\b720p\b/i.test(n);
+    const isHevc = /\b(?:hevc|x265|h\.?265)\b/i.test(n);
+    const isHdr = /\b(?:hdr|hdr10|dv|dovi|dolby\.?vision)\b/i.test(n);
+    const isCam = /\b(?:cam|camrip|kinorip|hdts|ts|telesync|tc|scr)\b/i.test(n);
+    const isCzDub = /\b(?:czdab|cz\s*dab|dabing|dab)\b/i.test(n.replace(/[._-]+/g, " "));
+    const isCz = isCzDub || /\b(?:cz|czech|titulky|cztit)\b/i.test(n.replace(/[._-]+/g, " "));
+    const isMkv = s.source === "webshare" && !s.browserPlayable;
+    const isMp4 = s.source === "hellspy" || s.source === "prehraj" || s.source === "debrid" || s.browserPlayable;
+
+    let score = Math.round((s.matchRatio || 0.7) * 300);
+    const reasons = [];
+    const warnings = [];
+
+    // Container & browser HW compatibility
+    if (isMp4) {
+      score += 360;
+      reasons.push("MP4 pro tento prohlížeč");
+    } else if (isMkv) {
+      score -= 220;
+      warnings.push("MKV — v prohlížeči může chybět zvuk");
+    }
+
+    // Codec & Resolution vs detected HW
+    if (isHevc && !hw.canHevc) {
+      score -= 260;
+      warnings.push("HEVC/H.265 tento prohlížeč neumí");
+    } else if (isHevc && hw.canHevc) {
+      score += 30;
+    }
+    if (is4kFile) {
+      if (hw.is4k && (!hw.mbps || hw.mbps >= 20)) { score += 140; reasons.push("4K pro tvůj displej"); }
+      else { score -= 60; warnings.push(`4K na ${hw.resLabel} displeji`); }
+    } else if (is1080) {
+      score += 130;
+      reasons.push("1080p Full HD");
+    } else if (is720) {
+      score += 75;
+      reasons.push("720p HD");
+    }
+    if (isHdr && !hw.canHdr) {
+      score -= 35;
+      warnings.push("HDR na SDR displeji");
+    }
+
+    // Source quality (penalize KinoRip/CAM heavily)
+    if (isCam) {
+      score -= 200;
+      warnings.push("KinoRip / CAM (nižší kvalita)");
+    } else if (/\b(?:bluray|bdrip|web-?dl|webrip|remux)\b/i.test(n)) {
+      score += 110;
+      reasons.push("Čistý BluRay/WEB-DL");
+    }
+
+    // Language priority
+    if (isCzDub) { score += 240; reasons.push("🇨🇿 CZ dabing"); }
+    else if (isCz) { score += 150; reasons.push("🇨🇿 CZ"); }
+
+    // Availability without login
+    if (s.source === "debrid") { score += 160; reasons.push("🚀 Debrid"); }
+    else if ((s.source === "hellspy" || s.source === "prehraj") && !state.wsToken) { score += 140; reasons.push("🆓 Zdarma hned"); }
+    else if (s.source === "hellspy" || s.source === "prehraj") { score += 60; reasons.push("🆓 Zdarma"); }
+
+    // Reasonable file size bonus (avoid giant 40GB+ remuxes in browser)
+    if (s.size && s.size > 18 * 1024 ** 3 && !hw.is4k) {
+      score -= 120;
+      warnings.push("Velký soubor (>18 GB)");
+    }
+
+    const hwVerdict = warnings.length
+      ? `⚠️ ${warnings[0]}`
+      : `✅ Ideální pro toto zařízení${reasons.length ? ` (${reasons.slice(0, 3).join(" • ")})` : ""}`;
+    return { ...s, hwScore: score, hwVerdict, hwReasons: reasons, hwWarnings: warnings, isCam };
+  }
+
   async function hellspySearchDirect(q) {
     try {
       const r = await fetch(`https://api.hellspy.to/gw/search?query=${encodeURIComponent(q)}&offset=0&limit=24`);
@@ -808,8 +943,10 @@
     const loadSources = async (queryStr, subId, altQuery = "") => {
       const box = $("detSources");
       if ($("detWsInput")) $("detWsInput").value = queryStr;
-      box.innerHTML = `<div class="loading">Hledám zdroje (Hellspy, Přehraj.to, Webshare${state.debridKey ? ", Debrid 4K" : ""}) pro „${esc(queryStr)}“…</div>`;
+      box.innerHTML = `<div class="loading">Hledám a hodnotím nejlepší streamy pro tvoje zařízení (${esc(DEVICE_HW.resLabel)})…</div>`;
       const shortQ = queryStr.replace(/\b(?:19|20)\d{2}\b/g, "").trim() || queryStr;
+      const targetQueries = [shortQ, altQuery.replace(/\b(?:19|20)\d{2}\b/g, "").trim(), meta.title || ""].filter(Boolean);
+
       const [wsRes, hsRes, prRes, debRes, subRes] = await Promise.all([
         apiPost("/api/webshare/search", { q: queryStr, alt_q: altQuery, token: state.wsToken, category: "video" }).catch(() => ({ items: [] })),
         hellspySearchDirect(shortQ),
@@ -819,100 +956,121 @@
           : Promise.resolve({ streams: [] }),
         subId ? apiGet(`/api/subtitles?type=${meta.type || "movie"}&id=${encodeURIComponent(subId)}`).catch(() => ({ subtitles: [] })) : Promise.resolve({ subtitles: [] }),
       ]);
-      const wsFiles = wsRes.items || [];
-      const hsFiles = hsRes.items || [];
-      const prFiles = prRes.items || [];
-      const debFiles = debRes.streams || [];
       const subs = subRes.subtitles || [];
-      const total = wsFiles.length + hsFiles.length + prFiles.length + debFiles.length;
-      if (!total) {
-        box.innerHTML = `<div class="empty">Pro „${esc(queryStr)}“ nebyly nalezeny žádné streamy. Zkus upravit vyhledávací dotaz výše.</div>`;
+
+      // Unify all sources, strictly filter out unrelated titles, deduplicate identical copies, and score for device HW!
+      const unified = [];
+      for (const d of debRes.streams || []) {
+        unified.push({ source: "debrid", key: `deb_${d.url}`, title: `${d.name} — ${d.title}`, url: d.url, subLabel: state.debridProvider.toUpperCase(), tags: d.tags || [], matchRatio: 1.0, browserPlayable: true });
+      }
+      for (const h of hsRes.items || []) {
+        const mr = titleMatchRatio(h.title, targetQueries);
+        if (mr < 0.5) continue;
+        unified.push({ source: "hellspy", key: `hs_${h.size}_${h.duration}`, id: h.id, hash: h.hash, title: h.title, size: h.size, sizeLabel: h.sizeLabel, duration: h.duration, tags: h.tags || [], matchRatio: mr, browserPlayable: true });
+      }
+      for (const p of prRes.items || []) {
+        const mr = titleMatchRatio(p.title, targetQueries);
+        if (mr < 0.5) continue;
+        unified.push({ source: "prehraj", key: `pr_${normTokens(p.title).join("_")}`, path: p.path, title: p.title, tags: p.tags || [], matchRatio: mr, browserPlayable: true });
+      }
+      for (const f of wsRes.items || []) {
+        const mr = titleMatchRatio(f.name, targetQueries);
+        if (mr < 0.5) continue;
+        unified.push({ source: "webshare", key: `ws_${f.size}_${f.browserPlayable}`, ident: f.ident, title: f.name, size: f.size, sizeLabel: f.sizeLabel, isZip: f.isZip, browserPlayable: f.browserPlayable, tags: f.tags || [], matchRatio: mr });
+      }
+
+      // Deduplicate identical files (e.g. 6 identical Hellspy 5.98 GB copies -> keep cleanest 1)
+      const dedupMap = new Map();
+      for (const item of unified) {
+        const ev = evaluateStreamForHw(item, DEVICE_HW);
+        const prev = dedupMap.get(ev.key);
+        if (!prev || ev.hwScore > prev.hwScore) dedupMap.set(ev.key, ev);
+      }
+      const ranked = Array.from(dedupMap.values()).sort((a, b) => b.hwScore - a.hwScore);
+
+      if (!ranked.length) {
+        box.innerHTML = `
+          <div style="font-size:12px;color:#94a3b8;margin-bottom:8px;">${esc(DEVICE_HW.summary)}</div>
+          <div class="empty">Pro „${esc(queryStr)}“ nebyly nalezeny žádné odpovídající streamy (nesouvisející výsledky byly odfiltrovány). Zkus upravit dotaz výše (např. bez roku nebo v češtině).</div>`;
         return;
       }
-      box.innerHTML = `
-        <div style="margin-bottom:8px;font-size:13px;color:#93c5fd;font-weight:700;">
-          🎬 Zdroje: ${debFiles.length ? `🚀 Debrid (${debFiles.length}) • ` : ""}🔥 Hellspy (${hsFiles.length}) • ⚡ Přehraj.to (${prFiles.length}) • ☁️ Webshare (${wsFiles.length}) ${subs.length ? `• 🇨🇿 ${subs.length} titulků` : ""}
-        </div>
-        <div class="list-stack">
-          ${debFiles.slice(0, 6).map((d, idx) => `
-            <button class="list-item" data-play-deb="${idx}" tabindex="0">
-              <div style="flex:1;min-width:0;text-align:left;">
-                <strong style="display:block;word-break:break-word;">🚀 ${esc(d.name)} — ${esc(d.title)}</strong>
-                <small style="color:#a7f3d0;">${esc(state.debridProvider.toUpperCase())} ${(d.tags || []).map((t) => `<span class="tag-mini">${esc(t)}</span>`).join("")}</small>
-              </div>
-              <span class="pill-mp4">4K / HDR</span>
-            </button>`).join("")}
-          ${hsFiles.slice(0, 6).map((h) => `
-            <button class="list-item" data-play-hs-id="${esc(h.id)}" data-play-hs-hash="${esc(h.hash)}" data-play-hs-name="${esc(h.title)}" tabindex="0">
-              <div style="flex:1;min-width:0;text-align:left;">
-                <strong style="display:block;word-break:break-word;">🔥 ${esc(h.title)}</strong>
-                <small style="color:#fdba74;">Hellspy (zdarma) • ${esc([h.sizeLabel, h.duration].filter(Boolean).join(" • "))} ${(h.tags || []).map((t) => `<span class="tag-mini">${esc(t)}</span>`).join("")}</small>
-              </div>
-              <span class="pill-mp4">🆓 MP4</span>
-            </button>`).join("")}
-          ${prFiles.slice(0, 6).map((p) => `
-            <button class="list-item" data-play-pr-path="${esc(p.path)}" data-play-pr-name="${esc(p.title)}" tabindex="0">
-              <div style="flex:1;min-width:0;text-align:left;">
-                <strong style="display:block;word-break:break-word;">⚡ ${esc(p.title)}</strong>
-                <small style="color:#fde68a;">Přehraj.to (zdarma) ${(p.tags || []).map((t) => `<span class="tag-mini">${esc(t)}</span>`).join("")}</small>
-              </div>
-              <span class="pill-mp4">🆓 MP4</span>
-            </button>`).join("")}
-          ${wsFiles.slice(0, 10).map((f) => `
-            <div class="list-item" style="flex-wrap:wrap;">
-              <button class="btn btn-ghost" style="flex:1;text-align:left;padding:2px 4px;border:none;" data-play-ws="${esc(f.ident)}" data-play-name="${esc(f.name)}" tabindex="0">
-                <strong style="display:block;word-break:break-word;">☁️ ${esc(f.name)}</strong>
-                <small style="color:#94a3b8;">Webshare • ${esc(f.sizeLabel)} ${(f.tags || []).map((t) => `<span class="tag-mini">${esc(t)}</span>`).join("")}</small>
-              </button>
-              <div style="display:flex;gap:6px;align-items:center;">
-                ${f.isZip ? `<button class="btn btn-secondary" data-zip-peek="${esc(f.ident)}" tabindex="0">🔍 Co je uvnitř</button>` : ""}
-                <span class="${f.browserPlayable ? "pill-mp4" : "pill-mkv"}">${f.browserPlayable ? "✅ MP4 (TV)" : "MKV"}</span>
-              </div>
-            </div>`).join("")}
-        </div>
-      `;
-      box.querySelectorAll("[data-play-deb]").forEach((btn) => {
-        btn.onclick = () => {
-          const d = debFiles[Number(btn.dataset.playDeb)];
-          if (!d) return;
+
+      const best = ranked[0];
+      const others = ranked.slice(1, 18);
+      const srcIcon = (s) => (s === "debrid" ? "🚀" : s === "hellspy" ? "🔥" : s === "prehraj" ? "⚡" : "☁️");
+      const srcName = (s) => (s === "debrid" ? state.debridProvider.toUpperCase() : s === "hellspy" ? "Hellspy (zdarma)" : s === "prehraj" ? "Přehraj.to (zdarma)" : "Webshare");
+
+      const playUnified = async (item) => {
+        if (item.source === "debrid") {
           pushHistory({ id: meta.id, type: meta.type, title: meta.title, year: meta.year, poster: meta.poster, rating: meta.rating });
           closeModal();
-          openVideoStream({ title: meta.title, subtitle: `🚀 ${d.name}`, url: d.url, subtitles: subs });
-        };
-      });
-      box.querySelectorAll("[data-play-hs-id]").forEach((btn) => {
-        btn.onclick = async () => {
+          openVideoStream({ title: meta.title, subtitle: `🚀 ${item.subLabel}`, url: item.url, subtitles: subs });
+        } else if (item.source === "hellspy") {
           showToast("🔥 Načítám Hellspy stream…", 2000);
           try {
-            const r = await hellspyResolveDirect(btn.dataset.playHsId, btn.dataset.playHsHash);
+            const r = await hellspyResolveDirect(item.id, item.hash);
             pushHistory({ id: meta.id, type: meta.type, title: meta.title, year: meta.year, poster: meta.poster, rating: meta.rating });
             closeModal();
-            openVideoStream({ title: btn.dataset.playHsName, subtitle: `🔥 Hellspy ${r.quality || ""}`, url: r.stream_url, subtitles: [...(r.subtitles || []), ...subs] });
+            openVideoStream({ title: item.title, subtitle: `🔥 Hellspy ${r.quality || ""}`, url: r.stream_url, subtitles: [...(r.subtitles || []), ...subs] });
           } catch (err) { showToast(err.message, 4500); }
-        };
-      });
-      box.querySelectorAll("[data-play-pr-path]").forEach((btn) => {
-        btn.onclick = async () => {
+        } else if (item.source === "prehraj") {
           showToast("⚡ Načítám Přehraj.to stream…", 2000);
           try {
-            const r = await apiGet(`/api/prehraj/resolve?path=${encodeURIComponent(btn.dataset.playPrPath)}`);
+            const r = await apiGet(`/api/prehraj/resolve?path=${encodeURIComponent(item.path)}`);
             pushHistory({ id: meta.id, type: meta.type, title: meta.title, year: meta.year, poster: meta.poster, rating: meta.rating });
             closeModal();
-            openVideoStream({ title: btn.dataset.playPrName, subtitle: "⚡ Přehraj.to (zdarma)", url: r.stream_url, subtitles: subs });
+            openVideoStream({ title: item.title, subtitle: "⚡ Přehraj.to (zdarma)", url: r.stream_url, subtitles: subs });
           } catch (err) { showToast(err.message, 4500); }
-        };
-      });
-      box.querySelectorAll("[data-play-ws]").forEach((btn) => {
-        btn.onclick = async () => {
-          if (!state.wsToken) { showToast("Přihlas se svým Webshare účtem v ⚙️ Systém (nebo použij 🔥 Hellspy / ⚡ Přehraj.to zdarma).", 4500); closeModal(); switchTab("system"); return; }
-          showToast("Získávám Webshare stream…", 2000);
+        } else if (item.source === "webshare") {
+          if (!state.wsToken) { showToast("Přihlas se k Webshare v ⚙️ Systém (nebo pusť 🔥 Hellspy / ⚡ Přehraj.to zdarma).", 4500); closeModal(); switchTab("system"); return; }
+          showToast("☁️ Získávám Webshare stream…", 2000);
           try {
-            const res = await apiPost("/api/webshare/link", { ident: btn.dataset.playWs, token: state.wsToken });
+            const res = await apiPost("/api/webshare/link", { ident: item.ident, token: state.wsToken });
             pushHistory({ id: meta.id, type: meta.type, title: meta.title, year: meta.year, poster: meta.poster, rating: meta.rating });
             closeModal();
-            openVideoStream({ title: btn.dataset.playName, subtitle: meta.title, url: res.link, subtitles: subs });
+            openVideoStream({ title: item.title, subtitle: meta.title, url: res.link, subtitles: subs });
           } catch (err) { showToast(err.message, 4500); }
-        };
+        }
+      };
+
+      box.innerHTML = `
+        <div style="font-size:12px;color:#93c5fd;margin-bottom:10px;padding:8px 12px;border-radius:10px;background:rgba(30,41,59,.75);border:1px solid rgba(148,163,184,.2);">
+          ${esc(DEVICE_HW.summary)} ${subs.length ? `• 🇨🇿 ${subs.length} titulků připraveno` : ""}
+        </div>
+        <div style="margin-bottom:14px;padding:14px;border-radius:14px;background:linear-gradient(135deg,rgba(79,70,229,.28),rgba(16,185,129,.18));border:1px solid rgba(129,140,248,.55);">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px;">
+            <span style="font-size:12px;font-weight:800;letter-spacing:.04em;color:#fde68a;">⭐ DOPORUČENÁ NEJLEPŠÍ VERZE PRO TVOJE ZAŘÍZENÍ</span>
+            <span class="${best.browserPlayable ? "pill-mp4" : "pill-mkv"}">${best.source === "hellspy" || best.source === "prehraj" ? "🆓 MP4" : best.browserPlayable ? "✅ MP4 (TV)" : "MKV"}</span>
+          </div>
+          <strong style="display:block;font-size:15px;margin-bottom:4px;word-break:break-word;">${srcIcon(best.source)} ${esc(best.title)}</strong>
+          <div style="font-size:12.5px;color:#e2e8f0;margin-bottom:4px;">${esc(best.hwVerdict)}</div>
+          <div style="font-size:12px;color:#cbd5e1;margin-bottom:10px;">
+            ${esc([srcName(best.source), best.sizeLabel, best.duration].filter(Boolean).join(" • "))}
+            ${(best.tags || []).map((t) => `<span class="tag-mini">${esc(t)}</span>`).join("")}
+          </div>
+          <button class="btn btn-primary" id="playBestStreamBtn" tabindex="0">▶ Přehrát nejlepší verzi</button>
+        </div>
+        ${others.length ? `
+          <div style="margin-bottom:8px;font-size:12.5px;color:#94a3b8;font-weight:700;">Další ověřené verze (${others.length}, duplikáty sloučeny):</div>
+          <div class="list-stack">
+            ${others.map((it, idx) => `
+              <div class="list-item" style="flex-wrap:wrap;">
+                <button class="btn btn-ghost" style="flex:1;text-align:left;padding:2px 4px;border:none;" data-play-ranked="${idx}" tabindex="0">
+                  <strong style="display:block;word-break:break-word;">${srcIcon(it.source)} ${esc(it.title)}</strong>
+                  <small style="display:block;color:${it.hwWarnings.length ? "#fcd34d" : "#86efac"};">${esc(it.hwVerdict)}</small>
+                  <small style="color:#94a3b8;">${esc([srcName(it.source), it.sizeLabel, it.duration].filter(Boolean).join(" • "))} ${(it.tags || []).map((t) => `<span class="tag-mini">${esc(t)}</span>`).join("")}</small>
+                </button>
+                <div style="display:flex;gap:6px;align-items:center;">
+                  ${it.isZip ? `<button class="btn btn-secondary" data-zip-peek="${esc(it.ident)}" tabindex="0">🔍 Co je uvnitř</button>` : ""}
+                  <span class="${it.browserPlayable ? "pill-mp4" : "pill-mkv"}">${it.source === "hellspy" || it.source === "prehraj" ? "🆓 MP4" : it.browserPlayable ? "✅ MP4" : "MKV"}</span>
+                </div>
+              </div>`).join("")}
+          </div>` : ""}
+      `;
+
+      $("playBestStreamBtn").onclick = () => playUnified(best);
+      box.querySelectorAll("[data-play-ranked]").forEach((btn) => {
+        btn.onclick = () => playUnified(others[Number(btn.dataset.playRanked)]);
       });
       box.querySelectorAll("[data-zip-peek]").forEach((btn) => {
         btn.onclick = async () => {
