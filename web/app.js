@@ -92,6 +92,8 @@
     kids: localStorage.getItem("kek_w_kids") === "1",
     wsUser: localStorage.getItem("kek_web_ws_user") || "",
     wsToken: localStorage.getItem("kek_web_ws_token") || "",
+    debridProvider: localStorage.getItem("kek_w_debrid_prov") || "realdebrid",
+    debridKey: localStorage.getItem("kek_w_debrid_key") || "",
     customM3u: loadJson("kek_w_m3u", []),
     tvMode: "channels", // "channels" | "epg"
     tvCat: "cz",
@@ -765,27 +767,61 @@
     const loadSources = async (queryStr, subId, altQuery = "") => {
       const box = $("detSources");
       if ($("detWsInput")) $("detWsInput").value = queryStr;
-      box.innerHTML = `<div class="loading">Hledám „${esc(queryStr)}“${altQuery ? ` (+ „${esc(altQuery)}“)` : ""} na Webshare…</div>`;
-      const [wsRes, subRes] = await Promise.all([
+      box.innerHTML = `<div class="loading">Hledám zdroje (Hellspy, Přehraj.to, Webshare${state.debridKey ? ", Debrid 4K" : ""}) pro „${esc(queryStr)}“…</div>`;
+      const shortQ = queryStr.replace(/\b(?:19|20)\d{2}\b/g, "").trim() || queryStr;
+      const [wsRes, hsRes, prRes, debRes, subRes] = await Promise.all([
         apiPost("/api/webshare/search", { q: queryStr, alt_q: altQuery, token: state.wsToken, category: "video" }).catch(() => ({ items: [] })),
+        apiGet(`/api/hellspy/search?q=${encodeURIComponent(shortQ)}`).catch(() => ({ items: [] })),
+        apiGet(`/api/prehraj/search?q=${encodeURIComponent(shortQ)}`).catch(() => ({ items: [] })),
+        state.debridKey && subId
+          ? apiPost("/api/debrid/streams", { type: meta.type || "movie", id: subId, provider: state.debridProvider, api_key: state.debridKey }).catch(() => ({ streams: [] }))
+          : Promise.resolve({ streams: [] }),
         subId ? apiGet(`/api/subtitles?type=${meta.type || "movie"}&id=${encodeURIComponent(subId)}`).catch(() => ({ subtitles: [] })) : Promise.resolve({ subtitles: [] }),
       ]);
-      const files = wsRes.items || [];
+      const wsFiles = wsRes.items || [];
+      const hsFiles = hsRes.items || [];
+      const prFiles = prRes.items || [];
+      const debFiles = debRes.streams || [];
       const subs = subRes.subtitles || [];
-      if (!files.length) {
-        box.innerHTML = `<div class="empty">Pro „${esc(queryStr)}“ nebyly na Webshare nalezeny soubory.</div>`;
+      const total = wsFiles.length + hsFiles.length + prFiles.length + debFiles.length;
+      if (!total) {
+        box.innerHTML = `<div class="empty">Pro „${esc(queryStr)}“ nebyly nalezeny žádné streamy. Zkus upravit vyhledávací dotaz výše.</div>`;
         return;
       }
       box.innerHTML = `
         <div style="margin-bottom:8px;font-size:13px;color:#93c5fd;font-weight:700;">
-          ☁️ Nalezeno ${files.length} zdrojů ${subs.length ? `• 🇨🇿 ${subs.length} titulků připraveno` : ""}
+          🎬 Zdroje: ${debFiles.length ? `🚀 Debrid (${debFiles.length}) • ` : ""}🔥 Hellspy (${hsFiles.length}) • ⚡ Přehraj.to (${prFiles.length}) • ☁️ Webshare (${wsFiles.length}) ${subs.length ? `• 🇨🇿 ${subs.length} titulků` : ""}
         </div>
         <div class="list-stack">
-          ${files.slice(0, 14).map((f) => `
+          ${debFiles.slice(0, 6).map((d, idx) => `
+            <button class="list-item" data-play-deb="${idx}" tabindex="0">
+              <div style="flex:1;min-width:0;text-align:left;">
+                <strong style="display:block;word-break:break-word;">🚀 ${esc(d.name)} — ${esc(d.title)}</strong>
+                <small style="color:#a7f3d0;">${esc(state.debridProvider.toUpperCase())} ${(d.tags || []).map((t) => `<span class="tag-mini">${esc(t)}</span>`).join("")}</small>
+              </div>
+              <span class="pill-mp4">4K / HDR</span>
+            </button>`).join("")}
+          ${hsFiles.slice(0, 6).map((h) => `
+            <button class="list-item" data-play-hs-id="${esc(h.id)}" data-play-hs-hash="${esc(h.hash)}" data-play-hs-name="${esc(h.title)}" tabindex="0">
+              <div style="flex:1;min-width:0;text-align:left;">
+                <strong style="display:block;word-break:break-word;">🔥 ${esc(h.title)}</strong>
+                <small style="color:#fdba74;">Hellspy (zdarma) • ${esc([h.sizeLabel, h.duration].filter(Boolean).join(" • "))} ${(h.tags || []).map((t) => `<span class="tag-mini">${esc(t)}</span>`).join("")}</small>
+              </div>
+              <span class="pill-mp4">🆓 MP4</span>
+            </button>`).join("")}
+          ${prFiles.slice(0, 6).map((p) => `
+            <button class="list-item" data-play-pr-path="${esc(p.path)}" data-play-pr-name="${esc(p.title)}" tabindex="0">
+              <div style="flex:1;min-width:0;text-align:left;">
+                <strong style="display:block;word-break:break-word;">⚡ ${esc(p.title)}</strong>
+                <small style="color:#fde68a;">Přehraj.to (zdarma) ${(p.tags || []).map((t) => `<span class="tag-mini">${esc(t)}</span>`).join("")}</small>
+              </div>
+              <span class="pill-mp4">🆓 MP4</span>
+            </button>`).join("")}
+          ${wsFiles.slice(0, 10).map((f) => `
             <div class="list-item" style="flex-wrap:wrap;">
               <button class="btn btn-ghost" style="flex:1;text-align:left;padding:2px 4px;border:none;" data-play-ws="${esc(f.ident)}" data-play-name="${esc(f.name)}" tabindex="0">
-                <strong style="display:block;word-break:break-word;">▶ ${esc(f.name)}</strong>
-                <small style="color:#94a3b8;">${esc(f.sizeLabel)} ${(f.tags || []).map((t) => `<span class="tag-mini">${esc(t)}</span>`).join("")}</small>
+                <strong style="display:block;word-break:break-word;">☁️ ${esc(f.name)}</strong>
+                <small style="color:#94a3b8;">Webshare • ${esc(f.sizeLabel)} ${(f.tags || []).map((t) => `<span class="tag-mini">${esc(t)}</span>`).join("")}</small>
               </button>
               <div style="display:flex;gap:6px;align-items:center;">
                 ${f.isZip ? `<button class="btn btn-secondary" data-zip-peek="${esc(f.ident)}" tabindex="0">🔍 Co je uvnitř</button>` : ""}
@@ -794,9 +830,40 @@
             </div>`).join("")}
         </div>
       `;
+      box.querySelectorAll("[data-play-deb]").forEach((btn) => {
+        btn.onclick = () => {
+          const d = debFiles[Number(btn.dataset.playDeb)];
+          if (!d) return;
+          pushHistory({ id: meta.id, type: meta.type, title: meta.title, year: meta.year, poster: meta.poster, rating: meta.rating });
+          closeModal();
+          openVideoStream({ title: meta.title, subtitle: `🚀 ${d.name}`, url: d.url, subtitles: subs });
+        };
+      });
+      box.querySelectorAll("[data-play-hs-id]").forEach((btn) => {
+        btn.onclick = async () => {
+          showToast("🔥 Načítám Hellspy stream…", 2000);
+          try {
+            const r = await apiGet(`/api/hellspy/resolve?id=${encodeURIComponent(btn.dataset.playHsId)}&hash=${encodeURIComponent(btn.dataset.playHsHash)}`);
+            pushHistory({ id: meta.id, type: meta.type, title: meta.title, year: meta.year, poster: meta.poster, rating: meta.rating });
+            closeModal();
+            openVideoStream({ title: btn.dataset.playHsName, subtitle: `🔥 Hellspy ${r.quality || ""}`, url: r.stream_url, subtitles: [...(r.subtitles || []), ...subs] });
+          } catch (err) { showToast(err.message, 4500); }
+        };
+      });
+      box.querySelectorAll("[data-play-pr-path]").forEach((btn) => {
+        btn.onclick = async () => {
+          showToast("⚡ Načítám Přehraj.to stream…", 2000);
+          try {
+            const r = await apiGet(`/api/prehraj/resolve?path=${encodeURIComponent(btn.dataset.playPrPath)}`);
+            pushHistory({ id: meta.id, type: meta.type, title: meta.title, year: meta.year, poster: meta.poster, rating: meta.rating });
+            closeModal();
+            openVideoStream({ title: btn.dataset.playPrName, subtitle: "⚡ Přehraj.to (zdarma)", url: r.stream_url, subtitles: subs });
+          } catch (err) { showToast(err.message, 4500); }
+        };
+      });
       box.querySelectorAll("[data-play-ws]").forEach((btn) => {
         btn.onclick = async () => {
-          if (!state.wsToken) { showToast("Přihlas se svým Webshare účtem v ⚙️ Systém.", 4000); closeModal(); switchTab("system"); return; }
+          if (!state.wsToken) { showToast("Přihlas se svým Webshare účtem v ⚙️ Systém (nebo použij 🔥 Hellspy / ⚡ Přehraj.to zdarma).", 4500); closeModal(); switchTab("system"); return; }
           showToast("Získávám Webshare stream…", 2000);
           try {
             const res = await apiPost("/api/webshare/link", { ident: btn.dataset.playWs, token: state.wsToken });
@@ -862,9 +929,11 @@
     $("stageBody").innerHTML = `
       <div class="chip-bar" id="srScopeBar">
         <button class="chip ${state.searchScope === "movies" ? "active" : ""}" data-sc="movies" tabindex="0">🎬 Filmy &amp; Seriály</button>
-        <button class="chip ${state.searchScope === "webshare" ? "active" : ""}" data-sc="webshare" tabindex="0">☁️ Webshare (MP4/MKV)</button>
-        <button class="chip ${state.searchScope === "archive" ? "active" : ""}" data-sc="archive" tabindex="0">🎞️ Free Filmy (Archive.org)</button>
-        <button class="chip ${state.searchScope === "books" ? "active" : ""}" data-sc="books" tabindex="0">📚 E-knihy (MLP + Webshare)</button>
+        <button class="chip ${state.searchScope === "hellspy" ? "active" : ""}" data-sc="hellspy" tabindex="0">🔥 Hellspy (zdarma)</button>
+        <button class="chip ${state.searchScope === "prehraj" ? "active" : ""}" data-sc="prehraj" tabindex="0">⚡ Přehraj.to (zdarma)</button>
+        <button class="chip ${state.searchScope === "webshare" ? "active" : ""}" data-sc="webshare" tabindex="0">☁️ Webshare</button>
+        <button class="chip ${state.searchScope === "archive" ? "active" : ""}" data-sc="archive" tabindex="0">🎞️ Archive.org (zdarma)</button>
+        <button class="chip ${state.searchScope === "books" ? "active" : ""}" data-sc="books" tabindex="0">📚 E-knihy</button>
         <button class="chip ${state.searchScope === "radios" ? "active" : ""}" data-sc="radios" tabindex="0">📻 Rádia</button>
       </div>
       <form class="search-row" id="srForm">
@@ -887,6 +956,40 @@
           const all = [...(m.items || []), ...(s.items || [])];
           box.innerHTML = `<div class="grid-posters">${all.map((it) => posterCardHtml(it, 0, q)).join("") || '<div class="empty">Nic nenalezeno. Zkus přepnout na ☁️ Webshare nebo 🎞️ Free Filmy.</div>'}</div>`;
           wirePosterCards(box);
+        } else if (state.searchScope === "hellspy") {
+          const res = await apiGet(`/api/hellspy/search?q=${encodeURIComponent(q)}`);
+          const items = res.items || [];
+          box.innerHTML = `<div class="list-stack">${items.map((h) => `
+            <button class="list-item" data-hs-id="${esc(h.id)}" data-hs-hash="${esc(h.hash)}" data-hs-nm="${esc(h.title)}" tabindex="0">
+              <div style="flex:1;min-width:0;text-align:left;"><strong>🔥 ${esc(h.title)}</strong><small style="display:block;color:#fdba74;">${esc([h.sizeLabel, h.duration].filter(Boolean).join(" • "))} ${(h.tags || []).map((t) => `<span class="tag-mini">${esc(t)}</span>`).join("")}</small></div>
+              <span class="pill-mp4">🆓 MP4</span>
+            </button>`).join("") || '<div class="empty">Na Hellspy nic nenalezeno.</div>'}</div>`;
+          box.querySelectorAll("[data-hs-id]").forEach((b) => {
+            b.onclick = async () => {
+              showToast("🔥 Načítám Hellspy stream…", 2000);
+              try {
+                const r = await apiGet(`/api/hellspy/resolve?id=${encodeURIComponent(b.dataset.hsId)}&hash=${encodeURIComponent(b.dataset.hsHash)}`);
+                openVideoStream({ title: b.dataset.hsNm, subtitle: `🔥 Hellspy ${r.quality || ""}`, url: r.stream_url, subtitles: r.subtitles || [] });
+              } catch (err) { showToast(err.message, 4500); }
+            };
+          });
+        } else if (state.searchScope === "prehraj") {
+          const res = await apiGet(`/api/prehraj/search?q=${encodeURIComponent(q)}`);
+          const items = res.items || [];
+          box.innerHTML = `<div class="list-stack">${items.map((p) => `
+            <button class="list-item" data-pr-path="${esc(p.path)}" data-pr-nm="${esc(p.title)}" tabindex="0">
+              <div style="flex:1;min-width:0;text-align:left;"><strong>⚡ ${esc(p.title)}</strong><small style="display:block;color:#fde68a;">Přehraj.to (zdarma) ${(p.tags || []).map((t) => `<span class="tag-mini">${esc(t)}</span>`).join("")}</small></div>
+              <span class="pill-mp4">🆓 MP4</span>
+            </button>`).join("") || '<div class="empty">Na Přehraj.to nic nenalezeno.</div>'}</div>`;
+          box.querySelectorAll("[data-pr-path]").forEach((b) => {
+            b.onclick = async () => {
+              showToast("⚡ Načítám Přehraj.to stream…", 2000);
+              try {
+                const r = await apiGet(`/api/prehraj/resolve?path=${encodeURIComponent(b.dataset.prPath)}`);
+                openVideoStream({ title: b.dataset.prNm, subtitle: "⚡ Přehraj.to (zdarma)", url: r.stream_url });
+              } catch (err) { showToast(err.message, 4500); }
+            };
+          });
         } else if (state.searchScope === "archive") {
           const res = await apiGet(`/api/archive/search?q=${encodeURIComponent(q)}`);
           const items = res.items || [];
@@ -1512,9 +1615,38 @@
           </div>
         </div>
         <div class="box">
-          <h2>📺 Vlastní TV stream (M3U / HLS)</h2>
+          <h2>🚀 Real-Debrid / AllDebrid / TorBox (4K HDR)</h2>
+          <p>Volitelný prémiový zdroj pro 4K HDR / Dolby Vision filmy i s CZ/SK stopou. Klíč zůstává <strong>jen v tomto prohlížeči</strong>.</p>
+          <form id="debridForm">
+            <div class="field">
+              <label>Poskytovatel</label>
+              <select class="input" id="debridProv">
+                <option value="realdebrid" ${state.debridProvider === "realdebrid" ? "selected" : ""}>Real-Debrid</option>
+                <option value="alldebrid" ${state.debridProvider === "alldebrid" ? "selected" : ""}>AllDebrid</option>
+                <option value="torbox" ${state.debridProvider === "torbox" ? "selected" : ""}>TorBox</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>API klíč</label>
+              <input class="input" id="debridKeyInp" type="password" value="${esc(state.debridKey)}" placeholder="Vlož vlastní API klíč…" />
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-primary" type="submit" tabindex="0">💾 Uložit Debrid</button>
+              ${state.debridKey ? `<button class="btn btn-secondary" type="button" id="debridClearBtn" tabindex="0">Odpojit</button>` : ""}
+            </div>
+          </form>
+        </div>
+        <div class="box">
+          <h2>📺 Vlastní TV stream &amp; M3U / IPTV playlist</h2>
+          <form id="m3uImportForm" style="margin-bottom:14px;">
+            <div class="field"><label>Importovat celý M3U playlist z URL (až 200 stanic)</label><input class="input" id="m3uPlaylistUrl" placeholder="https://.../playlist.m3u" required /></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-primary" type="submit" tabindex="0">📥 Importovat celý playlist</button>
+              ${state.customM3u.length ? `<button class="btn btn-secondary" type="button" id="m3uClearBtn" tabindex="0">🗑️ Smazat vlastní (${state.customM3u.length})</button>` : ""}
+            </div>
+          </form>
           <form id="m3uForm">
-            <div class="field"><label>Přidat vlastní HLS / M3U8 TV stanici</label><input class="input" id="m3uName" placeholder="Název stanice (např. Moje TV)" required /></div>
+            <div class="field"><label>Nebo přidat jednu HLS / M3U8 stanici</label><input class="input" id="m3uName" placeholder="Název stanice (např. Moje TV)" required /></div>
             <div class="field"><input class="input" id="m3uUrl" placeholder="https://.../stream.m3u8" required /></div>
             <button class="btn btn-secondary" type="submit" tabindex="0">+ Přidat do Živé TV</button>
           </form>
@@ -1561,6 +1693,46 @@
       const f = e.target.files?.[0];
       if (f) importUserBackup(f);
       e.target.value = "";
+    };
+    $("debridForm").onsubmit = (e) => {
+      e.preventDefault();
+      state.debridProvider = $("debridProv").value;
+      state.debridKey = $("debridKeyInp").value.trim();
+      localStorage.setItem("kek_w_debrid_prov", state.debridProvider);
+      localStorage.setItem("kek_w_debrid_key", state.debridKey);
+      showToast(state.debridKey ? `✅ ${state.debridProvider.toUpperCase()} klíč uložen!` : "Debrid klíč vymazán.");
+      renderSystem();
+    };
+    if ($("debridClearBtn")) $("debridClearBtn").onclick = () => {
+      state.debridKey = "";
+      localStorage.removeItem("kek_w_debrid_key");
+      showToast("Debrid odpojen.");
+      renderSystem();
+    };
+    $("m3uImportForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const u = $("m3uPlaylistUrl").value.trim();
+      if (!u.startsWith("http")) return;
+      showToast("📥 Načítám M3U playlist…", 2500);
+      try {
+        const res = await apiGet(`/api/livetv/import_m3u?url=${encodeURIComponent(u)}`);
+        const existingUrls = new Set(state.customM3u.map((c) => c.stream_url));
+        let added = 0;
+        for (const ch of res.channels || []) {
+          if (!existingUrls.has(ch.stream_url)) { state.customM3u.push(ch); existingUrls.add(ch.stream_url); added++; }
+        }
+        saveJson("kek_w_m3u", state.customM3u);
+        showToast(`✅ Přidáno ${added} TV stanic do Živé TV!`);
+        $("m3uPlaylistUrl").value = "";
+        renderSystem();
+      } catch (err) { showToast(err.message, 4500); }
+    };
+    if ($("m3uClearBtn")) $("m3uClearBtn").onclick = () => {
+      if (!confirm("Smazat všechny vlastní / importované M3U stanice?")) return;
+      state.customM3u = [];
+      saveJson("kek_w_m3u", []);
+      showToast("🗑️ Vlastní M3U stanice smazány.");
+      renderSystem();
     };
     $("m3uForm").onsubmit = (e) => {
       e.preventDefault();
