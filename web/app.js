@@ -418,8 +418,29 @@
   $("modalCloseBtn").onclick = closeModal;
   $("modalBackdrop").onclick = (e) => { if (e.target === $("modalBackdrop")) closeModal(); };
 
+  let _wakeLock = null;
+  let _activeVideoCtx = null;
+  async function setScreenWakeLock(on) {
+    try {
+      if (on && navigator.wakeLock) {
+        if (!_wakeLock) _wakeLock = await navigator.wakeLock.request("screen");
+      } else if (!on && _wakeLock) {
+        await _wakeLock.release();
+        _wakeLock = null;
+      }
+    } catch {}
+  }
+  function fmtSec(sec) {
+    const s = Math.max(0, Math.floor(sec || 0));
+    const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+    const p2 = (n) => String(n).padStart(2, "0");
+    return h > 0 ? `${h}:${p2(m)}:${p2(r)}` : `${p2(m)}:${p2(r)}`;
+  }
+
   function destroyHls() { if (state.hls) { try { state.hls.destroy(); } catch {} state.hls = null; } }
   function closeVideo() {
+    setScreenWakeLock(false);
+    _activeVideoCtx = null;
     destroyHls();
     const v = $("videoEl");
     v.pause();
@@ -429,10 +450,39 @@
     $("videoOverlay").classList.add("hidden");
   }
 
-  function openVideoStream({ title, subtitle = "", url, fallbackUrl = "", channelIdx = -1, subtitles = [] }) {
+  // Survive screensaver / TV standby / tab switch: NEVER close videoOverlay!
+  document.addEventListener("visibilitychange", () => {
+    if (!$("videoOverlay") || $("videoOverlay").classList.contains("hidden") || !_activeVideoCtx) return;
+    const v = $("videoEl");
+    if (document.visibilityState === "hidden") {
+      if (v.currentTime > 2) _activeVideoCtx.lastTime = v.currentTime;
+      setScreenWakeLock(false);
+    } else if (document.visibilityState === "visible") {
+      if (!v.paused) setScreenWakeLock(true);
+      const t = _activeVideoCtx.lastTime || v.currentTime || 0;
+      if (v.paused || v.error || v.readyState < 2) {
+        const st = $("videoStatus");
+        st.innerHTML = `<button class="btn btn-primary" id="wakeResumeBtn" tabindex="0">▶ Pokračovat${t > 3 ? ` od ${fmtSec(t)}` : ""}</button>`;
+        st.classList.remove("hidden");
+        $("wakeResumeBtn").onclick = () => {
+          st.classList.add("hidden");
+          if (v.error || v.readyState === 0) {
+            openVideoStream({ ..._activeVideoCtx, resumeAt: t });
+          } else {
+            if (t > 2 && Math.abs(v.currentTime - t) > 3) { try { v.currentTime = t; } catch {} }
+            v.play().catch(() => openVideoStream({ ..._activeVideoCtx, resumeAt: t }));
+          }
+        };
+        $("wakeResumeBtn").focus();
+      }
+    }
+  });
+
+  function openVideoStream({ title, subtitle = "", url, fallbackUrl = "", channelIdx = -1, subtitles = [], resumeAt = 0 }) {
     closeAudio();
     destroyHls();
     state.activeVideoIdx = channelIdx;
+    _activeVideoCtx = { title, subtitle, url, fallbackUrl, channelIdx, subtitles, lastTime: resumeAt || 0 };
     $("videoTitle").textContent = title;
     $("videoSub").textContent = subtitle;
     $("videoPrevChBtn").classList.toggle("hidden", channelIdx < 0);
@@ -441,7 +491,7 @@
     subSel.classList.toggle("hidden", !subtitles.length);
     subSel.innerHTML = `<option value="">Titulky: Vyp</option>` + subtitles.map((s, i) => `<option value="${i}">${esc(s.label)}</option>`).join("");
 
-    $("videoStatus").textContent = "Načítám stream…";
+    $("videoStatus").textContent = resumeAt > 3 ? `Obnovuji přehrávání od ${fmtSec(resumeAt)}…` : "Načítám stream…";
     $("videoStatus").classList.remove("hidden");
     $("videoOverlay").classList.remove("hidden");
     $("videoCloseBtn").focus();
@@ -463,8 +513,21 @@
         v.textTracks[i].mode = subSel.value === String(i) ? "showing" : "disabled";
       }
     };
+    v.onplay = () => { setScreenWakeLock(true); $("videoStatus").classList.add("hidden"); };
+    v.onpause = () => {
+      setScreenWakeLock(false);
+      if (_activeVideoCtx && v.currentTime > 2) _activeVideoCtx.lastTime = v.currentTime;
+    };
+    v.ontimeupdate = () => {
+      if (_activeVideoCtx && v.currentTime > 2) _activeVideoCtx.lastTime = v.currentTime;
+    };
 
     let triedFallback = false;
+    const seekResume = () => {
+      if (resumeAt > 3 && channelIdx < 0) {
+        try { v.currentTime = resumeAt; } catch {}
+      }
+    };
     const attach = (src) => {
       destroyHls();
       const isHls = src.includes(".m3u8") || src.includes("/api/hls-proxy");
@@ -473,16 +536,21 @@
         state.hls = hls;
         hls.loadSource(src);
         hls.attachMedia(v);
-        hls.on(window.Hls.Events.MANIFEST_PARSED, () => { $("videoStatus").classList.add("hidden"); v.play().catch(() => {}); });
+        hls.on(window.Hls.Events.MANIFEST_PARSED, () => { seekResume(); $("videoStatus").classList.add("hidden"); v.play().catch(() => {}); });
         hls.on(window.Hls.Events.ERROR, (_ev, data) => {
           if (data.fatal) {
             if (!triedFallback && fallbackUrl && src !== fallbackUrl) { triedFallback = true; attach(fallbackUrl); }
-            else $("videoStatus").textContent = "Stream se nepodařilo spustit (může být blokován pro tento prohlížeč).";
+            else {
+              const t = _activeVideoCtx?.lastTime || 0;
+              $("videoStatus").innerHTML = `<button class="btn btn-primary" id="errResumeBtn" tabindex="0">🔄 Obnovit stream${t > 3 ? ` od ${fmtSec(t)}` : ""}</button>`;
+              $("videoStatus").classList.remove("hidden");
+              $("errResumeBtn").onclick = () => openVideoStream({ ..._activeVideoCtx, resumeAt: t });
+            }
           }
         });
       } else {
         v.src = src;
-        v.onloadeddata = () => $("videoStatus").classList.add("hidden");
+        v.onloadeddata = () => { seekResume(); $("videoStatus").classList.add("hidden"); };
         v.onerror = () => {
           if (!triedFallback && fallbackUrl && src !== fallbackUrl) { triedFallback = true; attach(fallbackUrl); }
           else $("videoStatus").textContent = "Tento formát videa prohlížeč TV nepodporuje — zkuste MP4 verzi nebo nativní Android TV appku.";
@@ -921,11 +989,19 @@
         </div>
       </div>
       ${seasons.length ? `
-        <div style="margin-bottom:14px;">
-          <div class="chip-bar" id="detSeasonBar">
-            ${seasons.map((s, i) => `<button class="chip ${i === 0 ? "active" : ""}" data-season="${s}" tabindex="0">Série ${s}</button>`).join("")}
+        <div style="margin-bottom:14px;padding:12px;border-radius:12px;background:rgba(15,23,42,.55);border:1px solid rgba(148,163,184,.18);">
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px;">
+            <strong style="font-size:13.5px;">📺 Série &amp; díly</strong>
+            <div id="detContinueEpWrap"></div>
+            <input class="input" id="detEpSearch" placeholder="🔍 Najít díl (např. S02E05, 5, název…)" style="flex:1;min-width:180px;padding:6px 10px;font-size:13px;" />
           </div>
-          <div class="list-stack" id="detEpList" style="max-height:210px;overflow-y:auto;"></div>
+          <div class="chip-bar" id="detSeasonBar" style="margin-bottom:10px;">
+            ${seasons.map((s, i) => {
+              const cnt = (meta.videos || []).filter((v) => v.season === s).length;
+              return `<button class="chip ${i === 0 ? "active" : ""}" data-season="${s}" tabindex="0">Série ${s} (${cnt})</button>`;
+            }).join("")}
+          </div>
+          <div class="list-stack" id="detEpList" style="max-height:240px;overflow-y:auto;"></div>
         </div>` : ""}
       <form id="detWsForm" class="search-row" style="margin-bottom:12px;">
         <input class="input" id="detWsInput" value="${esc(primaryWsQuery)}" placeholder="Upravit dotaz pro Webshare (např. Pelíšky CZ)…" />
@@ -1084,30 +1160,98 @@
       });
     };
 
-    const renderSeasonEps = (sNum) => {
-      const eps = (meta.videos || []).filter((v) => v.season === sNum);
-      $("detEpList").innerHTML = eps.map((ep) => `
-        <button class="list-item" data-ep-s="${ep.season}" data-ep-e="${ep.episode}" tabindex="0">
-          <div><strong>S${String(ep.season).padStart(2, "0")}E${String(ep.episode).padStart(2, "0")} • ${esc(ep.title)}</strong></div>
-          <span class="q-tag">Hledat zdroje</span>
-        </button>`).join("");
+    const epStoreKey = pKey(`ser_${meta.id}`);
+    let activeSeason = seasons[0] || 1;
+    let selectedEpCode = "";
+    const loadSeriesState = () => loadJson(epStoreKey, { lastCode: "", watched: [] });
+    const markEpisodePicked = (code) => {
+      const st = loadSeriesState();
+      st.lastCode = code;
+      if (!st.watched.includes(code)) st.watched.push(code);
+      saveJson(epStoreKey, st);
+    };
+
+    const selectEpisode = (sNum, eNum) => {
+      const code = `S${String(sNum).padStart(2, "0")}E${String(eNum).padStart(2, "0")}`;
+      selectedEpCode = code;
+      markEpisodePicked(code);
+      renderSeasonEps(activeSeason, $("detEpSearch")?.value || "");
+      const czBase = origSearchQuery && origSearchQuery.toLowerCase() !== (meta.title || "").toLowerCase() ? `${origSearchQuery} ${code}` : `${meta.title} ${code}`;
+      const enBase = origSearchQuery && origSearchQuery.toLowerCase() !== (meta.title || "").toLowerCase() ? `${meta.title} ${code}` : "";
+      loadSources(czBase, `${meta.id}:${sNum}:${eNum}`, enBase);
+    };
+
+    const renderSeasonEps = (sNum, filterText = "") => {
+      activeSeason = sNum;
+      const serSt = loadSeriesState();
+      if ($("detContinueEpWrap")) {
+        $("detContinueEpWrap").innerHTML = serSt.lastCode
+          ? `<button class="btn btn-primary" type="button" id="detContEpBtn" style="padding:5px 10px;font-size:12px;" tabindex="0">▶ Pokračovat: ${esc(serSt.lastCode)}</button>`
+          : "";
+        if ($("detContEpBtn")) {
+          $("detContEpBtn").onclick = () => {
+            const m = /^S(\d+)E(\d+)$/i.exec(serSt.lastCode);
+            if (m) {
+              const s = Number(m[1]), e = Number(m[2]);
+              $("detSeasonBar").querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", Number(c.dataset.season) === s));
+              renderSeasonEps(s, "");
+              selectEpisode(s, e);
+            }
+          };
+        }
+      }
+      const q = filterText.trim().toLowerCase();
+      let eps = (meta.videos || []).filter((v) => v.season === sNum);
+      if (q) {
+        const direct = /^s?(\d{1,2})[ex](\d{1,3})$/i.exec(q.replace(/\s+/g, ""));
+        if (direct) {
+          const ts = Number(direct[1]), te = Number(direct[2]);
+          eps = (meta.videos || []).filter((v) => v.season === ts && v.episode === te);
+        } else {
+          eps = (meta.videos || []).filter((v) => {
+            const code = `s${String(v.season).padStart(2, "0")}e${String(v.episode).padStart(2, "0")}`;
+            return code.includes(q) || String(v.episode) === q || (v.title || "").toLowerCase().includes(q) || (v.overview || "").toLowerCase().includes(q);
+          });
+        }
+      }
+      $("detEpList").innerHTML = eps.map((ep) => {
+        const code = `S${String(ep.season).padStart(2, "0")}E${String(ep.episode).padStart(2, "0")}`;
+        const isWatched = serSt.watched.includes(code);
+        const isSel = selectedEpCode === code;
+        return `
+          <button class="list-item" data-ep-s="${ep.season}" data-ep-e="${ep.episode}" tabindex="0" style="${isSel ? "border-color:#818cf8;background:rgba(79,70,229,.22);" : ""}">
+            <div style="display:flex;gap:10px;align-items:center;flex:1;min-width:0;text-align:left;">
+              ${ep.thumbnail ? `<img src="${esc(ep.thumbnail)}" style="width:72px;height:44px;object-fit:cover;border-radius:6px;flex-shrink:0;" loading="lazy" />` : ""}
+              <div style="min-width:0;">
+                <strong style="display:block;">${code} • ${esc(ep.title)} ${isWatched ? `<span style="color:#86efac;font-size:11px;">✓</span>` : ""}</strong>
+                ${ep.overview ? `<small style="display:block;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:460px;">${esc(ep.overview)}</small>` : ""}
+              </div>
+            </div>
+            <span class="q-tag">${isSel ? "Vybráno" : "▶ Díl"}</span>
+          </button>`;
+      }).join("") || `<div class="empty">Žádný díl neodpovídá „${esc(filterText)}“.</div>`;
       $("detEpList").querySelectorAll("[data-ep-s]").forEach((b) => {
-        b.onclick = () => {
-          const code = `S${String(b.dataset.epS).padStart(2, "0")}E${String(b.dataset.epE).padStart(2, "0")}`;
-          loadSources(`${meta.title} ${code}`, `${meta.id}:${b.dataset.epS}:${b.dataset.epE}`);
-        };
+        b.onclick = () => selectEpisode(Number(b.dataset.epS), Number(b.dataset.epE));
       });
     };
 
     if (seasons.length) {
-      renderSeasonEps(seasons[0]);
+      const serSt = loadSeriesState();
+      const initMatch = /^S(\d+)E(\d+)$/i.exec(serSt.lastCode || "");
+      const initSeason = initMatch && seasons.includes(Number(initMatch[1])) ? Number(initMatch[1]) : seasons[0];
+      $("detSeasonBar").querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", Number(c.dataset.season) === initSeason));
+      renderSeasonEps(initSeason, "");
       $("detSeasonBar").querySelectorAll("[data-season]").forEach((b) => {
         b.onclick = () => {
           $("detSeasonBar").querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
           b.classList.add("active");
-          renderSeasonEps(Number(b.dataset.season));
+          if ($("detEpSearch")) $("detEpSearch").value = "";
+          renderSeasonEps(Number(b.dataset.season), "");
         };
       });
+      if ($("detEpSearch")) {
+        $("detEpSearch").oninput = () => renderSeasonEps(activeSeason, $("detEpSearch").value);
+      }
     }
     $("detSearchWsBtn").onclick = () => loadSources(primaryWsQuery, meta.id, altWsQuery);
     $("detWsForm").onsubmit = (e) => {
