@@ -21,10 +21,12 @@
     { id: "system", icon: "🔒", label: "Rodič" },
   ];
 
+  const PROFILE_COLORS = ["#6366f1", "#ec4899", "#14b8a6", "#f59e0b", "#0ea5e9", "#8b5cf6", "#ef4444", "#22c55e"];
+
+  // Neutral template profiles — every visitor gets their own private profiles in localStorage
   const DEFAULT_PROFILES = [
-    { id: "karel", name: "Karel", color: "#6366f1", kids: false },
-    { id: "eva", name: "Eva", color: "#ec4899", kids: false },
-    { id: "karla", name: "Karla", color: "#14b8a6", kids: true },
+    { id: "main", name: "Hlavní profil", color: "#6366f1", kids: false },
+    { id: "kids", name: "Děti", color: "#14b8a6", kids: true },
   ];
 
   const SAGAS = [
@@ -85,7 +87,7 @@
   const state = {
     tab: "home",
     profiles: loadJson("kek_w_profiles", DEFAULT_PROFILES),
-    profileId: localStorage.getItem("kek_w_profile_id") || "karel",
+    profileId: localStorage.getItem("kek_w_profile_id") || "main",
     pin: localStorage.getItem("kek_w_pin") || "1234",
     kids: localStorage.getItem("kek_w_kids") === "1",
     wsUser: localStorage.getItem("kek_web_ws_user") || "",
@@ -110,6 +112,9 @@
   };
 
   function activeProfile() {
+    if (!Array.isArray(state.profiles) || !state.profiles.length) {
+      state.profiles = DEFAULT_PROFILES.map((p) => ({ ...p }));
+    }
     return state.profiles.find((p) => p.id === state.profileId) || state.profiles[0];
   }
   function pKey(suffix) { return `kek_w_p_${state.profileId}_${suffix}`; }
@@ -344,30 +349,131 @@
     $("railNav").querySelectorAll(".rail-btn").forEach((b) => { b.onclick = () => switchTab(b.dataset.tab); });
   }
 
-  function openProfilePicker() {
-    openModal("👨‍👩‍👧 Přepnout rodinný profil", `
-      <p style="color:#94a3b8;margin-top:0;">Každý profil má vlastní rozkoukané filmy, oblíbené, rozečtené knihy i dětské hvězdičky (uloženo lokálně v tomto prohlížeči).</p>
+  function openProfilePicker(manageMode = false) {
+    if (manageMode) {
+      openModal("✏️ Správa vlastních profilů", `
+        <p style="color:#94a3b8;margin-top:0;">Přejmenuj výchozí šablonu podle své rodiny, změň barvu, přidej další členy nebo smaž nepotřebné profily. Vše zůstává <strong>jen v tomto zařízení</strong>.</p>
+        <div class="list-stack" style="margin-bottom:14px;">
+          ${state.profiles.map((p) => `
+            <div class="list-item" style="flex-wrap:wrap;gap:8px;cursor:default;" data-edit-row="${esc(p.id)}">
+              <button class="profile-avatar" type="button" data-color-btn="${esc(p.id)}" title="Změnit barvu" tabindex="0" style="background:${esc(p.color)};width:36px;height:36px;font-size:15px;border:none;cursor:pointer;">${esc((p.name || "?")[0].toUpperCase())}</button>
+              <input class="input" data-name-inp="${esc(p.id)}" value="${esc(p.name)}" maxlength="28" style="flex:1;min-width:130px;padding:7px 10px;" />
+              <label style="display:flex;align-items:center;gap:6px;font-size:13px;color:#cbd5e1;cursor:pointer;">
+                <input type="checkbox" data-kids-chk="${esc(p.id)}" ${p.kids ? "checked" : ""} /> 👶 Dětský
+              </label>
+              <button class="btn btn-primary" type="button" data-save-prof="${esc(p.id)}" tabindex="0">💾</button>
+              <button class="btn btn-secondary" type="button" data-del-prof="${esc(p.id)}" title="Smazat profil" tabindex="0">🗑️</button>
+            </div>`).join("")}
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;">
+          <button class="btn btn-secondary" type="button" id="profResetTemplateBtn" tabindex="0">🔄 Čistá šablona</button>
+          <button class="btn btn-primary" type="button" id="profManageDoneBtn" tabindex="0">← Hotovo</button>
+        </div>
+      `);
+
+      $("modalBody").querySelectorAll("[data-color-btn]").forEach((btn) => {
+        btn.onclick = () => {
+          const p = state.profiles.find((x) => x.id === btn.dataset.colorBtn);
+          if (!p) return;
+          const idx = PROFILE_COLORS.indexOf(p.color);
+          p.color = PROFILE_COLORS[(idx + 1) % PROFILE_COLORS.length];
+          saveJson("kek_w_profiles", state.profiles);
+          btn.style.background = p.color;
+          renderRail();
+        };
+      });
+
+      $("modalBody").querySelectorAll("[data-save-prof]").forEach((btn) => {
+        btn.onclick = () => {
+          const id = btn.dataset.saveProf;
+          const p = state.profiles.find((x) => x.id === id);
+          if (!p) return;
+          const newName = ($("modalBody").querySelector(`[data-name-inp="${id}"]`)?.value || "").trim();
+          const newKids = !!$("modalBody").querySelector(`[data-kids-chk="${id}"]`)?.checked;
+          if (!newName) { showToast("Zadej název profilu."); return; }
+          const adultCount = state.profiles.filter((x) => !x.kids && x.id !== id).length + (newKids ? 0 : 1);
+          if (adultCount < 1) { showToast("Musí zůstat alespoň jeden dospělý profil."); return; }
+          p.name = newName;
+          p.kids = newKids;
+          saveJson("kek_w_profiles", state.profiles);
+          if (state.profileId === id) {
+            state.kids = newKids;
+            localStorage.setItem("kek_w_kids", state.kids ? "1" : "0");
+          }
+          renderRail();
+          showToast(`✅ Profil „${p.name}“ uložen.`);
+          openProfilePicker(true);
+        };
+      });
+
+      $("modalBody").querySelectorAll("[data-del-prof]").forEach((btn) => {
+        btn.onclick = () => {
+          const id = btn.dataset.delProf;
+          const target = state.profiles.find((x) => x.id === id);
+          if (!target) return;
+          const remainingAdults = state.profiles.filter((x) => x.id !== id && !x.kids);
+          if (!remainingAdults.length) { showToast("Nelze smazat poslední dospělý profil."); return; }
+          if (!confirm(`Smazat profil „${target.name}“ včetně jeho uložené knihovny v tomto prohlížeči?`)) return;
+          state.profiles = state.profiles.filter((x) => x.id !== id);
+          saveJson("kek_w_profiles", state.profiles);
+          ["favs", "hist", "stars", "books"].forEach((s) => localStorage.removeItem(`kek_w_p_${id}_${s}`));
+          if (state.profileId === id) {
+            state.profileId = state.profiles[0].id;
+            state.kids = !!state.profiles[0].kids;
+            localStorage.setItem("kek_w_profile_id", state.profileId);
+            localStorage.setItem("kek_w_kids", state.kids ? "1" : "0");
+          }
+          renderRail();
+          showToast(`🗑️ Profil „${target.name}“ smazán.`);
+          openProfilePicker(true);
+        };
+      });
+
+      $("profResetTemplateBtn").onclick = () => {
+        if (!confirm("Obnovit čistou výchozí šablonu (Hlavní profil + Děti)?")) return;
+        state.profiles = DEFAULT_PROFILES.map((p) => ({ ...p }));
+        state.profileId = state.profiles[0].id;
+        state.kids = false;
+        saveJson("kek_w_profiles", state.profiles);
+        localStorage.setItem("kek_w_profile_id", state.profileId);
+        localStorage.setItem("kek_w_kids", "0");
+        renderRail();
+        showToast("🔄 Obnovena čistá šablona profilů.");
+        openProfilePicker(false);
+      };
+      $("profManageDoneBtn").onclick = () => openProfilePicker(false);
+      return;
+    }
+
+    openModal("👨‍👩‍👧 Profily (uloženo jen u tebe)", `
+      <p style="color:#94a3b8;margin-top:0;">Každý profil má vlastní rozkoukané filmy, oblíbené, rozečtené knihy i dětské hvězdičky — uloženo výhradně v tomto prohlížeči.</p>
       <div class="list-stack" style="margin-bottom:14px;">
         ${state.profiles.map((p) => `
           <button class="list-item" data-pick-prof="${esc(p.id)}" tabindex="0">
             <div style="display:flex;align-items:center;gap:12px;">
-              <span class="profile-avatar" style="background:${esc(p.color)};width:34px;height:34px;font-size:14px;">${esc(p.name[0].toUpperCase())}</span>
-              <div><strong>${esc(p.name)}</strong><small style="display:block;color:#94a3b8;">${p.kids ? "👶 Dětský profil" : "Dospělý profil"}</small></div>
+              <span class="profile-avatar" style="background:${esc(p.color)};width:34px;height:34px;font-size:14px;">${esc((p.name || "?")[0].toUpperCase())}</span>
+              <div><strong>${esc(p.name)}</strong><small style="display:block;color:#94a3b8;">${p.kids ? "👶 Dětský profil" : "👤 Dospělý profil"}</small></div>
             </div>
             <span class="q-tag">${p.id === state.profileId ? "Aktivní" : "Přepnout"}</span>
           </button>`).join("")}
       </div>
-      <form id="addProfForm" class="search-row" style="margin-bottom:0;">
-        <input class="input" id="newProfName" placeholder="Přidat nový profil (např. Honza)…" required />
+      <form id="addProfForm" class="search-row" style="margin-bottom:12px;flex-wrap:wrap;">
+        <input class="input" id="newProfName" placeholder="Přidat vlastní profil (např. Máma, Táta, Matěj)…" required />
+        <label style="display:flex;align-items:center;gap:6px;font-size:13px;color:#cbd5e1;padding:0 6px;cursor:pointer;">
+          <input type="checkbox" id="newProfKids" /> 👶 Dětský
+        </label>
         <button class="btn btn-primary" type="submit" tabindex="0">+ Přidat</button>
       </form>
+      <div style="display:flex;justify-content:flex-end;">
+        <button class="btn btn-secondary" type="button" id="openManageProfBtn" tabindex="0">✏️ Přejmenovat / upravit profily</button>
+      </div>
     `);
     $("modalBody").querySelectorAll("[data-pick-prof]").forEach((b) => {
       b.onclick = () => {
         const chosen = state.profiles.find((p) => p.id === b.dataset.pickProf);
         if (!chosen) return;
         if (state.kids && !chosen.kids) {
-          const entered = prompt("Zadej rodičovský PIN pro opuštění Dětského režimu (výchozí 1234):");
+          const entered = prompt("Zadej rodičovský PIN pro opuštění Dětského režimu:");
           if (entered !== state.pin) { showToast("Nesprávný PIN."); return; }
         }
         state.profileId = chosen.id;
@@ -382,14 +488,94 @@
     $("addProfForm").onsubmit = (e) => {
       e.preventDefault();
       const name = $("newProfName").value.trim();
+      const kids = !!$("newProfKids").checked;
       if (!name) return;
       const id = "p_" + Date.now();
-      state.profiles.push({ id, name, color: "#0ea5e9", kids: false });
+      const color = PROFILE_COLORS[state.profiles.length % PROFILE_COLORS.length];
+      state.profiles.push({ id, name, color, kids });
       saveJson("kek_w_profiles", state.profiles);
-      openProfilePicker();
+      showToast(`✅ Profil „${name}“ přidán.`);
+      openProfilePicker(false);
+    };
+    $("openManageProfBtn").onclick = () => {
+      if (state.kids) {
+        const entered = prompt("Zadej rodičovský PIN pro správu profilů:");
+        if (entered !== state.pin) { showToast("Nesprávný PIN."); return; }
+      }
+      openProfilePicker(true);
     };
   }
-  $("railProfileBtn").onclick = openProfilePicker;
+  $("railProfileBtn").onclick = () => openProfilePicker(false);
+
+  function exportUserBackup() {
+    const profileData = {};
+    for (const p of state.profiles) {
+      profileData[p.id] = {
+        favs: loadJson(`kek_w_p_${p.id}_favs`, []),
+        hist: loadJson(`kek_w_p_${p.id}_hist`, []),
+        books: loadJson(`kek_w_p_${p.id}_books`, []),
+        stars: Number(localStorage.getItem(`kek_w_p_${p.id}_stars`) || "0"),
+      };
+    }
+    const payload = {
+      app: "KEK Cinema Web TV",
+      schema: 1,
+      exportedAt: new Date().toISOString(),
+      profiles: state.profiles,
+      profileId: state.profileId,
+      customM3u: state.customM3u,
+      profileData,
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `kek-cinema-zaloha-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    showToast("⬇️ Záloha profilů stažena (bez Webshare hesla).");
+  }
+
+  async function importUserBackup(file) {
+    try {
+      const data = JSON.parse(await file.text());
+      if (!Array.isArray(data?.profiles) || !data.profiles.length) throw new Error("Soubor neobsahuje platné profily.");
+      const cleanProfiles = data.profiles
+        .filter((p) => p && typeof p.id === "string" && typeof p.name === "string" && p.name.trim())
+        .slice(0, 12)
+        .map((p, idx) => ({
+          id: p.id.slice(0, 40),
+          name: p.name.trim().slice(0, 28),
+          color: /^#[0-9a-f]{6}$/i.test(p.color || "") ? p.color : PROFILE_COLORS[idx % PROFILE_COLORS.length],
+          kids: !!p.kids,
+        }));
+      if (!cleanProfiles.length) throw new Error("Žádný platný profil v záloze.");
+      state.profiles = cleanProfiles;
+      saveJson("kek_w_profiles", cleanProfiles);
+      if (Array.isArray(data.customM3u)) {
+        state.customM3u = data.customM3u.filter((m) => m && m.name && String(m.stream_url || "").startsWith("http")).slice(0, 50);
+        saveJson("kek_w_m3u", state.customM3u);
+      }
+      if (data.profileData && typeof data.profileData === "object") {
+        for (const p of cleanProfiles) {
+          const pd = data.profileData[p.id];
+          if (!pd || typeof pd !== "object") continue;
+          if (Array.isArray(pd.favs)) saveJson(`kek_w_p_${p.id}_favs`, pd.favs.slice(0, 60));
+          if (Array.isArray(pd.hist)) saveJson(`kek_w_p_${p.id}_hist`, pd.hist.slice(0, 24));
+          if (Array.isArray(pd.books)) saveJson(`kek_w_p_${p.id}_books`, pd.books.slice(0, 20));
+          if (typeof pd.stars === "number") localStorage.setItem(`kek_w_p_${p.id}_stars`, String(Math.max(0, Math.floor(pd.stars))));
+        }
+      }
+      state.profileId = cleanProfiles.some((p) => p.id === data.profileId) ? data.profileId : cleanProfiles[0].id;
+      state.kids = !!activeProfile().kids;
+      localStorage.setItem("kek_w_profile_id", state.profileId);
+      localStorage.setItem("kek_w_kids", state.kids ? "1" : "0");
+      renderRail();
+      showToast(`✅ Obnoveno ${cleanProfiles.length} profilů ze zálohy!`);
+      renderSystem();
+    } catch (err) {
+      showToast(`Chyba importu: ${err.message}`, 4500);
+    }
+  }
 
   // -------------------------------------------------------------------------
   // TAB 0: 🏠 Domů / ✨ Pohádky (Netflix Hero + Horizontal Rails + Sagas!)
@@ -1273,11 +1459,24 @@
             : `<form id="wsInForm"><div class="field"><label>Uživatel / e-mail</label><input class="input" id="wsU" required value="${esc(state.wsUser)}" /></div><div class="field"><label>Heslo</label><input class="input" id="wsP" type="password" required /></div><button class="btn btn-primary" type="submit" tabindex="0">Přihlásit Webshare</button></form>`}
         </div>
         <div class="box">
-          <h2>👨‍👩‍👧 Profily &amp; Vlastní TV stream (M3U)</h2>
+          <h2>👨‍👩‍👧 Vlastní profily &amp; Rodičovský PIN</h2>
+          <p>Profily a knihovna se ukládají <strong>jen v tomto zařízení</strong>. Každý návštěvník má svou čistou šablonu.</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
-            <button class="btn btn-secondary" id="sysProfBtn" tabindex="0">👨‍👩‍👧 Přepnout / přidat profil</button>
+            <button class="btn btn-primary" id="sysProfEditBtn" tabindex="0">✏️ Upravit / přidat profily</button>
             <button class="btn btn-secondary" id="sysKidsBtn" tabindex="0">👶 Zapnout Dětský režim</button>
           </div>
+          <form id="pinForm" class="search-row" style="margin-bottom:12px;">
+            <input class="input" id="newPinInp" type="password" inputmode="numeric" minlength="4" maxlength="8" placeholder="Nový rodičovský PIN (4–8 číslic)" required />
+            <button class="btn btn-secondary" type="submit" tabindex="0">🔒 Uložit PIN</button>
+          </form>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <button class="btn btn-secondary" id="exportBackupBtn" type="button" tabindex="0">⬇️ Stáhnout zálohu (.json)</button>
+            <button class="btn btn-secondary" id="importBackupBtn" type="button" tabindex="0">⬆️ Nahrát zálohu</button>
+            <input type="file" id="importBackupFile" accept=".json,application/json" style="display:none;" />
+          </div>
+        </div>
+        <div class="box">
+          <h2>📺 Vlastní TV stream (M3U / HLS)</h2>
           <form id="m3uForm">
             <div class="field"><label>Přidat vlastní HLS / M3U8 TV stanici</label><input class="input" id="m3uName" placeholder="Název stanice (např. Moje TV)" required /></div>
             <div class="field"><input class="input" id="m3uUrl" placeholder="https://.../stream.m3u8" required /></div>
@@ -1309,8 +1508,24 @@
         showToast("✅ Webshare přihlášen!"); renderSystem();
       } catch (err) { showToast(`Chyba: ${err.message}`, 4500); }
     };
-    $("sysProfBtn").onclick = openProfilePicker;
+    $("sysProfEditBtn").onclick = () => openProfilePicker(true);
     $("sysKidsBtn").onclick = () => { state.kids = true; localStorage.setItem("kek_w_kids", "1"); renderRail(); switchTab("home"); };
+    $("pinForm").onsubmit = (e) => {
+      e.preventDefault();
+      const np = $("newPinInp").value.trim();
+      if (!/^\d{4,8}$/.test(np)) { showToast("PIN musí mít 4 až 8 číslic."); return; }
+      state.pin = np;
+      localStorage.setItem("kek_w_pin", np);
+      $("newPinInp").value = "";
+      showToast("🔒 Rodičovský PIN změněn.");
+    };
+    $("exportBackupBtn").onclick = exportUserBackup;
+    $("importBackupBtn").onclick = () => $("importBackupFile").click();
+    $("importBackupFile").onchange = (e) => {
+      const f = e.target.files?.[0];
+      if (f) importUserBackup(f);
+      e.target.value = "";
+    };
     $("m3uForm").onsubmit = (e) => {
       e.preventDefault();
       const name = $("m3uName").value.trim(), url = $("m3uUrl").value.trim();
