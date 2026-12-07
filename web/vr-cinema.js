@@ -403,6 +403,7 @@
       this.ambCtx = this.ambCanvas.getContext("2d", { willReadFrequently: true });
       this.lastAmbSample = 0;
       this.corsTainted = false;
+      this._proxyRetried = false;
 
       // 3D HUD & Subtitle canvases
       this.hudCanvas = document.createElement("canvas");
@@ -449,6 +450,7 @@
       this.stereoMode = detectStereoFromTitle(this.title);
       this.env = preferredEnv;
       this.corsTainted = false;
+      this._proxyRetried = false;
       this.hudVisible = true;
       this.hudLastInteract = performance.now();
       this.hudDirty = true;
@@ -852,8 +854,25 @@
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, v);
       } catch (err) {
         if (err && err.name === "SecurityError") {
+          // Auto-switch cross-origin MP4 to same-origin /api/video-proxy so WebGL texture is NEVER black!
+          const curSrc = v.currentSrc || v.src || "";
+          if (curSrc && /^https?:\/\//i.test(curSrc) && !curSrc.includes("/api/video-proxy") && !curSrc.includes("/api/hls-proxy") && !this._proxyRetried) {
+            this._proxyRetried = true;
+            const resumeAt = v.currentTime || 0;
+            const wasPlaying = !v.paused;
+            this._setStatus("🔄 Přepínám stream přes CORS proxy pro VR plátno…");
+            v.crossOrigin = "anonymous";
+            v.src = `/api/video-proxy?url=${encodeURIComponent(curSrc)}`;
+            v.load();
+            v.addEventListener("loadedmetadata", () => {
+              if (resumeAt > 1) v.currentTime = resumeAt;
+              if (wasPlaying) v.play().catch(() => {});
+              this._setStatus("Meta Quest 3 WebXR • Stream připraven");
+            }, { once: true });
+            return;
+          }
           this.corsTainted = true;
-          this._setStatus("⚠️ Tento zdroj videa blokuje CORS pro WebGL (zkus Webshare / Hellspy / Živou TV).");
+          this._setStatus("⚠️ Tento zdroj videa blokuje CORS pro WebGL (zkus nativní Quest 3 APK).");
         }
         return;
       }
