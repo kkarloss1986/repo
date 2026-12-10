@@ -22,5 +22,11 @@
                         "version_code":  16,
                         "notes":  "Automatická kontrola a instalace aktualizací z GitHubu (kkarloss1986/repo) + vylepšený spořič hodin.",
                         "apk_url":  "https://github.com/kkarloss1986/repo/releases/download/cleanyourtv-v3.7/CleanYourTV-launcher.apk"
-                    }
+                    },
+    "zoubky":  {
+                   "version":  "0.7.0",
+                   "version_code":  7,
+                   "notes":  "Zoubky v0.7.0 – Opravená detekce sonického kartáčku (osa pěstičky + pravé zuby), vyčištěné dětské GUI (Nastavení pod ozubeným kolečkem), Deník čištění se sérií dní a rodičovskou editací zón + potvrzením dočištění.",
+                   "apk_url":  "https://github.com/kkarloss1986/repo/releases/download/zoubky-v0.7.0/Zoubky.apk"
+               }
 }
