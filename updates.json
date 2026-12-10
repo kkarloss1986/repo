@@ -24,9 +24,9 @@
                         "apk_url":  "https://github.com/kkarloss1986/repo/releases/download/cleanyourtv-v3.7/CleanYourTV-launcher.apk"
                     },
     "zoubky":  {
-                   "version":  "0.7.0",
-                   "version_code":  7,
-                   "notes":  "Zoubky v0.7.0 – Opravená detekce sonického kartáčku (osa pěstičky + pravé zuby), vyčištěné dětské GUI (Nastavení pod ozubeným kolečkem), Deník čištění se sérií dní a rodičovskou editací zón + potvrzením dočištění.",
-                   "apk_url":  "https://github.com/kkarloss1986/repo/releases/download/zoubky-v0.7.0/Zoubky.apk"
+                   "version":  "0.8.0",
+                   "version_code":  8,
+                   "notes":  "Zoubky v0.8.0 – Výrazně větší a čitelnější procenta všech 6 zón s barevnými progress bary, jasný ukazatel 'Zbývá XX %', větší časovač a čitelnější pokyny z dálky u zrcadla.",
+                   "apk_url":  "https://github.com/kkarloss1986/repo/releases/download/zoubky-v0.8.0/Zoubky.apk"
                }
 }
