@@ -1,5 +1,5 @@
 {
-    "updated_at":  "2026-12-07T23:30:00Z",
+    "updated_at":  "2026-12-11T05:43:11Z",
     "kek_cinema":  {
                        "version":  "3.2.0",
                        "build":  41,
@@ -8,13 +8,17 @@
                                       "android_armv7":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v3.2.0/KEK-Cinema-AndroidTV-armv7.apk",
                                       "android_arm64":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v3.2.0/KEK-Cinema-Android-arm64.apk",
                                       "android_universal":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v3.2.0/KEK-Cinema-Android.apk",
-                                      "windows_zip":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v3.2.0/KEK-Cinema-Windows.zip"
+                                      "windows_zip":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v3.2.0/KEK-Cinema-Windows.zip",
+                                      "windows_setup":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v3.2.0/KEK-Cinema-Setup.exe",
+                                      "samsung_tizen":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v3.2.0/KEK-Cinema-Samsung-Tizen.wgt"
                                   },
                        "sha256":  {
                                       "android_armv7":  "40607c74ec1bb4d8e6292576f0e24d642d63902bd8baa857143f16c3807a2261",
                                       "android_arm64":  "e4877babb39fe1b56252a9d1c1f746b70be183a2e819532e2d943c4941304dba",
                                       "android_universal":  "e60329a8a6db72a9247205eb46ab3389395394dbcc4b066917dbae4cc37dd411",
-                                      "windows_zip":  "d71a2d8298b4cf4d9062bcd464dfe1296e807256ff798d63d64d8ab734c8227e"
+                                      "windows_zip":  "d71a2d8298b4cf4d9062bcd464dfe1296e807256ff798d63d64d8ab734c8227e",
+                                      "windows_setup":  "078b643ac82388440242fbd923b9d933ff81c28e3c485b758ab5398152a00efa",
+                                      "samsung_tizen":  "95556827e9f66e42a9d1769e1396fa039c030f04660f28164a7861dcb5b7753f"
                                   }
                    },
     "cleanyourtv":  {
@@ -26,7 +30,7 @@
     "zoubky":  {
                    "version":  "0.8.0",
                    "version_code":  8,
-                   "notes":  "Zoubky v0.8.0 – Výrazně větší a čitelnější procenta všech 6 zón s barevnými progress bary, jasný ukazatel 'Zbývá XX %', větší časovač a čitelnější pokyny z dálky u zrcadla.",
+                   "notes":  "Zoubky v0.8.0 – Výrazně větší a čitelnější procenta všech 6 zón s barevnými progress bary, jasný ukazatel \u0027Zbývá XX %\u0027, větší časovač a čitelnější pokyny z dálky u zrcadla.",
                    "apk_url":  "https://github.com/kkarloss1986/repo/releases/download/zoubky-v0.8.0/Zoubky.apk"
                }
 }
