@@ -32,9 +32,9 @@
                         "apk_url":  "https://github.com/kkarloss1986/repo/releases/download/cleanyourtv-v3.7/CleanYourTV-launcher.apk"
                     },
     "zoubky":  {
-                   "version":  "1.0.1",
-                   "version_code":  11,
-                   "notes":  "Zoubky v1.0.1 – Opravený posun osy nahoru (Dolní pravé už se spolehlivě plní a nepřebíjí je Horní pravé), vyvážené boční zóny (±0,24) a zelené tlačítko '+30 s Dočistit' přesunuto hned pod mapu zubů (viditelné bez scrollování).",
-                   "apk_url":  "https://github.com/kkarloss1986/repo/releases/download/zoubky-v1.0.1/Zoubky.apk"
+                   "version":  "1.1.0",
+                   "version_code":  12,
+                   "notes":  "Zoubky v1.1.0 – Rodinné profily (vlastní deník, série i naskenované zuby pro každého), AI automatické rozpoznání dítě/dospělý a manuální/sonický kartáček (s ručním přepnutím), animovaní Bacilci na zubech, denní mise, Tajná karta zajímavostí, Rodinná štafeta a 1-klik Čistili jsme spolu / Mezizubní.",
+                   "apk_url":  "https://github.com/kkarloss1986/repo/releases/download/zoubky-v1.1.0/Zoubky.apk"
                }
 }
