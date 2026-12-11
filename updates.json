@@ -1,25 +1,25 @@
 {
-    "updated_at":  "2026-12-11T06:39:49Z",
+    "updated_at":  "2026-12-11T07:10:20Z",
     "kek_cinema":  {
-                       "version":  "3.3.0",
-                       "build":  43,
-                       "notes":  "KEK Cinema v3.3.0 – Nativní celá obrazovka (Fullscreen) pro Windows i Linux + uhlazení od týmu expertů a uživatelů: Borderless fullscreen pro celou aplikaci i přehrávač videa (F11, Alt+Enter, F, dvojklik na video, Esc pro návrat, tlačítko v levém menu i v přehrávači), automatické skrývání kurzoru myši u videa, kolečko myši pro hlasitost (±5 %), chytré ztlumení M, tažení myší v horizontálních řadách, jemné hover zvýraznění karet, čistší desktop Nastavení bez Android-TV voleb a přátelský Dětský režim.",
+                       "version":  "3.3.1",
+                       "build":  44,
+                       "notes":  "KEK Cinema v3.3.1 – Přímá automatická aktualizace na Windows přímo z aplikace (s progress barem, SHA-256 a automatickým restartem) + Nativní celá obrazovka (Fullscreen) pro Windows i Linux + uhlazení od týmu expertů a uživatelů: Borderless fullscreen pro celou aplikaci i přehrávač videa (F11, Alt+Enter, F, dvojklik na video, Esc pro návrat, tlačítko v levém menu i v přehrávači), automatické skrývání kurzoru myši u videa, kolečko myši pro hlasitost (±5 %), chytré ztlumení M, tažení myší v horizontálních řadách, jemné hover zvýraznění karet, čistší desktop Nastavení bez Android-TV voleb a přátelský Dětský režim.",
                        "assets":  {
-                                      "android_armv7":  "https://github.com/kkarloss1986/kek-cinema/releases/download/v3.3.0/KEK-Cinema-AndroidTV-armv7.apk",
-                                      "android_arm64":  "https://github.com/kkarloss1986/kek-cinema/releases/download/v3.3.0/KEK-Cinema-Android-arm64.apk",
-                                      "android_universal":  "https://github.com/kkarloss1986/kek-cinema/releases/download/v3.3.0/KEK-Cinema-Android.apk",
-                                      "windows_setup":  "https://github.com/kkarloss1986/kek-cinema/releases/download/v3.3.0/KEK-Cinema-Setup.exe",
-                                      "windows_zip":  "https://github.com/kkarloss1986/kek-cinema/releases/download/v3.3.0/KEK-Cinema-Windows.zip",
-                                      "linux_deb":  "https://github.com/kkarloss1986/kek-cinema/releases/download/v3.3.0/KEK-Cinema-Linux-x64.deb",
-                                      "linux_tar":  "https://github.com/kkarloss1986/kek-cinema/releases/download/v3.3.0/KEK-Cinema-Linux-x64.tar.gz",
-                                      "samsung_tizen":  "https://github.com/kkarloss1986/kek-cinema/releases/download/v3.3.0/KEK-Cinema-Samsung-Tizen.wgt"
+                                      "android_armv7":  "https://github.com/kkarloss1986/kek-cinema/releases/download/v3.3.1/KEK-Cinema-AndroidTV-armv7.apk",
+                                      "android_arm64":  "https://github.com/kkarloss1986/kek-cinema/releases/download/v3.3.1/KEK-Cinema-Android-arm64.apk",
+                                      "android_universal":  "https://github.com/kkarloss1986/kek-cinema/releases/download/v3.3.1/KEK-Cinema-Android.apk",
+                                      "windows_setup":  "https://github.com/kkarloss1986/kek-cinema/releases/download/v3.3.1/KEK-Cinema-Setup.exe",
+                                      "windows_zip":  "https://github.com/kkarloss1986/kek-cinema/releases/download/v3.3.1/KEK-Cinema-Windows.zip",
+                                      "linux_deb":  "https://github.com/kkarloss1986/kek-cinema/releases/download/v3.3.1/KEK-Cinema-Linux-x64.deb",
+                                      "linux_tar":  "https://github.com/kkarloss1986/kek-cinema/releases/download/v3.3.1/KEK-Cinema-Linux-x64.tar.gz",
+                                      "samsung_tizen":  "https://github.com/kkarloss1986/kek-cinema/releases/download/v3.3.1/KEK-Cinema-Samsung-Tizen.wgt"
                                   },
                        "sha256":  {
-                                      "android_armv7":  "d36fa4a6f0360b88880a7733234bd9c21b0c839b38c64f0cc158bf11be7dd722",
-                                      "android_arm64":  "572ecb8fbfc2991a2742ea2b71d5bd0cfc24d4b1d1be9c4fa8d06743bcf47b8b",
-                                      "android_universal":  "2311434f888685a99d2243687febcb74613e9b62e1331291f5260781f6e46d61",
-                                      "windows_setup":  "ba49df0a44eb9413ad3e53f472a9de29eb2d99bdf89da3d9590fa9715b5a1a4e",
-                                      "windows_zip":  "5cd4e4036e3220434558f6f17f6a89480aad25f78a4fd89db617c666a85fbe5b",
+                                      "android_armv7":  "5f2adc89d4194148868ed86167a5d2f24ceeef111a5aee8158ce5a7a81950fec",
+                                      "android_arm64":  "8347dca6409328c2fa42e5fe76fad403cf885afe41d2e265dea9009a431ce6ea",
+                                      "android_universal":  "c302dbeac58a47a5cb0209f857188727b138d50a6862dbd47acfb617223d5e5a",
+                                      "windows_setup":  "ffd707fba907a57992135349f950136a6e1adc8f5c1bfc163cdc882889231d67",
+                                      "windows_zip":  "15e4d7fb7f26e3fb255fc03c7e034b2b816fb05f0754b46732ed570b8f54c7b2",
                                       "linux_deb":  "a063be2cb52dc6805fa511bbe0ff3cc96db3af7a3ab3d0b075c164ac8e472335",
                                       "linux_tar":  "473c2c953ecb7786ad3c548c1e4d31abf56ed5ed221ab026a68bea2818308919",
                                       "samsung_tizen":  "5cb8db07a1848689c7d97d7139ca1be01ec0b3f687aa8b7173e133ec5f301d53"
