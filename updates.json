@@ -32,9 +32,9 @@
                         "apk_url":  "https://github.com/kkarloss1986/repo/releases/download/cleanyourtv-v3.7/CleanYourTV-launcher.apk"
                     },
     "zoubky":  {
-                   "version":  "0.9.0",
-                   "version_code":  9,
-                   "notes":  "Zoubky v0.9.0 – Automatické rozpoznání obráceného úchopu (např. při dočišťování rodičem shora), ignorování cizích rukou v pozadí (konec falešných skoků a varování rychlosti) a vyváženější poměr předních vs. bočních zón.",
-                   "apk_url":  "https://github.com/kkarloss1986/repo/releases/download/zoubky-v0.9.0/Zoubky.apk"
+                   "version":  "1.0.0",
+                   "version_code":  10,
+                   "notes":  "Zoubky v1.0.0 – Hybridní AI vizuální detekce hlavičky kartáčku přímo na pixelech v puse (spolehlivé čištění pravé strany H./D. pravé), chytré navádění na další nevyčištěnou zónu a tlačítko +30 s pro dočištění na 100 %.",
+                   "apk_url":  "https://github.com/kkarloss1986/repo/releases/download/zoubky-v1.0.0/Zoubky.apk"
                }
 }
