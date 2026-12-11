@@ -82,3 +82,8 @@ Obě aplikace si samy hlídají nové verze z centrálního manifestu [`updates.
 - **TV Program (EPG) plně na ovladač:** Plynulé posouvání a přechod šipkami Vlevo/Vpravo mezi stanicemi a rozpisem v 2-panelovém průvodci, mobilním přehledu i přímo v přehrávači + automatický skok na *Právě běží* a čitelný detail pořadu.
 - **Chytřejší AI Sazeč knihy:** Dokonale odděluje tiráž, copyright, ISBN, překladatele i nakladatele do okna **ℹ️ Info & tiráž**, takže Strana 1 začíná rovnou příběhem; opravuje chybějící mezery ve slepených jménech (`RobertBryndza → Robert Bryndza`) i za interpunkcí.
 - **Klidnější AI Režisér & Vypravěč:** Přirozené audioknižní tempo, skutečné pauzy na pomlčkách (`–` / `—`) i třech tečkách (`…`) a čistič textu, díky kterému předčítač nikdy nečte nahlas znaky jako lomítko, hvězdička nebo webové odkazy.
+
+### 📺 Samsung Smart TV (Tizen OS — nativní `.wgt` aplikace + návod)
+- **Stáhnout balíček:** [`KEK-Cinema-Samsung-Tizen.wgt`](https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v3.2.0/KEK-Cinema-Samsung-Tizen.wgt) (~98 KB, podpora **Samsung AVPlay 4K HDR / MKV / AC3**, Samsung dálkového ovladače i ochrany proti spořiči)
+- **Bez instalace (ihned v prohlížeči Samsung Internet):** otevři [`https://tv.kekcinema.workers.dev`](https://tv.kekcinema.workers.dev)
+- **Podrobný návod krok za krokem (Developer Mode `12345`, Tizen Studio / TizenBrew):** [NAVOD_SAMSUNG_TV.md](https://github.com/kkarloss1986/repo/blob/main/tizen-tv/NAVOD_SAMSUNG_TV.md)
