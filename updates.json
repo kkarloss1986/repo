@@ -1,5 +1,5 @@
 {
-    "updated_at":  "2026-12-11T06:00:54Z",
+    "updated_at":  "2026-12-11T06:25:57Z",
     "kek_cinema":  {
                        "version":  "3.2.1",
                        "build":  42,
@@ -10,9 +10,9 @@
                                       "android_universal":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v3.2.1/KEK-Cinema-Android.apk",
                                       "windows_setup":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v3.2.1/KEK-Cinema-Setup.exe",
                                       "windows_zip":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v3.2.1/KEK-Cinema-Windows.zip",
-                                      "linux_deb":  null,
-                                      "linux_tar":  null,
-                                      "samsung_tizen":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v3.2.1/KEK-Cinema-Samsung-Tizen.wgt"
+                                      "samsung_tizen":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v3.2.1/KEK-Cinema-Samsung-Tizen.wgt",
+                                      "linux_deb":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v3.2.1/KEK-Cinema-Linux-x64.deb",
+                                      "linux_tar":  "https://github.com/kkarloss1986/repo/releases/download/kek-cinema-v3.2.1/KEK-Cinema-Linux-x64.tar.gz"
                                   },
                        "sha256":  {
                                       "android_armv7":  "da6de26e01137db464dab9d9a2379fb4d323c0456fe563fb9db38e88c0c18868",
@@ -20,9 +20,9 @@
                                       "android_universal":  "3d29caf7e9f59c1a113997e47472f5c96011fc59997b8d424f09084716aa8573",
                                       "windows_setup":  "e63376207118bf6cb1d0fda45c4a665d828975144a0bbdb79bb7d5a30d610523",
                                       "windows_zip":  "a5c4ba824172f49ecbd1b7cbddf98957035cd529806c25f2ad1d0ecbb3b9f762",
-                                      "linux_deb":  null,
-                                      "linux_tar":  null,
-                                      "samsung_tizen":  "5cb8db07a1848689c7d97d7139ca1be01ec0b3f687aa8b7173e133ec5f301d53"
+                                      "samsung_tizen":  "5cb8db07a1848689c7d97d7139ca1be01ec0b3f687aa8b7173e133ec5f301d53",
+                                      "linux_deb":  "67c0a4281f3f0e6d0e4af744a7fad56375c19c724be87cb0e698e6ac63bb7bfc",
+                                      "linux_tar":  "03eaf476de5d68050abedbbea25f08f4a252d66dc33cee04b39534189d724a45"
                                   }
                    },
     "cleanyourtv":  {
