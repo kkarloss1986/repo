@@ -2149,6 +2149,20 @@
           </form>
         </div>
         <div class="box">
+          <h2>📲 Sdílet KEK Cinema &amp; 🐛 Zpětná vazba (QR kódy)</h2>
+          <p>Naskenuj fotoaparátem v mobilu — pro rychlé stažení aplikace nebo odeslání chyby či návrhu i s fotkou:</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:10px;">
+            <div style="background:#0f1422;border:1px solid rgba(56,189,248,.35);border-radius:14px;padding:12px;display:flex;gap:12px;align-items:center;">
+              <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&amp;margin=6&amp;data=https%3A%2F%2Fgithub.com%2Fkkarloss1986%2Frepo%23readme" alt="QR Sdílet KEK Cinema" style="width:92px;height:92px;border-radius:10px;background:#fff;flex-shrink:0;" />
+              <div><strong>📲 Sdílet &amp; stáhnout</strong><div style="font-size:12px;color:#94a3b8;margin-top:4px;">Pošli známým — naskenují QR a vyberou si verzi pro své zařízení.</div></div>
+            </div>
+            <div style="background:#0f1422;border:1px solid rgba(129,140,248,.35);border-radius:14px;padding:12px;display:flex;gap:12px;align-items:center;">
+              <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&amp;margin=6&amp;data=https%3A%2F%2Ftv.kekcinema.workers.dev%2Ffeedback%3Fos%3DWeb%2520TV" alt="QR Zpětná vazba" style="width:92px;height:92px;border-radius:10px;background:#fff;flex-shrink:0;" />
+              <div><strong>🐛 Chyba / 💡 Návrh</strong><div style="font-size:12px;color:#94a3b8;margin-top:4px;">Napiš připomínku, návrh na vylepšení nebo nahlas chybu i s fotkou.</div><a href="https://tv.kekcinema.workers.dev/feedback?os=Web+TV" target="_blank" rel="noopener" style="display:inline-block;margin-top:6px;font-size:12px;color:#818cf8;">Otevřít formulář ↗</a></div>
+            </div>
+          </div>
+        </div>
+        <div class="box">
           <h2>📦 Nativní aplikace (4K HDR, MKV, AI Režisér)</h2>
           <p>Pro Android TV, mobily a Windows stáhni nativní aplikaci s automatickými aktualizacemi:</p>
           <div class="list-stack">
