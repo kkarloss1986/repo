@@ -32,9 +32,9 @@
                         "apk_url":  "https://github.com/kkarloss1986/cleanyourtv/releases/download/v3.9.7/CleanYourTV-launcher.apk"
                     },
     "zoubky":  {
-                   "version":  "1.3.0",
-                   "version_code":  15,
-                   "notes":  "Zoubky v1.3.0 – Nová roztomilá adaptivní ikonka usměvavého zářícího zoubku a QR kód + tlačítko Sdílet odkaz přímo v Nastavení pro snadné přeposlání instalačky na další telefon.",
-                   "apk_url":  "https://github.com/kkarloss1986/repo/releases/download/zoubky-v1.3.0/Zoubky.apk"
+                   "version":  "1.3.1",
+                   "version_code":  16,
+                   "notes":  "Zoubky v1.3.1 – Opravená detekce dolních zubů (paprsek už nepřeskakuje přes otevřenou pusu na horní zuby, tlumená svislá projekce zdola a symetrická pomoc na rozhraní horní/dolní čelisti) + 10 nových náhodně se střídajících melodií (marimba, kalimba, hrací skříňka, harfa, Rhodes).",
+                   "apk_url":  "https://github.com/kkarloss1986/repo/releases/download/zoubky-v1.3.1/Zoubky.apk"
                }
 }
