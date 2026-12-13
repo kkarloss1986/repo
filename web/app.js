@@ -1,4 +1,4 @@
-/* KEK Cinema Web TV v2.8 — Full Android-TV-Parity Client (100% NAS-FREE!) */
+/* KEK Cinema Web TV / Samsung Tizen v3.3.4 — Full Android-TV-Parity Client (100% NAS-FREE!) */
 (() => {
   "use strict";
   const $ = (id) => document.getElementById(id);
@@ -437,7 +437,7 @@
 
   function destroyHls() { if (state.hls) { try { state.hls.destroy(); } catch {} state.hls = null; } }
   function closeVideo() {
-    window.KekVrCinema?.close();
+    window.KekTizenAvPlay?.close();
     setScreenWakeLock(false);
     _activeVideoCtx = null;
     destroyHls();
@@ -588,10 +588,17 @@
 
     const tabs = state.kids ? KIDS_TABS : ADULT_TABS;
     if (!tabs.some((t) => t.id === state.tab)) state.tab = tabs[0].id;
-    $("railNav").innerHTML = tabs
-      .map((t) => `<button class="rail-btn ${t.id === state.tab ? "active" : ""}" data-tab="${t.id}" tabindex="0"><span>${t.icon}</span><em>${esc(t.label)}</em></button>`)
+    const favCount = getFavorites().length;
+    const favShortcut = !state.kids
+      ? `<button class="rail-btn ${state.tab === "my" && state.myFocusFavs ? "active" : ""}" id="railFavBtn" data-fav-shortcut="1" tabindex="0" style="margin-bottom:6px;background:rgba(244,63,94,.12);border:1px solid rgba(244,63,94,.32);"><span>❤️</span><em>Oblíbené${favCount ? ` (${favCount})` : ""}</em></button>`
+      : "";
+    $("railNav").innerHTML = favShortcut + tabs
+      .map((t) => `<button class="rail-btn ${t.id === state.tab && !(t.id === "my" && state.myFocusFavs) ? "active" : ""}" data-tab="${t.id}" tabindex="0"><span>${t.icon}</span><em>${esc(t.label)}</em></button>`)
       .join("");
-    $("railNav").querySelectorAll(".rail-btn").forEach((b) => { b.onclick = () => switchTab(b.dataset.tab); });
+    if ($("railFavBtn")) {
+      $("railFavBtn").onclick = () => { state.myFocusFavs = true; switchTab("my"); };
+    }
+    $("railNav").querySelectorAll(".rail-btn[data-tab]").forEach((b) => { b.onclick = () => { state.myFocusFavs = false; switchTab(b.dataset.tab); }; });
   }
 
   function openProfilePicker(manageMode = false) {
@@ -1037,7 +1044,11 @@
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px;">
             <strong style="font-size:13.5px;">📺 Série &amp; díly</strong>
             <div id="detContinueEpWrap"></div>
-            <input class="input" id="detEpSearch" placeholder="🔍 Najít díl (např. S02E05, 5, název…)" style="flex:1;min-width:180px;padding:6px 10px;font-size:13px;" />
+            <div style="display:flex;gap:4px;align-items:center;">
+              <button class="btn btn-secondary" type="button" id="detEpPrevBtn" title="Posunout díly doleva" style="padding:5px 9px;font-size:12px;" tabindex="0">◀</button>
+              <button class="btn btn-secondary" type="button" id="detEpNextBtn" title="Posunout díly doprava" style="padding:5px 9px;font-size:12px;" tabindex="0">▶</button>
+            </div>
+            <input class="input" id="detEpSearch" placeholder="🔍 Najít díl (např. S02E05, 10, název…)" style="flex:1;min-width:180px;padding:6px 10px;font-size:13px;" />
           </div>
           <div class="chip-bar" id="detSeasonBar" style="margin-bottom:10px;">
             ${seasons.map((s, i) => {
@@ -1045,7 +1056,7 @@
               return `<button class="chip ${i === 0 ? "active" : ""}" data-season="${s}" tabindex="0">Série ${s} (${cnt})</button>`;
             }).join("")}
           </div>
-          <div class="list-stack" id="detEpList" style="max-height:240px;overflow-y:auto;"></div>
+          <div id="detEpList" style="display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scroll-behavior:smooth;"></div>
         </div>` : ""}
       <form id="detWsForm" class="search-row" style="margin-bottom:12px;">
         <input class="input" id="detWsInput" value="${esc(primaryWsQuery)}" placeholder="Upravit dotaz pro Webshare (např. Pelíšky CZ)…" />
@@ -1078,24 +1089,40 @@
       ]);
       const subs = subRes.subtitles || [];
 
-      // Unify all sources, strictly filter out unrelated titles, deduplicate identical copies, and score for device HW!
+      // Unify all sources, strictly filter out unrelated titles & hard-unplayable files for this device, deduplicate, and score!
+      const isSamsungAvPlay = !!(window.webapis && window.webapis.avplay);
+      const isHardUnplayable = (title, extra = {}) => {
+        const t = String(title || "").toLowerCase();
+        if (extra.isZip || /\.(?:iso|rar|7z|zip|img|bdmv|nfo|txt|exe|apk)\b/i.test(t)) return true;
+        if (/\b(?:password|heslo|protected)\b/i.test(t)) return true;
+        if (/\b(?:2160p|4k|uhd)\b/i.test(t) && !DEVICE_HW.is1080p && !DEVICE_HW.is4k) return true;
+        if (!isSamsungAvPlay && /\b(?:hevc|x265|h\.?265)\b/i.test(t) && !DEVICE_HW.canHevc) return true;
+        if (!isSamsungAvPlay && /\bav1\b/i.test(t) && !DEVICE_HW.canAv1) return true;
+        return false;
+      };
       const unified = [];
+      let hiddenCount = 0;
       for (const d of debRes.streams || []) {
-        unified.push({ source: "debrid", key: `deb_${d.url}`, title: `${d.name} — ${d.title}`, url: d.url, subLabel: state.debridProvider.toUpperCase(), tags: d.tags || [], matchRatio: 1.0, browserPlayable: true });
+        const fullTitle = `${d.name} — ${d.title}`;
+        if (isHardUnplayable(fullTitle)) { hiddenCount++; continue; }
+        unified.push({ source: "debrid", key: `deb_${d.url}`, title: fullTitle, url: d.url, subLabel: state.debridProvider.toUpperCase(), tags: d.tags || [], matchRatio: 1.0, browserPlayable: true });
       }
       for (const h of hsRes.items || []) {
         const mr = titleMatchRatio(h.title, targetQueries);
         if (mr < 0.5) continue;
+        if (isHardUnplayable(h.title)) { hiddenCount++; continue; }
         unified.push({ source: "hellspy", key: `hs_${h.size}_${h.duration}`, id: h.id, hash: h.hash, title: h.title, size: h.size, sizeLabel: h.sizeLabel, duration: h.duration, tags: h.tags || [], matchRatio: mr, browserPlayable: true });
       }
       for (const p of prRes.items || []) {
         const mr = titleMatchRatio(p.title, targetQueries);
         if (mr < 0.5) continue;
+        if (isHardUnplayable(p.title)) { hiddenCount++; continue; }
         unified.push({ source: "prehraj", key: `pr_${normTokens(p.title).join("_")}`, path: p.path, title: p.title, tags: p.tags || [], matchRatio: mr, browserPlayable: true });
       }
       for (const f of wsRes.items || []) {
         const mr = titleMatchRatio(f.name, targetQueries);
         if (mr < 0.5) continue;
+        if (isHardUnplayable(f.name, { isZip: f.isZip })) { hiddenCount++; continue; }
         unified.push({ source: "webshare", key: `ws_${f.size}_${f.browserPlayable}`, ident: f.ident, title: f.name, size: f.size, sizeLabel: f.sizeLabel, isZip: f.isZip, browserPlayable: f.browserPlayable, tags: f.tags || [], matchRatio: mr });
       }
 
@@ -1263,20 +1290,29 @@
         const isWatched = serSt.watched.includes(code);
         const isSel = selectedEpCode === code;
         return `
-          <button class="list-item" data-ep-s="${ep.season}" data-ep-e="${ep.episode}" tabindex="0" style="${isSel ? "border-color:#818cf8;background:rgba(79,70,229,.22);" : ""}">
-            <div style="display:flex;gap:10px;align-items:center;flex:1;min-width:0;text-align:left;">
-              ${ep.thumbnail ? `<img src="${esc(ep.thumbnail)}" style="width:72px;height:44px;object-fit:cover;border-radius:6px;flex-shrink:0;" loading="lazy" />` : ""}
-              <div style="min-width:0;">
-                <strong style="display:block;">${code} • ${esc(ep.title)} ${isWatched ? `<span style="color:#86efac;font-size:11px;">✓</span>` : ""}</strong>
-                ${ep.overview ? `<small style="display:block;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:460px;">${esc(ep.overview)}</small>` : ""}
+          <button class="list-item" data-ep-s="${ep.season}" data-ep-e="${ep.episode}" tabindex="0" style="min-width:240px;max-width:260px;flex:0 0 auto;flex-direction:column;align-items:flex-start;gap:6px;padding:8px;${isSel ? "border-color:#818cf8;background:rgba(79,70,229,.22);" : ""}">
+            <div style="display:flex;gap:8px;align-items:center;width:100%;">
+              ${ep.thumbnail ? `<img src="${esc(ep.thumbnail)}" style="width:68px;height:42px;object-fit:cover;border-radius:6px;flex-shrink:0;" loading="lazy" />` : ""}
+              <div style="min-width:0;flex:1;text-align:left;">
+                <strong style="display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${code} ${isWatched ? `<span style="color:#86efac;font-size:11px;">✓</span>` : ""}</strong>
+                <small style="display:block;color:#e2e8f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(ep.title)}</small>
               </div>
             </div>
-            <span class="q-tag">${isSel ? "Vybráno" : "▶ Díl"}</span>
+            ${ep.overview ? `<small style="display:block;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%;text-align:left;">${esc(ep.overview)}</small>` : ""}
+            <span class="q-tag" style="align-self:flex-end;">${isSel ? "Vybráno" : "▶ Díl"}</span>
           </button>`;
       }).join("") || `<div class="empty">Žádný díl neodpovídá „${esc(filterText)}“.</div>`;
       $("detEpList").querySelectorAll("[data-ep-s]").forEach((b) => {
         b.onclick = () => selectEpisode(Number(b.dataset.epS), Number(b.dataset.epE));
       });
+      if ($("detEpPrevBtn")) $("detEpPrevBtn").onclick = () => $("detEpList").scrollBy({ left: -520, behavior: "smooth" });
+      if ($("detEpNextBtn")) $("detEpNextBtn").onclick = () => $("detEpList").scrollBy({ left: 520, behavior: "smooth" });
+      $("detEpList").onwheel = (e) => {
+        if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+          e.preventDefault();
+          $("detEpList").scrollLeft += e.deltaY * 1.4;
+        }
+      };
     };
 
     if (seasons.length) {
@@ -1946,15 +1982,18 @@
     $("stageBadge").textContent = `⭐ ${getStars()} čtenářských hvězdiček`;
     $("stageActions").innerHTML = "";
     const hist = getHistory(), favs = getFavorites(), books = getSavedBooks();
-    $("stageBody").innerHTML = `
+    const favSection = `
+      <div class="row-section" id="myFavsSection">
+        <h3 class="row-title">❤️ Oblíbené filmy &amp; seriály (${favs.length})</h3>
+        ${favs.length ? `<div class="h-rail">${favs.map((it) => posterCardHtml(it)).join("")}</div>` : '<div class="empty">Přidej si filmy kliknutím na ❤️ v detailu.</div>'}
+      </div>`;
+    const histSection = `
       <div class="row-section">
         <h3 class="row-title">⏱️ Pokračovat ve sledování (${hist.length})</h3>
         ${hist.length ? `<div class="h-rail">${hist.map((it) => posterCardHtml(it)).join("")}</div>` : '<div class="empty">Zatím nic rozkoukaného.</div>'}
-      </div>
-      <div class="row-section">
-        <h3 class="row-title">❤️ Oblíbené filmy &amp; seriály (${favs.length})</h3>
-        ${favs.length ? `<div class="h-rail">${favs.map((it) => posterCardHtml(it)).join("")}</div>` : '<div class="empty">Přidej si filmy kliknutím na ❤️ v detailu.</div>'}
-      </div>
+      </div>`;
+    $("stageBody").innerHTML = `
+      ${state.myFocusFavs ? favSection + histSection : histSection + favSection}
       <div class="row-section">
         <h3 class="row-title">📖 Rozečtené knihy (${books.length})</h3>
         ${books.length ? `<div class="list-stack">${books.map((b) => `<div class="list-item"><div><strong>📖 ${esc(b.title)}</strong><small style="display:block;color:#94a3b8;">${esc(b.author)} • Strana ${(b.pageIdx || 0) + 1} / ${b.total || "?"}</small></div><span class="q-tag">${Math.round(((b.pageIdx || 0) + 1) / Math.max(1, b.total || 1) * 100)} %</span></div>`).join("")}</div>` : '<div class="empty">Otevři libovolnou knihu v 🎧 Audio → 📚 Knihy.</div>'}
@@ -2153,21 +2192,21 @@
           <p>Naskenuj fotoaparátem v mobilu — pro rychlé stažení aplikace nebo odeslání chyby či návrhu i s fotkou:</p>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:10px;">
             <div style="background:#0f1422;border:1px solid rgba(56,189,248,.35);border-radius:14px;padding:12px;display:flex;gap:12px;align-items:center;">
-              <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&amp;margin=6&amp;data=https%3A%2F%2Fgithub.com%2Fkkarloss1986%2Frepo%23readme" alt="QR Sdílet KEK Cinema" style="width:92px;height:92px;border-radius:10px;background:#fff;flex-shrink:0;" />
+              <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&amp;margin=6&amp;data=https%3A%2F%2Fgithub.com%2Fkkarloss1986%2Fkek-cinema%23readme" alt="QR Sdílet KEK Cinema" style="width:92px;height:92px;border-radius:10px;background:#fff;flex-shrink:0;" />
               <div><strong>📲 Sdílet &amp; stáhnout</strong><div style="font-size:12px;color:#94a3b8;margin-top:4px;">Pošli známým — naskenují QR a vyberou si verzi pro své zařízení.</div></div>
             </div>
             <div style="background:#0f1422;border:1px solid rgba(129,140,248,.35);border-radius:14px;padding:12px;display:flex;gap:12px;align-items:center;">
-              <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&amp;margin=6&amp;data=https%3A%2F%2Ftv.kekcinema.workers.dev%2Ffeedback%3Fos%3DWeb%2520TV" alt="QR Zpětná vazba" style="width:92px;height:92px;border-radius:10px;background:#fff;flex-shrink:0;" />
-              <div><strong>🐛 Chyba / 💡 Návrh</strong><div style="font-size:12px;color:#94a3b8;margin-top:4px;">Napiš připomínku, návrh na vylepšení nebo nahlas chybu i s fotkou.</div><a href="https://tv.kekcinema.workers.dev/feedback?os=Web+TV" target="_blank" rel="noopener" style="display:inline-block;margin-top:6px;font-size:12px;color:#818cf8;">Otevřít formulář ↗</a></div>
+              <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&amp;margin=6&amp;data=${encodeURIComponent(`https://tv.kekcinema.workers.dev/feedback?v=3.3.4&os=${window.tizen ? "Samsung Tizen" : "Web TV"}`)}" alt="QR Zpětná vazba" style="width:92px;height:92px;border-radius:10px;background:#fff;flex-shrink:0;" />
+              <div><strong>🐛 Chyba / 💡 Návrh</strong><div style="font-size:12px;color:#94a3b8;margin-top:4px;">Napiš připomínku, návrh na vylepšení nebo nahlas chybu i s fotkou.</div><a href="https://tv.kekcinema.workers.dev/feedback?v=3.3.4&amp;os=${window.tizen ? "Samsung+Tizen" : "Web+TV"}" target="_blank" rel="noopener" style="display:inline-block;margin-top:6px;font-size:12px;color:#818cf8;">Otevřít formulář ↗</a></div>
             </div>
           </div>
         </div>
         <div class="box">
           <h2>📦 Nativní aplikace (4K HDR, MKV, AI Režisér)</h2>
-          <p>Pro Android TV, mobily a Windows stáhni nativní aplikaci s automatickými aktualizacemi:</p>
+          <p>Pro Android TV, mobily, Windows a Linux stáhni nativní aplikaci s automatickými aktualizacemi (v3.3.4):</p>
           <div class="list-stack">
-            <a class="list-item" href="https://github.com/kkarloss1986/repo/releases/latest" target="_blank" rel="noopener"><div><strong>📺 Stáhnout KEK Cinema (Android TV / Mobil / Win)</strong><small style="display:block;color:#94a3b8;">GitHub Releases • Standalone režim</small></div><span class="q-tag">Otevřít ↗</span></a>
-            <a class="list-item" href="https://github.com/kkarloss1986/repo" target="_blank" rel="noopener"><div><strong>📖 Přehled verzí podle OS</strong><small style="display:block;color:#94a3b8;">github.com/kkarloss1986/repo</small></div><span class="q-tag">Otevřít ↗</span></a>
+            <a class="list-item" href="https://github.com/kkarloss1986/kek-cinema/releases/latest" target="_blank" rel="noopener"><div><strong>📺 Stáhnout KEK Cinema (Android / Win / Linux / Samsung)</strong><small style="display:block;color:#94a3b8;">GitHub Releases • v3.3.4</small></div><span class="q-tag">Otevřít ↗</span></a>
+            <a class="list-item" href="https://github.com/kkarloss1986/kek-cinema" target="_blank" rel="noopener"><div><strong>📖 Přehled verzí podle OS</strong><small style="display:block;color:#94a3b8;">github.com/kkarloss1986/kek-cinema</small></div><span class="q-tag">Otevřít ↗</span></a>
           </div>
         </div>
       </div>`;
@@ -2281,6 +2320,14 @@
   $("audioCloseBtn").onclick = closeAudio;
   $("videoCloseBtn").onclick = closeVideo;
   $("videoFsBtn").onclick = () => { const v = $("videoEl"); if (v.requestFullscreen) v.requestFullscreen().catch(() => {}); };
+  if ($("videoAvPlayBtn")) {
+    $("videoAvPlayBtn").onclick = () => {
+      const u = _activeVideoCtx?.url || $("videoEl")?.currentSrc || $("videoEl")?.src || "";
+      if (!window.KekTizenAvPlay || !window.KekTizenAvPlay.isSupported()) { showToast("Samsung AVPlay je dostupný jen přímo v Tizen TV aplikaci."); return; }
+      $("videoEl")?.pause();
+      window.KekTizenAvPlay.open(u, { title: _activeVideoCtx?.title || "KEK Cinema", onReady: () => showToast("📺 Přehrává se přes Samsung HW AVPlay (4K/MKV)"), onError: (e) => showToast("AVPlay chyba: " + e) });
+    };
+  }
   if ($("videoVrBtn")) {
     $("videoVrBtn").onclick = () => {
       const v = $("videoEl");
