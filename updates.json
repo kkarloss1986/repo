@@ -32,9 +32,9 @@
                         "apk_url":  "https://github.com/kkarloss1986/repo/releases/download/cleanyourtv-v3.7/CleanYourTV-launcher.apk"
                     },
     "zoubky":  {
-                   "version":  "1.2.0",
-                   "version_code":  13,
-                   "notes":  "Zoubky v1.2.0 – Vyřešena pravá strana (H./D. pravé) při čištění pravou rukou přes pusu (cross-mouth boost + vizuální detekce i barevných kartáčků: modrý, oranžový, zelený) a opravena AI detekce Dítě vs. Dospělý pro vousy (střed obličeje).",
-                   "apk_url":  "https://github.com/kkarloss1986/repo/releases/download/zoubky-v1.2.0/Zoubky.apk"
+                   "version":  "1.2.1",
+                   "version_code":  14,
+                   "notes":  "Zoubky v1.2.1 – Plynulý automatický zoom kamery (přiblíží obličej až na 2,1×, když stojíš dál od mobilu, a oddálí při přiblížení nebo odchodu ze záběru; vypínatelný v Nastavení).",
+                   "apk_url":  "https://github.com/kkarloss1986/repo/releases/download/zoubky-v1.2.1/Zoubky.apk"
                }
 }
