@@ -1,5 +1,5 @@
 {
-    "updated_at":  "2026-12-13T04:35:33Z",
+    "updated_at":  "2026-12-13T04:35:49Z",
     "kek_cinema":  {
                        "version":  "3.3.6",
                        "build":  49,
@@ -26,10 +26,10 @@
                                   }
                    },
     "cleanyourtv":  {
-                        "version":  "3.7",
-                        "version_code":  16,
-                        "notes":  "Automatická kontrola a instalace aktualizací z GitHubu (kkarloss1986/repo) + vylepšený spořič hodin.",
-                        "apk_url":  "https://github.com/kkarloss1986/repo/releases/download/cleanyourtv-v3.7/CleanYourTV-launcher.apk"
+                        "version":  "3.9.7",
+                        "version_code":  25,
+                        "notes":  "Automatická detekce přepínaných kanálů v Oneplay / Voyo / O2 TV / Skylink / Telly / iVysílání (čtení názvu kanálu a pořadu přes AccessibilityService) -\u003e automatické přepínání LG S90TR soundbaru (Sport / Kino / Hudba / AI) i obrazu LG TV.",
+                        "apk_url":  "https://github.com/kkarloss1986/cleanyourtv/releases/download/v3.9.7/CleanYourTV-launcher.apk"
                     },
     "zoubky":  {
                    "version":  "1.2.1",
