@@ -1,4 +1,4 @@
-/* KEK Cinema Web TV / Samsung Tizen v3.4.4 — Full Android-TV-Parity Client (100% NAS-FREE!) */
+/* KEK Cinema Web TV / Samsung Tizen v3.4.5 — Full Android-TV-Parity Client (100% NAS-FREE!) */
 (() => {
   "use strict";
   const $ = (id) => document.getElementById(id);
@@ -2195,16 +2195,16 @@
               <div><strong>📲 Sdílet &amp; stáhnout</strong><div style="font-size:12px;color:#94a3b8;margin-top:4px;">Pošli známým — naskenují QR a vyberou si verzi pro své zařízení.</div></div>
             </div>
             <div style="background:#0f1422;border:1px solid rgba(129,140,248,.35);border-radius:14px;padding:12px;display:flex;gap:12px;align-items:center;">
-              <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&amp;margin=6&amp;data=${encodeURIComponent(`https://tv.kekcinema.workers.dev/feedback?v=3.4.4&os=${window.tizen ? "Samsung Tizen" : "Web TV"}`)}" alt="QR Zpětná vazba" style="width:92px;height:92px;border-radius:10px;background:#fff;flex-shrink:0;" />
-              <div><strong>🐛 Chyba / 💡 Návrh</strong><div style="font-size:12px;color:#94a3b8;margin-top:4px;">Napiš připomínku, návrh na vylepšení nebo nahlas chybu i s fotkou.</div><a href="https://tv.kekcinema.workers.dev/feedback?v=3.4.4&amp;os=${window.tizen ? "Samsung+Tizen" : "Web+TV"}" target="_blank" rel="noopener" style="display:inline-block;margin-top:6px;font-size:12px;color:#818cf8;">Otevřít formulář ↗</a></div>
+              <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&amp;margin=6&amp;data=${encodeURIComponent(`https://tv.kekcinema.workers.dev/feedback?v=3.4.5&os=${window.tizen ? "Samsung Tizen" : "Web TV"}`)}" alt="QR Zpětná vazba" style="width:92px;height:92px;border-radius:10px;background:#fff;flex-shrink:0;" />
+              <div><strong>🐛 Chyba / 💡 Návrh</strong><div style="font-size:12px;color:#94a3b8;margin-top:4px;">Napiš připomínku, návrh na vylepšení nebo nahlas chybu i s fotkou.</div><a href="https://tv.kekcinema.workers.dev/feedback?v=3.4.5&amp;os=${window.tizen ? "Samsung+Tizen" : "Web+TV"}" target="_blank" rel="noopener" style="display:inline-block;margin-top:6px;font-size:12px;color:#818cf8;">Otevřít formulář ↗</a></div>
             </div>
           </div>
         </div>
         <div class="box">
           <h2>📦 Nativní aplikace (4K HDR, MKV, AI Režisér)</h2>
-          <p>Pro Android TV, mobily, Windows a Linux stáhni nativní aplikaci s automatickými aktualizacemi (v3.4.4):</p>
+          <p>Pro Android TV, mobily, Windows a Linux stáhni nativní aplikaci s automatickými aktualizacemi (v3.4.5):</p>
           <div class="list-stack">
-            <a class="list-item" href="https://github.com/kkarloss1986/kek-cinema/releases/latest" target="_blank" rel="noopener"><div><strong>📺 Stáhnout KEK Cinema (Android / Win / Linux / Samsung)</strong><small style="display:block;color:#94a3b8;">GitHub Releases • v3.4.4</small></div><span class="q-tag">Otevřít ↗</span></a>
+            <a class="list-item" href="https://github.com/kkarloss1986/kek-cinema/releases/latest" target="_blank" rel="noopener"><div><strong>📺 Stáhnout KEK Cinema (Android / Win / Linux / Samsung)</strong><small style="display:block;color:#94a3b8;">GitHub Releases • v3.4.5</small></div><span class="q-tag">Otevřít ↗</span></a>
             <a class="list-item" href="https://github.com/kkarloss1986/kek-cinema" target="_blank" rel="noopener"><div><strong>📖 Přehled verzí podle OS</strong><small style="display:block;color:#94a3b8;">github.com/kkarloss1986/kek-cinema</small></div><span class="q-tag">Otevřít ↗</span></a>
           </div>
         </div>
