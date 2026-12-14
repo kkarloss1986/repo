@@ -32,9 +32,9 @@
                         "apk_url":  "https://github.com/kkarloss1986/cleanyourtv/releases/download/v3.9.7/CleanYourTV-launcher.apk"
                     },
     "zoubky":  {
-                   "version":  "1.3.1",
-                   "version_code":  16,
-                   "notes":  "Zoubky v1.3.1 – Opravená detekce dolních zubů (paprsek už nepřeskakuje přes otevřenou pusu na horní zuby, tlumená svislá projekce zdola a symetrická pomoc na rozhraní horní/dolní čelisti) + 10 nových náhodně se střídajících melodií (marimba, kalimba, hrací skříňka, harfa, Rhodes).",
-                   "apk_url":  "https://github.com/kkarloss1986/repo/releases/download/zoubky-v1.3.1/Zoubky.apk"
+                   "version":  "1.4.0",
+                   "version_code":  17,
+                   "notes":  "Zoubky v1.4.0 (Oral-B PRO update) – Nový tmavý PRO klinický režim (3D modro-bílý model zubních oblouků bez dětských prvků, automaticky pro Dospělý), Haptický pacer (zavibrování + cinknutí při 100 % zóny), Týdenní mapa slabin (7 dní) v Historii a 4 režimy čištění (Běžné 2 min / Důkladné 3 min / Citlivé / Bělení + jazyk).",
+                   "apk_url":  "https://github.com/kkarloss1986/repo/releases/download/zoubky-v1.4.0/Zoubky.apk"
                }
 }
