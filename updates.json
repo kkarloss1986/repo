@@ -1,28 +1,28 @@
 {
-    "updated_at":  "2026-12-16T15:17:01Z",
+    "updated_at":  "2026-12-16T15:28:03Z",
     "kek_cinema":  {
-                       "version":  "3.4.23",
-                       "build":  76,
-                       "notes":  "KEK Cinema v3.4.23 – Finální oprava chyby Failed to open https://rr1… u písniček i videoklipů (YouTube nově blokuje přímé GVS streamy chybou 403/PO-token): přísné ověření dostupnosti streamu (HEAD bez Range), automatický plynulý fallback písniček na plné MP3/FLAC přes tvůj Webshare VIP účet a automatické přehrání oficiálních videoklipů přes SmartTube nebo čistý fullscreen YouTube Embed přehrávač.",
+                       "version":  "3.4.24",
+                       "build":  77,
+                       "notes":  "KEK Cinema v3.4.24 – Velký TV D-pad, Focus \u0026 UX Polish: opravený focus v OSD přehrávače (šipka nahoru na časovou osu), opravený návrat Back z karty Další díl i z mřížky Knihkupectví na TV, opravené přepínání podzáložek v AudioHubu, opravený autofocus ve 8 dialozích/seznamech, Detail filmu už neskáče na šipku Zpět, Hledat přidáno přímo do levého TV menu, Hero banner na Domů posunut hned nahoru, kompaktnější AudioSideDock (48 dp) i QR sekce v Nastavení, a tlačítko Najít NAS + verze v Nastavení jsou plně dostupné TV ovladačem.",
                        "assets":  {
-                                      "android_armv7":  "https://github.com/kkarloss1986/kek-cinema/releases/download/v3.4.23/KEK-Cinema-AndroidTV-armv7.apk",
-                                      "android_arm64":  "https://github.com/kkarloss1986/kek-cinema/releases/download/v3.4.23/KEK-Cinema-Android-arm64.apk",
-                                      "android_universal":  "https://github.com/kkarloss1986/kek-cinema/releases/download/v3.4.23/KEK-Cinema-Android.apk",
-                                      "windows_setup":  "https://github.com/kkarloss1986/kek-cinema/releases/download/v3.4.23/KEK-Cinema-Setup.exe",
-                                      "windows_zip":  "https://github.com/kkarloss1986/kek-cinema/releases/download/v3.4.23/KEK-Cinema-Windows.zip",
-                                      "linux_deb":  "https://github.com/kkarloss1986/kek-cinema/releases/download/v3.4.23/KEK-Cinema-Linux-x64.deb",
-                                      "linux_tar":  "https://github.com/kkarloss1986/kek-cinema/releases/download/v3.4.23/KEK-Cinema-Linux-x64.tar.gz",
-                                      "samsung_tizen":  "https://github.com/kkarloss1986/kek-cinema/releases/download/v3.4.23/KEK-Cinema-Samsung-Tizen.wgt"
+                                      "android_armv7":  "https://github.com/kkarloss1986/kek-cinema/releases/download/v3.4.24/KEK-Cinema-AndroidTV-armv7.apk",
+                                      "android_arm64":  "https://github.com/kkarloss1986/kek-cinema/releases/download/v3.4.24/KEK-Cinema-Android-arm64.apk",
+                                      "android_universal":  "https://github.com/kkarloss1986/kek-cinema/releases/download/v3.4.24/KEK-Cinema-Android.apk",
+                                      "windows_setup":  "https://github.com/kkarloss1986/kek-cinema/releases/download/v3.4.24/KEK-Cinema-Setup.exe",
+                                      "windows_zip":  "https://github.com/kkarloss1986/kek-cinema/releases/download/v3.4.24/KEK-Cinema-Windows.zip",
+                                      "linux_deb":  "https://github.com/kkarloss1986/kek-cinema/releases/download/v3.4.24/KEK-Cinema-Linux-x64.deb",
+                                      "linux_tar":  "https://github.com/kkarloss1986/kek-cinema/releases/download/v3.4.24/KEK-Cinema-Linux-x64.tar.gz",
+                                      "samsung_tizen":  "https://github.com/kkarloss1986/kek-cinema/releases/download/v3.4.24/KEK-Cinema-Samsung-Tizen.wgt"
                                   },
                        "sha256":  {
-                                      "android_armv7":  "f3f116acbd66f4f0afe998d5e1e27ed27c4043c3934a7c3280d67a34ca2cc013",
-                                      "android_arm64":  "bf51956ddf3eeda6a2bdb35051e2ea6755de83a95e7938d7cb3b0e8db969e172",
-                                      "android_universal":  "03b996564af905d44f94493adefcd0243d0c9a6b9c9295ccc4f0e4f1ac6d2433",
-                                      "windows_setup":  "3025d77c0c3df871208cc71c604b86acb11c8adf721816e4f485caa5828b8a1b",
-                                      "windows_zip":  "407b3cd1c663a9929380e422caf0c27da42904c93397bbc8b42832747d86ba29",
+                                      "android_armv7":  "d6738fafb9591d671752c96adf59927711fe363959a8564bbb6d7952076ede98",
+                                      "android_arm64":  "1c4c54da37f6f6487cefdd7d451dee678702e9c2af8a939f276dd1ac165a0878",
+                                      "android_universal":  "5a95cb67232bd3ad5a480b4b31b3ee7e86ecbe74346b3297336395e634ca909b",
+                                      "windows_setup":  "f5b73bdc18345d401917b36ccbc37b0f9a34a73c59b6b79184b289485532766d",
+                                      "windows_zip":  "00ede7a14b3e1fc6c85ac9db1523898f8675a29953e215316899d932c75dbf79",
                                       "linux_deb":  "a063be2cb52dc6805fa511bbe0ff3cc96db3af7a3ab3d0b075c164ac8e472335",
                                       "linux_tar":  "473c2c953ecb7786ad3c548c1e4d31abf56ed5ed221ab026a68bea2818308919",
-                                      "samsung_tizen":  "58a8dcfe7882106eba55b3d620d99efa5302434eff49d24e5d01950273796697"
+                                      "samsung_tizen":  "1a968c469e158656e5115bf46580835a93b0818cf914991482336d9f5cbd311f"
                                   }
                    },
     "cleanyourtv":  {
