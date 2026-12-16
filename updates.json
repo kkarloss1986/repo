@@ -32,9 +32,9 @@
                         "apk_url":  "https://github.com/kkarloss1986/cleanyourtv/releases/download/v3.9.7/CleanYourTV-launcher.apk"
                     },
     "zoubky":  {
-                   "version":  "1.6.0",
-                   "version_code":  19,
-                   "notes":  "Zoubky v1.6.0 – Skutečné fotorealistické 3D anatomické modely lidských čelistí a zubů (zvlášť pro Dospělý i Dítě 6 let!) s plynulým mizícím plakem, svítícím rámečkem aktivní zóny, zářivým animovaným leskem skloviny a diamantovými jiskřičkami na čistých zubech + 3 jasně odlišené styly (3D model zubů / Hravý (rty) / PRO iO schéma).",
-                   "apk_url":  "https://github.com/kkarloss1986/repo/releases/download/zoubky-v1.6.0/Zoubky.apk"
+                   "version":  "2.0.0",
+                   "version_code":  20,
+                   "notes":  "Zoubky v2.0.0 (Profi Audit Release) – CV Turbo (kompenzace náklonu hlavy, 1× getPixels pro vyšší FPS, podpora i růžových/červených/fialových kartáčků, klouzavá detekce Sonický/Manuální), Český hlasový průvodce (TTS), přeskočení melodie, 3s samospoušť u skenu zubů, AudioFocus + pauza na pozadí, atomické ukládání dat, denní připomínky (7:30 & 19:30), hlídač výměny hlavice (90 dní) a tlačítko Další člen rodiny.",
+                   "apk_url":  "https://github.com/kkarloss1986/repo/releases/download/zoubky-v2.0.0/Zoubky.apk"
                }
 }
