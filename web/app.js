@@ -1,4 +1,4 @@
-/* KEK Cinema Web TV / Samsung Tizen v3.4.26 — Full Android-TV-Parity Client (100% NAS-FREE!) */
+/* KEK Cinema Web TV / Samsung Tizen v3.4.27 — Full Android-TV-Parity Client (100% NAS-FREE!) */
 (() => {
   "use strict";
   const $ = (id) => document.getElementById(id);
