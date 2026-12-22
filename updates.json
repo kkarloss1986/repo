@@ -32,9 +32,9 @@
                         "apk_url":  "https://github.com/kkarloss1986/cleanyourtv/releases/download/v3.9.7/CleanYourTV-launcher.apk"
                     },
     "zoubky":  {
-                   "version":  "2.3.1",
-                   "version_code":  24,
-                   "notes":  "Zoubky v2.3.1 – Opravená horní lišta při čištění (ikona Nastavení i Deník jsou vždy celé vidět), opravené přeskakování po 1 % v režimu Chytrý hybrid (zamkne se na jednu zónu až do 100 %), snazší registrace Horních pravých zubů i při volném skenu a přesné tempo (120 s aktivního čištění = 100 %).",
-                   "apk_url":  "https://github.com/kkarloss1986/repo/releases/download/zoubky-v2.3.1/Zoubky.apk"
+                   "version":  "2.4.0",
+                   "version_code":  25,
+                   "notes":  "Zoubky v2.4.0 – Nový 💧 Bonus za ústní vodu (1-tap tlačítko na výsledcích, odznak + hvězdičkový bonus, štítek 💧 Voda v Deníku a přepínač v editoru) + kompletní oprava velikostí a odsazení tlačítek na všech obrazovkách (už žádné rozlomené „Pokračova / t“, oříznuté podnadpisy dlaždic v Hlavním menu ani mačkající se tlačítka na výsledcích).",
+                   "apk_url":  "https://github.com/kkarloss1986/repo/releases/download/zoubky-v2.4.0/Zoubky.apk"
                }
 }
