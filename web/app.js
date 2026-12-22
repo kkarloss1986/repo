@@ -1,4 +1,4 @@
-/* KEK Cinema Web TV / Samsung Tizen v3.7.2 — Full Android-TV-Parity Client (100% NAS-FREE!) */
+/* KEK Cinema Web TV / Samsung Tizen v3.7.3 — Full Android-TV-Parity Client (100% NAS-FREE!) */
 (() => {
   "use strict";
   const $ = (id) => document.getElementById(id);
@@ -2369,6 +2369,59 @@
       ? `<div class="list-stack">${info.map((l) => `<p style="margin:0 0 6px;color:#cbd5e1;">${esc(l)}</p>`).join("")}</div>`
       : `<p style="color:#94a3b8;">Kniha neobsahovala samostatnou tiráž.</p>`);
   };
+
+  // Automatically attach left/right scroll arrows & Shift+wheel scrolling to every .h-rail (Web/PC + Tizen)
+  function enhanceHorizontalRails(root) {
+    if (!root || !root.querySelectorAll) return;
+    root.querySelectorAll(".h-rail").forEach((rail) => {
+      if (rail.dataset.arrowsAttached === "1") return;
+      rail.dataset.arrowsAttached = "1";
+      const wrap = document.createElement("div");
+      wrap.className = "h-rail-wrap";
+      rail.parentNode.insertBefore(wrap, rail);
+      wrap.appendChild(rail);
+
+      const mkBtn = (cls, label, dir) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = `h-rail-arrow ${cls} hidden`;
+        b.setAttribute("aria-label", label);
+        b.setAttribute("tabindex", "-1");
+        b.textContent = dir < 0 ? "‹" : "›";
+        b.onclick = (ev) => {
+          ev.stopPropagation();
+          const step = Math.max(260, Math.round(rail.clientWidth * 0.72));
+          rail.scrollBy({ left: dir * step, behavior: "smooth" });
+        };
+        return b;
+      };
+      const leftBtn = mkBtn("left", "Posunout doleva", -1);
+      const rightBtn = mkBtn("right", "Posunout doprava", 1);
+      wrap.appendChild(leftBtn);
+      wrap.appendChild(rightBtn);
+
+      const sync = () => {
+        const max = rail.scrollWidth - rail.clientWidth;
+        leftBtn.classList.toggle("hidden", max <= 4 || rail.scrollLeft <= 4);
+        rightBtn.classList.toggle("hidden", max <= 4 || rail.scrollLeft >= max - 4);
+      };
+      rail.addEventListener("scroll", sync, { passive: true });
+      rail.addEventListener("wheel", (e) => {
+        if (e.shiftKey && Math.abs(e.deltaY) > 0 && rail.scrollWidth > rail.clientWidth + 4) {
+          e.preventDefault();
+          rail.scrollLeft += e.deltaY * 1.4;
+        }
+      }, { passive: false });
+      window.addEventListener("resize", sync, { passive: true });
+      requestAnimationFrame(sync);
+      setTimeout(sync, 250);
+    });
+  }
+  const stageBodyEl = document.querySelector(".stage-body");
+  if (stageBodyEl && typeof MutationObserver !== "undefined") {
+    new MutationObserver(() => enhanceHorizontalRails(stageBodyEl))
+      .observe(stageBodyEl, { childList: true, subtree: true });
+  }
 
   renderRail();
   switchTab("home");
