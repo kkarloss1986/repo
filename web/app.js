@@ -1,4 +1,4 @@
-/* KEK Cinema Web TV / Samsung Tizen v3.7.3 — Full Android-TV-Parity Client (100% NAS-FREE!) */
+/* KEK Cinema Web TV / Samsung Tizen v3.8.0 — Full Android-TV-Parity Client (100% NAS-FREE!) */
 (() => {
   "use strict";
   const $ = (id) => document.getElementById(id);
@@ -8,6 +8,7 @@
     { id: "home", icon: "🏠", label: "Domů" },
     { id: "livetv", icon: "📺", label: "Živá TV" },
     { id: "audio", icon: "🎧", label: "Audio" },
+    { id: "books", icon: "📖", label: "Knihy" },
     { id: "my", icon: "🔖", label: "Moje" },
     { id: "system", icon: "⚙️", label: "Systém" },
   ];
@@ -15,6 +16,7 @@
     { id: "home", icon: "✨", label: "Pohádky" },
     { id: "livetv", icon: "📺", label: "Živá TV" },
     { id: "audio", icon: "🎧", label: "Audio" },
+    { id: "books", icon: "📖", label: "Knížky" },
     { id: "games", icon: "🎮", label: "Hry" },
     { id: "system", icon: "🔒", label: "Rodič" },
   ];
@@ -1699,19 +1701,23 @@
   // TAB 3: 🎧 Audio (Hudba & Rádia | Audioknihy | Knihy & Čtečka — 1:1 Android TV!)
   // -------------------------------------------------------------------------
   async function renderAudioHub() {
-    $("stageTitle").textContent = state.kids ? "🎧 Pohádky, Knížky & Rádio" : "🎧 Audio & Knihy";
+    if (state.audioSub === "books") state.audioSub = "radios";
+    $("stageTitle").textContent = state.kids ? "🎧 Rádio & Pohádky" : "🎧 Audio & Rádia";
     $("stageActions").innerHTML = `
       <button class="btn ${state.audioSub === "radios" ? "btn-primary" : "btn-secondary"}" id="auRadBtn" tabindex="0">🎵 Rádia</button>
       <button class="btn ${state.audioSub === "audiobooks" ? "btn-primary" : "btn-secondary"}" id="auAbBtn" tabindex="0">🎧 Audioknihy</button>
-      <button class="btn ${state.audioSub === "books" ? "btn-primary" : "btn-secondary"}" id="auBkBtn" tabindex="0">📚 Knihy &amp; Čtečka</button>
     `;
     $("auRadBtn").onclick = () => { state.audioSub = "radios"; renderAudioHub(); };
     $("auAbBtn").onclick = () => { state.audioSub = "audiobooks"; renderAudioHub(); };
-    $("auBkBtn").onclick = () => { state.audioSub = "books"; renderAudioHub(); };
 
     if (state.audioSub === "radios") renderRadiosBody();
-    else if (state.audioSub === "audiobooks") renderAudiobooksBody();
-    else renderBooksBody();
+    else renderAudiobooksBody();
+  }
+
+  async function renderBooksHub() {
+    $("stageTitle").textContent = state.kids ? "📖 Knížky & První čtení" : "📖 Knihy & Čtečka";
+    $("stageActions").innerHTML = "";
+    renderBooksBody();
   }
 
   async function renderRadiosBody(q = "") {
@@ -2304,6 +2310,7 @@
     else if (tab === "search") renderSearch(arg);
     else if (tab === "livetv") renderLiveTv();
     else if (tab === "audio") renderAudioHub();
+    else if (tab === "books") renderBooksHub();
     else if (tab === "my") renderMyLibrary();
     else if (tab === "games") renderKidsGames();
     else if (tab === "system") renderSystem();
@@ -2337,6 +2344,15 @@
       window.KekVrCinema.open(v, {
         title: _activeVideoCtx?.title || $("videoTitle")?.textContent || "KEK Cinema VR",
       });
+    };
+  }
+  if ($("videoLoopBtn")) {
+    $("videoLoopBtn").onclick = () => {
+      const v = $("videoEl");
+      if (!v) return;
+      v.loop = !v.loop;
+      $("videoLoopBtn").textContent = v.loop ? "🔁 Opakovat: ZAP" : "🔁 Opakovat";
+      $("videoLoopBtn").classList.toggle("btn-primary", v.loop);
     };
   }
   $("videoPrevChBtn").onclick = () => { if (state.tvChannels.length) playLiveChannelByIndex((state.activeVideoIdx - 1 + state.tvChannels.length) % state.tvChannels.length); };
