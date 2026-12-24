@@ -32,9 +32,9 @@
                         "apk_url":  "https://github.com/kkarloss1986/cleanyourtv/releases/download/v3.9.7/CleanYourTV-launcher.apk"
                     },
     "zoubky":  {
-                   "version":  "2.5.0",
-                   "version_code":  26,
-                   "notes":  "Zoubky v2.5.0 – Nový druhý Vizuální AI asistent čištění (přímo z 6 anatomických oblastí obrazu pusy poznává v YCbCr přítomnost jakéhokoliv kartáčku/pěny + lokalizovaný pohyb ukotvený na obličeji + asymetrii koutků rtů a plynule to slučuje s rukou přes Bayesovskou fúzi s hysterezí bez skákání) + oprava chyby, kdy dospělý profil mohl po dočištění zobrazit dětské zuby 6 let.",
-                   "apk_url":  "https://github.com/kkarloss1986/repo/releases/download/zoubky-v2.5.0/Zoubky.apk"
+                   "version":  "2.6.0",
+                   "version_code":  27,
+                   "notes":  "Zoubky v2.6.0 – Interaktivní nabídka 💧 ústní vody přímo na obrazovce po vyčištění s 30s animovaným časovačem (vlny + bublinky) a 4. bonusovou hvězdičkou, 60 nových neopakujících se zajímavostí o zubech, přesnější rozlišení Horní vs. Dolní zuby a generování vlastního 3D vymodelovaného chrupu podle tvaru a mezer z vyfocených reálných zubů.",
+                   "apk_url":  "https://github.com/kkarloss1986/repo/releases/download/zoubky-v2.6.0/Zoubky.apk"
                }
 }
