@@ -1,4 +1,4 @@
-/* KEK Cinema Web TV / Samsung Tizen v3.8.5 — Full Android-TV-Parity Client (100% NAS-FREE!) */
+/* KEK Cinema Web TV / Samsung Tizen v3.8.6 — Full Android-TV-Parity Client (100% NAS-FREE!) */
 (() => {
   "use strict";
   const $ = (id) => document.getElementById(id);
@@ -342,7 +342,7 @@
   // -------------------------------------------------------------------------
   function getFocusable(root) {
     return Array.from(
-      root.querySelectorAll('button:not([disabled]):not(.hidden), a[href], input:not([disabled]), select:not([disabled]), [tabindex="0"]')
+      root.querySelectorAll('button:not([disabled]):not(.hidden):not([tabindex="-1"]), a[href]:not([tabindex="-1"]), input:not([disabled]):not([tabindex="-1"]), select:not([disabled]):not([tabindex="-1"]), [tabindex="0"]')
     ).filter((el) => {
       const r = el.getBoundingClientRect();
       return r.width > 2 && r.height > 2 && getComputedStyle(el).visibility !== "hidden";
@@ -350,9 +350,11 @@
   }
 
   function activeContainer() {
+    const vr = $("vrCinemaOverlay");
+    if (vr && !vr.classList.contains("hidden")) return vr;
+    if (!$("modalBackdrop").classList.contains("hidden")) return $("modalCard");
     if (!$("videoOverlay").classList.contains("hidden")) return $("videoOverlay");
     if (!$("readerOverlay").classList.contains("hidden")) return $("readerOverlay");
-    if (!$("modalBackdrop").classList.contains("hidden")) return $("modalCard");
     return document.body;
   }
 
@@ -386,18 +388,50 @@
 
   document.addEventListener("keydown", (e) => {
     const key = e.key, code = e.keyCode || e.which;
-    const isInput = document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
+    const ae = document.activeElement;
+    const isInput = ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName);
+    const isSelect = ae && ae.tagName === "SELECT";
     if (key === "Escape" || code === 10009 || code === 461 || (key === "Backspace" && !isInput)) {
+      const vr = $("vrCinemaOverlay");
+      if (vr && !vr.classList.contains("hidden")) {
+        e.preventDefault();
+        const vrClose = vr.querySelector("#vrCloseBtn, .vr-close-btn, button");
+        if (vrClose) vrClose.click();
+        else vr.classList.add("hidden");
+        return;
+      }
+      if (!$("modalBackdrop").classList.contains("hidden")) { e.preventDefault(); closeModal(); return; }
       if (!$("videoOverlay").classList.contains("hidden")) { e.preventDefault(); closeVideo(); return; }
       if (!$("readerOverlay").classList.contains("hidden")) { e.preventDefault(); closeReader(); return; }
-      if (!$("modalBackdrop").classList.contains("hidden")) { e.preventDefault(); closeModal(); return; }
       return;
     }
-    if (!$("readerOverlay").classList.contains("hidden") && !isInput && document.activeElement === $("readerPaper")) {
+    if (key === "Enter" && ae && ae.tagName === "INPUT" && ae.type === "checkbox") {
+      e.preventDefault();
+      ae.checked = !ae.checked;
+      ae.dispatchEvent(new Event("change", { bubbles: true }));
+      return;
+    }
+    if (key === "Tab") {
+      const root = activeContainer();
+      if (root !== document.body) {
+        const items = getFocusable(root);
+        if (items.length) {
+          const idx = items.indexOf(ae);
+          const next = e.shiftKey
+            ? items[(idx <= 0 ? items.length - 1 : idx - 1)]
+            : items[(idx < 0 || idx >= items.length - 1 ? 0 : idx + 1)];
+          e.preventDefault();
+          next.focus();
+          return;
+        }
+      }
+    }
+    if (!$("readerOverlay").classList.contains("hidden") && !isInput && ae === $("readerPaper")) {
       if (key === "ArrowRight") { e.preventDefault(); turnReaderPage(1); return; }
       if (key === "ArrowLeft") { e.preventDefault(); turnReaderPage(-1); return; }
     }
     if (isInput && (key === "ArrowLeft" || key === "ArrowRight")) return;
+    if (isSelect && (key === "ArrowUp" || key === "ArrowDown")) return;
     if (key === "ArrowLeft") { e.preventDefault(); moveFocus("left"); }
     else if (key === "ArrowRight") { e.preventDefault(); moveFocus("right"); }
     else if (key === "ArrowUp") { e.preventDefault(); moveFocus("up"); }
@@ -407,13 +441,23 @@
   // -------------------------------------------------------------------------
   // Modal, Video Player (HLS + Subtitles) & Audio Dock
   // -------------------------------------------------------------------------
+  let _lastFocusedBeforeModal = null;
   function openModal(title, html) {
+    if ($("modalBackdrop").classList.contains("hidden")) {
+      _lastFocusedBeforeModal = document.activeElement;
+    }
     $("modalTitle").textContent = title;
     $("modalBody").innerHTML = html;
     $("modalBackdrop").classList.remove("hidden");
     $("modalCloseBtn").focus();
   }
-  function closeModal() { $("modalBackdrop").classList.add("hidden"); }
+  function closeModal() {
+    $("modalBackdrop").classList.add("hidden");
+    if (_lastFocusedBeforeModal && document.contains(_lastFocusedBeforeModal)) {
+      try { _lastFocusedBeforeModal.focus(); } catch {}
+    }
+    _lastFocusedBeforeModal = null;
+  }
   $("modalCloseBtn").onclick = closeModal;
   $("modalBackdrop").onclick = (e) => { if (e.target === $("modalBackdrop")) closeModal(); };
 
@@ -866,7 +910,7 @@
       <button class="btn btn-secondary" id="homeQuickBooks" tabindex="0">📚 Knihy</button>
     `;
     $("homeQuickTv").onclick = () => switchTab("livetv");
-    $("homeQuickBooks").onclick = () => { state.audioSub = "books"; switchTab("audio"); };
+    $("homeQuickBooks").onclick = () => switchTab("books");
     $("stageBody").innerHTML = `<div class="loading">Připravuji výběr pro ${esc(activeProfile().name)}…</div>`;
 
     try {
