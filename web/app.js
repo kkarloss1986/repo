@@ -1,4 +1,4 @@
-/* KEK Cinema Web TV / Samsung Tizen v3.8.8 — Full Android-TV-Parity Client (100% NAS-FREE!) */
+/* KEK Cinema Web TV / Samsung Tizen v3.8.9 — Full Android-TV-Parity Client (100% NAS-FREE!) */
 (() => {
   "use strict";
   const $ = (id) => document.getElementById(id);
@@ -345,7 +345,13 @@
       root.querySelectorAll('button:not([disabled]):not(.hidden):not([tabindex="-1"]), a[href]:not([tabindex="-1"]), input:not([disabled]):not([tabindex="-1"]), select:not([disabled]):not([tabindex="-1"]), [tabindex="0"]')
     ).filter((el) => {
       const r = el.getBoundingClientRect();
-      return r.width > 2 && r.height > 2 && getComputedStyle(el).visibility !== "hidden";
+      if (r.width <= 2 || r.height <= 2 || getComputedStyle(el).visibility === "hidden") return false;
+      const scroller = el.closest(".stage-body, .modal-body, .epg-channels, .epg-schedule");
+      if (scroller && !scroller.contains(document.activeElement)) {
+        const sr = scroller.getBoundingClientRect();
+        if (r.bottom <= sr.top + 4 || r.top >= sr.bottom - 4) return false;
+      }
+      return true;
     });
   }
 
@@ -381,7 +387,7 @@
       if (score < bestScore) { bestScore = score; best = el; }
     }
     if (best) {
-      best.focus({ preventScroll: false });
+      best.focus({ preventScroll: true });
       best.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
     }
   }
