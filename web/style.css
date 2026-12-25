@@ -131,7 +131,7 @@ html, body {
   color: #c7d2fe;
 }
 .stage-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
-.stage-body { flex: 1; overflow-y: auto; padding: 18px 22px 96px; }
+.stage-body { flex: 1; overflow-y: auto; padding: 18px 22px 96px; scroll-padding-top: 24px; scroll-padding-bottom: 96px; }
 .stage-body > * { max-width: 1560px; margin-left: auto; margin-right: auto; }
 
 /* Buttons & Inputs */
@@ -303,6 +303,7 @@ html, body {
 .epg-channels, .epg-schedule {
   background: #0f1628; border: 1px solid var(--border); border-radius: 14px;
   overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 6px;
+  scroll-padding-top: 16px; scroll-padding-bottom: 92px;
 }
 .epg-row {
   display: flex; gap: 12px; padding: 10px 12px; border-radius: 10px;
@@ -337,7 +338,7 @@ html, body {
 .field label { font-size: 12.5px; color: #cbd5e1; font-weight: 600; }
 
 .modal-backdrop {
-  position: fixed; inset: 0; background: rgba(5, 8, 16, 0.84); z-index: 70;
+  position: fixed; inset: 0; background: rgba(5, 8, 16, 0.84); z-index: 95;
   display: flex; align-items: center; justify-content: center; padding: 20px;
 }
 .modal-card {
@@ -349,7 +350,7 @@ html, body {
   display: flex; justify-content: space-between; align-items: center; gap: 12px;
   padding: 14px 18px; border-bottom: 1px solid var(--border); background: #0d1322;
 }
-.modal-body { overflow-y: auto; padding: 18px; }
+.modal-body { overflow-y: auto; padding: 18px; scroll-padding-top: 24px; scroll-padding-bottom: 32px; }
 
 /* Kids Pexeso Game Grid */
 .pexeso-grid {
