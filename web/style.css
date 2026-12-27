@@ -225,7 +225,7 @@ html, body {
   display: flex;
   gap: 12px;
   overflow-x: auto;
-  padding: 4px 2px 10px;
+  padding: 12px 10px 14px;
   scroll-snap-type: x proximity;
   scroll-behavior: smooth;
 }
@@ -273,7 +273,17 @@ html, body {
   gap: 6px;
   transition: transform 0.14s, border-color 0.14s, background 0.14s;
 }
-.card:hover, .card:focus-visible { background: var(--card-hover); border-color: var(--accent-glow); transform: scale(1.025); }
+.card:hover, .card:focus, .card:focus-visible { background: var(--card-hover); border-color: var(--accent-glow); transform: scale(1.025); position: relative; z-index: 2; }
+.is-marquee-active { text-overflow: clip !important; }
+.is-marquee-active > .kek-mq-inner {
+  display: inline-block;
+  animation: kek-marquee 6s ease-in-out 0.45s infinite alternate;
+  will-change: transform;
+}
+@keyframes kek-marquee {
+  0%, 15% { transform: translateX(0); }
+  85%, 100% { transform: translateX(var(--marquee-x, 0px)); }
+}
 
 .ch-card { flex-direction: row; align-items: center; gap: 12px; }
 .ch-logo {
