@@ -1,4 +1,4 @@
-/* KEK Cinema Web TV / Samsung Tizen v3.8.10 — Full Android-TV-Parity Client (100% NAS-FREE!) */
+/* KEK Cinema Web TV / Samsung Tizen v3.8.11 — Full Android-TV-Parity Client (100% NAS-FREE!) */
 (() => {
   "use strict";
   const $ = (id) => document.getElementById(id);
@@ -391,6 +391,32 @@
       best.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
     }
   }
+
+  // Focus-activated smooth marquee for truncated titles in cards & list buttons
+  document.addEventListener("focusin", (e) => {
+    document.querySelectorAll(".is-marquee-active").forEach((el) => {
+      el.classList.remove("is-marquee-active");
+      el.style.removeProperty("--marquee-x");
+    });
+    const host = e.target?.closest?.(".card, .list-item, .nav-btn, .btn");
+    if (!host) return;
+    host.querySelectorAll("strong").forEach((el) => {
+      if (el.scrollWidth - el.clientWidth > 2) {
+        if (!el.querySelector(".kek-mq-inner")) {
+          const span = document.createElement("span");
+          span.className = "kek-mq-inner";
+          span.textContent = el.textContent || "";
+          el.textContent = "";
+          el.appendChild(span);
+        }
+        const diff = el.scrollWidth - el.clientWidth;
+        if (diff > 2) {
+          el.style.setProperty("--marquee-x", `-${diff + 10}px`);
+          el.classList.add("is-marquee-active");
+        }
+      }
+    });
+  });
 
   document.addEventListener("keydown", (e) => {
     const key = e.key, code = e.keyCode || e.which;
@@ -1107,7 +1133,7 @@
               return `<button class="chip ${i === 0 ? "active" : ""}" data-season="${s}" tabindex="0">Série ${s} (${cnt})</button>`;
             }).join("")}
           </div>
-          <div id="detEpList" style="display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scroll-behavior:smooth;"></div>
+          <div id="detEpList" style="display:flex;gap:10px;overflow-x:auto;padding:8px 6px 10px;scroll-behavior:smooth;"></div>
         </div>` : ""}
       <form id="detWsForm" class="search-row" style="margin-bottom:12px;">
         <input class="input" id="detWsInput" value="${esc(primaryWsQuery)}" placeholder="Upravit dotaz pro Webshare (např. Pelíšky CZ)…" />
