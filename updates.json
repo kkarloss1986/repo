@@ -32,9 +32,9 @@
                         "apk_url":  "https://github.com/kkarloss1986/cleanyourtv/releases/download/v3.9.7/CleanYourTV-launcher.apk"
                     },
     "zoubky":  {
-                   "version":  "2.8.0",
-                   "version_code":  29,
-                   "notes":  "Zoubky v2.8.0 – Hybridní 3D model pro Moje zuby: 1) Zdarma a 100% offline přenáší tvůj reálný poměr úsměvu a detekované mezery po vypadlých zubech přímo na fotorealistický studiový 3D model. 2) Volitelně v Nastavení můžeš vložit vlastní Gemini API klíč – při skenu zubů pak 1× vygeneruje tvůj vlastní fotorealistický 3D AI render, uloží ho do telefonu a dál jede 100% offline.",
-                   "apk_url":  "https://github.com/kkarloss1986/repo/releases/download/zoubky-v2.8.0/Zoubky.apk"
+                   "version":  "2.8.1",
+                   "version_code":  30,
+                   "notes":  "Zoubky v2.8.1 – Oprava tlačítka Naskenovat / Přeskenovat moje zuby z Nastavení v hlavním menu: teď okamžitě otevře skenovací režim s odpočtem 3 s místo pouhého přepnutí na obrazovku čištění.",
+                   "apk_url":  "https://github.com/kkarloss1986/repo/releases/download/zoubky-v2.8.1/Zoubky.apk"
                }
 }
