@@ -32,9 +32,9 @@
                         "apk_url":  "https://github.com/kkarloss1986/cleanyourtv/releases/download/v3.9.7/CleanYourTV-launcher.apk"
                     },
     "zoubky":  {
-                   "version":  "3.0.0",
-                   "version_code":  31,
-                   "notes":  "Zoubky v3.0.0 – Celobličejová AI (offline 52 Face Blendshapes + 3D sklon hlavy + oprava efektu krčku kartáčku) + volitelný Gemini Vision dohled celého obličeje (přes vlastní Gemini API klíč v Nastavení). Přepracovaná obrazovka výsledků bez zbytečného scrollování (skóre, 3D mapa, ústní voda 30 s i hlavní tlačítka hned na jedné obrazovce) a zjednodušené Nastavení s rozbalovací sekcí Pokročilé.",
-                   "apk_url":  "https://github.com/kkarloss1986/repo/releases/download/zoubky-v3.0.0/Zoubky.apk"
+                   "version":  "3.0.1",
+                   "version_code":  32,
+                   "notes":  "Zoubky v3.0.1 – Připomínka výměny manuálního kartáčku každého 1. v měsíci (včetně rychlého tlačítka Vyměněno přímo v hlavním menu; sonické hlavice zůstávají na 90 dnech).",
+                   "apk_url":  "https://github.com/kkarloss1986/repo/releases/download/zoubky-v3.0.1/Zoubky.apk"
                }
 }
