@@ -1,5 +1,10 @@
+<<<<<<< Updated upstream
 {
     "updated_at":  "2027-01-01T15:46:20Z",
+=======
+﻿{
+    "updated_at":  "2027-01-02T09:09:36Z",
+>>>>>>> Stashed changes
     "kek_cinema":  {
                        "version":  "3.9.2",
                        "build":  111,
@@ -36,5 +41,11 @@
                    "version_code":  32,
                    "notes":  "Zoubky v3.0.1 – Připomínka výměny manuálního kartáčku každého 1. v měsíci (včetně rychlého tlačítka Vyměněno přímo v hlavním menu; sonické hlavice zůstávají na 90 dnech).",
                    "apk_url":  "https://github.com/kkarloss1986/repo/releases/download/zoubky-v3.0.1/Zoubky.apk"
-               }
+               },
+    "fitkouc":  {
+                    "version":  "1.3.0",
+                    "version_code":  6,
+                    "notes":  "FitKouč AI v1.3.0 – Opraveno načítání kroků a aktivních kalorií výhradně z Garmin Connect (bez dvojitého sčítání), QR kód pro sdílení aplikace, agentní AI kouč s přímým zápisem do aplikace, 4 režimy přísnosti a chytrá proaktivní upozornění.",
+                    "apk_url":  "https://github.com/kkarloss1986/repo/releases/download/fitkouc-v1.3.0/FitKouc.apk"
+                }
 }
