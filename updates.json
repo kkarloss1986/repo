@@ -1,5 +1,5 @@
 ﻿{
-    "updated_at":  "2027-01-02T09:25:13Z",
+    "updated_at":  "2027-01-02T09:34:49Z",
     "kek_cinema":  {
                        "version":  "3.9.2",
                        "build":  111,
@@ -38,9 +38,9 @@
                    "apk_url":  "https://github.com/kkarloss1986/repo/releases/download/zoubky-v3.0.1/Zoubky.apk"
                },
     "fitkouc":  {
-                    "version":  "1.4.0",
-                    "version_code":  7,
-                    "notes":  "FitKouč AI v1.4.0 – Všech 12 vylepšení od 3 trenérů (vláknina, porce, oblíbená jídla, progresivní přetížení, reálné Garmin kalorie, 7denní trend váhy, týdenní konzistence, +250 ml vody v notifikaci, IF mód, empathy override).",
-                    "apk_url":  "https://github.com/kkarloss1986/repo/releases/download/fitkouc-v1.4.0/FitKouc.apk"
+                    "version":  "1.4.1",
+                    "version_code":  8,
+                    "notes":  "FitKouč AI v1.4.1 – Lokální OTA aktualizace a QR sdílení přepnuto na Synology NAS (24/7 bez PC) + všech 12 vylepšení od trenérů.",
+                    "apk_url":  "https://github.com/kkarloss1986/repo/releases/download/fitkouc-v1.4.1/FitKouc.apk"
                 }
 }
