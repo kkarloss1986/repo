@@ -1,5 +1,5 @@
-{
-    "updated_at":  "2027-01-02T09:55:45Z",
+﻿{
+    "updated_at":  "2027-01-02T11:09:28Z",
     "kek_cinema":  {
                        "version":  "3.9.3",
                        "build":  112,
@@ -38,9 +38,9 @@
                    "apk_url":  "https://github.com/kkarloss1986/repo/releases/download/zoubky-v3.0.1/Zoubky.apk"
                },
     "fitkouc":  {
-                    "version":  "1.4.1",
-                    "version_code":  8,
-                    "notes":  "FitKouč AI v1.4.1 – Lokální OTA aktualizace a QR sdílení přepnuto na Synology NAS (24/7 bez PC) + všech 12 vylepšení od trenérů.",
-                    "apk_url":  "https://github.com/kkarloss1986/repo/releases/download/fitkouc-v1.4.1/FitKouc.apk"
+                    "version":  "1.4.2",
+                    "version_code":  9,
+                    "notes":  "FitKouč AI v1.4.2 – Oprava přidávání a mazání jídel přes AI Kouče (všechny JSON bloky, validace data, mazání bez diakritiky i podle chodu / celý den).",
+                    "apk_url":  "https://github.com/kkarloss1986/repo/releases/download/fitkouc-v1.4.2/FitKouc.apk"
                 }
 }
