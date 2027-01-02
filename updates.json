@@ -1,10 +1,5 @@
-<<<<<<< Updated upstream
-{
-    "updated_at":  "2027-01-01T15:46:20Z",
-=======
 ﻿{
-    "updated_at":  "2027-01-02T09:09:36Z",
->>>>>>> Stashed changes
+    "updated_at":  "2027-01-02T09:10:01Z",
     "kek_cinema":  {
                        "version":  "3.9.2",
                        "build":  111,
